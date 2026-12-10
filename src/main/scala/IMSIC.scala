@@ -112,6 +112,7 @@ class IMSICToCSRBundle(params: IMSICParams) extends Bundle {
   val illegal  = Bool()
   val pendings = UInt(params.intFilesNum.W)
   val topeis   = Vec(params.privNum, UInt(32.W))
+  val platSel  = Vec(params.privNum - 1, Bool())
 }
 case class IMSICParams(
     // MC IMSIC中断源数量的对数，默认值8表示IMSIC支持最多512（2^9）个中断源
@@ -201,7 +202,7 @@ class IMSIC(
       msi_intf_valids := 0.U
     }
   }
-  class IntFile extends Module {
+  class IntFile(allowPlatDelivery: Boolean) extends Module {
     override def desiredName = "IntFile"
     val fromCSR = IO(Input(new Bundle {
       val seteipnum = ValidIO(UInt(params.imsicIntSrcWidth.W))
@@ -219,6 +220,7 @@ class IMSIC(
       val illegal = Bool()
       val pending = Bool()
       val topei   = UInt(params.imsicIntSrcWidth.W)
+      val platSel = Bool()
     }))
     val illegal_io = IO(new Bundle {
       val illegal_priv = Input(Bool())
@@ -226,7 +228,9 @@ class IMSIC(
     val illegal_priv = illegal_io.illegal_priv
 
     /// indirect CSRs
-    val eidelivery  = RegInit(0.U(params.xlen.W))
+    val EidPlat     = "h40000000".U(params.xlen.W)
+    // reset value: 0x40000000, guest file is still 0
+    val eidelivery  = RegInit((if (allowPlatDelivery) EidPlat else 0.U(params.xlen.W)))
     val eithreshold = RegInit(0.U(params.xlen.W))
     val eips        = RegInit(VecInit.fill(params.eixNum)(0.U(params.xlen.W)))
     val eies        = RegInit(VecInit.fill(params.eixNum)(0.U(params.xlen.W)))
@@ -255,7 +259,11 @@ class IMSIC(
         }
       }
       def bit0ReadOnlyZero(x: UInt): UInt = x & ~1.U(x.getWidth.W)
-      def fixEIDelivery(x: UInt): UInt = x & 1.U
+      def fixEIDelivery(x: UInt): UInt = {
+        val y = x & (if (allowPlatDelivery) "h40000001".U(params.xlen.W) else 1.U(params.xlen.W))
+        val legal = (y === 0.U) || (y === 1.U) || (allowPlatDelivery.B && y === EidPlat)
+        Mux(legal, y, 0.U)
+      }
       RegMapDV.generate(
         0.U,
         Map(
@@ -329,6 +337,7 @@ class IMSIC(
       // clear the pending bit indexed by xtopei in xeip
       eips(index) := eips(index) & ~UIntToOH(offset)
     }
+    toCSR.platSel := allowPlatDelivery.B && eidelivery === EidPlat
   }
   val toCSR   = IO(Output(new IMSICToCSRBundle(params)))
   val fromCSR = IO(Input(new CSRToIMSICBundle(params)))
@@ -378,6 +387,7 @@ class IMSIC(
 
   private val topeis_forEachIntFiles   = Wire(Vec(params.intFilesNum, UInt(params.imsicIntSrcWidth.W)))
   private val illegals_forEachIntFiles = Wire(Vec(params.intFilesNum, Bool()))
+  private val platSel_forEachIntFiles  = Wire(Vec(params.intFilesNum, Bool()))
   // instance and connect IMSICGateWay.
   val imsicGateWay = Module(new IMSICGateWay)
   imsicGateWay.msiio <> msiio
@@ -405,7 +415,7 @@ class IMSIC(
           new_
         }
 
-        val intFile = Module(new IntFile)
+        val intFile = Module(new IntFile(allowPlatDelivery = flati < 2))
         // Preventing overflow
         val selectedGuest = flati.U((params.vgeinWidth + 1).W) ===
           fromCSR.vgein.pad(params.vgeinWidth + 1) + 1.U
@@ -424,6 +434,7 @@ class IMSIC(
         pendings(flati)                 := intFile.toCSR.pending
         topeis_forEachIntFiles(flati)   := intFile.toCSR.topei
         illegals_forEachIntFiles(flati) := intFile.toCSR.illegal
+        platSel_forEachIntFiles(flati)  := intFile.toCSR.platSel
       }
     }
   }
@@ -455,6 +466,8 @@ class IMSIC(
     illegal_priv
   ).reduce(_ | _))
   toCSR.illegal := toCSR_illegal_d
+  toCSR.platSel(0) := platSel_forEachIntFiles(0)
+  toCSR.platSel(1) := platSel_forEachIntFiles(1)
 }
 
 //define IMSIC_WRAP: instance one imsic when HasCVMExtention is supported, else instance two imsic modules.
@@ -496,6 +509,8 @@ class IMSIC_WRAP(
 
     toCSR.topeis    := Mux(cmode, teeimsic.toCSR.topeis, imsic.toCSR.topeis)
     toCSR.topeis(0) := imsic.toCSR.topeis(0) // machine mode only from imsic.
+    toCSR.platSel    := Mux(cmode, teeimsic.toCSR.platSel, imsic.toCSR.platSel)
+    toCSR.platSel(0) := imsic.toCSR.platSel(0) // machine mode only from imsic.
     // to get the o_notice_pending, excluding the machine interrupt
 //    val s_orpend_ree = imsic.toCSR.pendings.slice(1, params.intFilesNum) // extract the | of vector(1,N-1)
 //    val s_orpend_tee = teeimsic.toCSR.pendings.slice(1, params.intFilesNum)
