@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096.4" height="601.5" viewBox="-57.0 -11.0 1096.4 601.5">
+<rect data-bg="1" x="-57.0" y="-11.0" width="1096.4" height="601.5" fill="#ffffff"/>
+<rect x="-37.5" y="36.5" width="54.0" height="100.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="-40.0" y="34.0" width="54.0" height="100.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="-13.0" y="74.9" font-family="Carlito" font-size="10.686456400742115" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">IMSIC:</text>
+<text x="-13.0" y="87.7" font-family="Carlito" font-size="10.686456400742115" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">CSR</text>
+<text x="-13.0" y="100.6" font-family="Carlito" font-size="10.686456400742115" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">select</text>
+<path d="M34.0,44.0 Q29.0,44.0 29.0,49.0 L29.0,81.0 Q29.0,86.0 24.0,86.0 Q29.0,86.0 29.0,91.0 L29.0,123.0 Q29.0,128.0 34.0,128.0" fill="none" stroke="#000000" stroke-width="1.3"/>
+<rect x="-37.5" y="158.5" width="54.0" height="36.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="-40.0" y="156.0" width="54.0" height="36.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="-13.0" y="171.3" font-family="Carlito" font-size="10.686456400742115" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">IMSIC:</text>
+<text x="-13.0" y="184.2" font-family="Carlito" font-size="10.686456400742115" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">MSI set</text>
+<path d="M34.0,168.0 Q29.0,168.0 29.0,171.0 L29.0,171.0 Q29.0,174.0 24.0,174.0 Q29.0,174.0 29.0,177.0 L29.0,177.0 Q29.0,180.0 34.0,180.0" fill="none" stroke="#000000" stroke-width="1.3"/>
+<rect x="-37.5" y="214.5" width="54.0" height="36.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="-40.0" y="212.0" width="54.0" height="36.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="-13.0" y="227.3" font-family="Carlito" font-size="10.686456400742115" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">IMSIC:</text>
+<text x="-13.0" y="240.2" font-family="Carlito" font-size="10.686456400742115" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">claim</text>
+<path d="M34.0,224.0 Q29.0,224.0 29.0,227.0 L29.0,227.0 Q29.0,230.0 24.0,230.0 Q29.0,230.0 29.0,233.0 L29.0,233.0 Q29.0,236.0 34.0,236.0" fill="none" stroke="#000000" stroke-width="1.3"/>
+<rect x="978.5" y="32.5" width="44.0" height="352.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="976.0" y="30.0" width="44.0" height="352.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="998.0" y="209.7" font-family="Carlito" font-size="10.686456400742115" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">IMSIC</text>
+<path d="M964.0,48.0 Q968.0,48.0 968.0,52.0 L968.0,206.0 Q968.0,210.0 972.0,210.0 Q968.0,210.0 968.0,214.0 L968.0,368.0 Q968.0,372.0 964.0,372.0" fill="none" stroke="#000000" stroke-width="1.3"/>
+<rect x="52.0" y="6.0" width="852.0" height="458.0" rx="0" fill="#ffffff" stroke="#1f3864" stroke-width="0.9"/>
+<rect x="848.3" y="6.0" width="55.7" height="17.6" rx="0" fill="#1f3864" stroke="#1f3864" stroke-width="0.9"/>
+<text x="876.1" y="18.8" font-family="Carlito" font-size="11.354359925788497" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">IntFile</text>
+<path d="M241.5,38.6 Q261.3,33.7 270.2,41.5 Q294.5,41.1 289.8,49.3 Q310.9,53.5 294.1,59.6 Q305.3,67.1 281.6,69.1 Q279.4,77.5 256.5,74.7 Q241.5,81.3 226.5,74.7 Q203.6,77.5 201.4,69.1 Q177.7,67.1 188.9,59.6 Q172.1,53.5 193.2,49.3 Q188.5,41.1 212.8,41.5 Q221.7,33.7 241.5,38.6 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="241.5" y="54.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">write former and</text>
+<text x="241.5" y="66.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">decode (RegMapDV)</text>
+<circle cx="168.0" cy="52.0" r="2.8" fill="#000000"/>
+<circle cx="240.0" cy="122.0" r="2.8" fill="#000000"/>
+<path d="M297.0,58.0 L314.0,58.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<circle cx="314.0" cy="58.0" r="2.8" fill="#000000"/>
+<path d="M314.0,58.0 L314.0,50.0 L386.1,50.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="390.0,50.0 382.2,47.0 382.2,53.0" fill="#000000"/>
+<path d="M314.0,58.0 L314.0,246.0 L386.1,246.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="390.0,246.0 382.2,243.0 382.2,249.0" fill="#000000"/>
+<circle cx="314.0" cy="92.0" r="2.8" fill="#000000"/>
+<path d="M314.0,92.0 L386.1,92.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="390.0,92.0 382.2,89.0 382.2,95.0" fill="#000000"/>
+<text x="319.6" y="88.9" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">wdata, wmask</text>
+<path d="M311.0,110.0 L317.0,102.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="318.0" y="112.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">2×64</text>
+<circle cx="314.0" cy="152.0" r="2.8" fill="#000000"/>
+<rect x="390.0" y="33.0" width="96.0" height="34.0" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="0.75"/>
+<text x="438.0" y="47.3" font-family="Carlito" font-size="10.686456400742115" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">eidelivery</text>
+<text x="438.0" y="60.2" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(write filter)</text>
+<rect x="390.0" y="78.0" width="96.0" height="28.0" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="0.75"/>
+<text x="438.0" y="95.7" font-family="Carlito" font-size="10.686456400742115" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">eithreshold</text>
+<rect x="390.0" y="150.0" width="96.0" height="48.0" rx="0" fill="#f5f0f8" stroke="#9673a6" stroke-width="0.75"/>
+<text x="438.0" y="171.3" font-family="Carlito" font-size="10.686456400742115" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">eips</text>
+<text x="438.0" y="184.2" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(8 × 64)</text>
+<rect x="390.0" y="222.0" width="96.0" height="48.0" rx="0" fill="#f5f0f8" stroke="#9673a6" stroke-width="0.75"/>
+<text x="438.0" y="243.3" font-family="Carlito" font-size="10.686456400742115" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">eies</text>
+<text x="438.0" y="256.2" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(8 × 64)</text>
+<polygon points="354.0,138.0 372.0,146.0 372.0,202.0 354.0,210.0" fill="#e6f2e5" stroke="#82b366" stroke-width="0.8"/>
+<text x="358.6" y="154.9" font-family="Carlito" font-size="10.027076363636365" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">3</text>
+<text x="358.6" y="176.9" font-family="Carlito" font-size="10.027076363636365" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">2</text>
+<text x="358.6" y="198.9" font-family="Carlito" font-size="10.027076363636365" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">1</text>
+<path d="M314.0,152.0 L350.1,152.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="354.0,152.0 346.2,149.0 346.2,155.0" fill="#000000"/>
+<path d="M372.0,174.0 L386.1,174.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="390.0,174.0 382.2,171.0 382.2,177.0" fill="#000000"/>
+<rect x="358.0" y="213.0" width="30.1" height="14.5" rx="4.3" fill="none" stroke="#e00000" stroke-width="0.9"/>
+<text x="373.1" y="223.7" font-family="Carlito" font-size="9.97" font-weight="bold" fill="#e00000" text-anchor="middle">KI 2</text>
+<path d="M254.0,156.6 Q271.9,151.7 280.1,159.5 Q302.1,159.1 297.9,167.3 Q317.0,171.5 301.7,177.6 Q311.9,185.1 290.4,187.1 Q288.4,195.5 267.6,192.7 Q254.0,199.3 240.4,192.7 Q219.6,195.5 217.6,187.1 Q196.1,185.1 206.3,177.6 Q191.0,171.5 210.1,167.3 Q205.9,159.1 227.9,159.5 Q236.1,151.7 254.0,156.6 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="254.0" y="172.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">set bit id[5:0]</text>
+<text x="254.0" y="184.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">of word id[8:6]</text>
+<path d="M230.0,206.3 Q247.9,200.0 256.1,210.1 Q278.1,209.5 273.9,220.2 Q293.0,225.6 277.7,233.4 Q287.9,243.0 266.4,245.5 Q264.4,256.3 243.6,252.7 Q230.0,261.3 216.4,252.7 Q195.6,256.3 193.6,245.5 Q172.1,243.0 182.3,233.4 Q167.0,225.6 186.1,220.2 Q181.9,209.5 203.9,210.1 Q212.1,200.0 230.0,206.3 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="230.0" y="221.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">clear bit</text>
+<text x="230.0" y="233.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">topei[5:0] of</text>
+<text x="230.0" y="245.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">word topei[8:6]</text>
+<path d="M304.0,174.0 L310.0,174.0 A4,4 0 0 1 318.0,174.0 L350.1,174.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="354.0,174.0 346.2,171.0 346.2,177.0" fill="#000000"/>
+<path d="M280.0,230.0 L310.0,230.0 A4,4 0 0 1 318.0,230.0 L348.0,230.0 L348.0,196.0 L350.1,196.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="354.0,196.0 346.2,193.0 346.2,199.0" fill="#000000"/>
+<text x="262.0" y="318.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="italic" fill="#000" text-anchor="start">Register write: old &amp; ~wmask | wdata &amp; wmask.</text>
+<text x="262.0" y="329.2" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="italic" fill="#000" text-anchor="start">MSI set and claim clear change one bit of the old word.</text>
+<text x="262.0" y="340.4" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="italic" fill="#000" text-anchor="start">eip word update priority: 1 claim, 2 MSI set, 3 register write.</text>
+<polygon points="640.0,37.0 662.0,45.0 662.0,269.0 640.0,277.0" fill="#e6f2e5" stroke="#82b366" stroke-width="0.8"/>
+<text x="651.0" y="157.0" font-family="Carlito" font-size="10.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 651.0 157.0)">rdata: LookupTreeDefault(iselect)</text>
+<path d="M486.0,50.0 L636.1,50.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="640.0,50.0 632.2,47.0 632.2,53.0" fill="#000000"/>
+<path d="M486.0,92.0 L494.0,92.0 A4,4 0 0 1 502.0,92.0 L506.0,92.0 A4,4 0 0 1 514.0,92.0 L518.0,92.0 A4,4 0 0 1 526.0,92.0 L636.1,92.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="640.0,92.0 632.2,89.0 632.2,95.0" fill="#000000"/>
+<path d="M486.0,174.0 L494.0,174.0 A4,4 0 0 1 502.0,174.0 L530.0,174.0 A4,4 0 0 1 538.0,174.0 L636.1,174.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="640.0,174.0 632.2,171.0 632.2,177.0" fill="#000000"/>
+<path d="M486.0,246.0 L494.0,246.0 A4,4 0 0 1 502.0,246.0 L506.0,246.0 A4,4 0 0 1 514.0,246.0 L530.0,246.0 A4,4 0 0 1 538.0,246.0 L636.1,246.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="640.0,246.0 632.2,243.0 632.2,249.0" fill="#000000"/>
+<path d="M240.0,122.0 L310.0,122.0 A4,4 0 0 1 318.0,122.0 L494.0,122.0 A4,4 0 0 1 502.0,122.0 L506.0,122.0 A4,4 0 0 1 514.0,122.0 L518.0,122.0 A4,4 0 0 1 526.0,122.0 L530.0,122.0 A4,4 0 0 1 538.0,122.0 L636.1,122.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="640.0,122.0 632.2,119.0 632.2,125.0" fill="#000000"/>
+<circle cx="651.0" cy="18.0" r="2.8" fill="#000000"/>
+<path d="M651.0,18.0 L651.0,37.1" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="4 3"/>
+<polygon points="651.0,41.0 654.0,33.2 648.0,33.2" fill="#000000"/>
+<path d="M648.0,37.0 L654.0,29.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="655.0" y="39.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">12</text>
+<path d="M747.5,35.2 Q761.9,29.1 768.5,38.8 Q786.2,38.3 782.8,48.5 Q798.2,53.7 785.9,61.2 Q794.1,70.5 776.9,72.9 Q775.2,83.3 758.4,79.9 Q747.5,88.1 736.6,79.9 Q719.8,83.3 718.1,72.9 Q700.9,70.5 709.1,61.2 Q696.8,53.7 712.2,48.5 Q708.8,38.3 726.5,38.8 Q733.1,29.1 747.5,35.2 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="747.5" y="50.1" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">illegal_csr:</text>
+<text x="747.5" y="61.3" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">odd iselect</text>
+<text x="747.5" y="72.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">in 0x80…0xFF</text>
+<circle cx="678.0" cy="18.0" r="2.8" fill="#000000"/>
+<path d="M678.0,18.0 L747.5,18.0 L747.5,32.1" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="747.5,36.0 750.5,28.2 744.5,28.2" fill="#000000"/>
+<path d="M692,136 H705.0 A13.0,14.0 0 0 1 705.0,164 H692 Z" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<path d="M662.0,157.0 L688.1,157.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="692.0,157.0 684.2,154.0 684.2,160.0" fill="#000000"/>
+<circle cx="498.0" cy="50.0" r="2.8" fill="#000000"/>
+<circle cx="510.0" cy="174.0" r="2.8" fill="#000000"/>
+<circle cx="522.0" cy="246.0" r="2.8" fill="#000000"/>
+<circle cx="534.0" cy="92.0" r="2.8" fill="#000000"/>
+<path d="M498.0,50.0 L498.0,296.0 L506.0,296.0 A4,4 0 0 1 514.0,296.0 L518.0,296.0 A4,4 0 0 1 526.0,296.0 L530.0,296.0 A4,4 0 0 1 538.0,296.0 L680.0,296.0 L680.0,214.0 L690.1,214.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="694.0,214.0 686.2,211.0 686.2,217.0" fill="#000000"/>
+<circle cx="680.0" cy="262.0" r="2.8" fill="#000000"/>
+<rect x="694.0" y="204.0" width="96.0" height="20.0" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="0.75"/>
+<text x="742.0" y="217.3" font-family="Carlito" font-size="10.027076363636365" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">== 0x4000_0000</text>
+<path d="M742.5,244.5 Q758.6,239.8 765.9,247.2 Q785.7,246.8 781.9,254.7 Q799.1,258.7 785.4,264.5 Q794.5,271.6 775.2,273.5 Q773.4,281.5 754.7,278.8 Q742.5,285.2 730.3,278.8 Q711.6,281.5 709.8,273.5 Q690.5,271.6 699.6,264.5 Q685.9,258.7 703.1,254.7 Q699.3,246.8 719.1,247.2 Q726.4,239.8 742.5,244.5 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="742.5" y="259.7" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">eidelivery = 1</text>
+<text x="742.5" y="270.9" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">&amp; topei ≠ 0</text>
+<path d="M680.0,262.0 L694.1,262.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="698.0,262.0 690.2,259.0 690.2,265.0" fill="#000000"/>
+<path d="M546,330 H559.0 A13.0,15.0 0 0 1 559.0,360 H546 Z" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<path d="M510.0,174.0 L510.0,338.0 L542.1,338.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="546.0,338.0 538.2,335.0 538.2,341.0" fill="#000000"/>
+<path d="M522.0,246.0 L522.0,352.0 L542.1,352.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="546.0,352.0 538.2,349.0 538.2,355.0" fill="#000000"/>
+<polygon points="646.0,300.0 668.0,308.0 668.0,408.0 646.0,416.0" fill="#e6f2e5" stroke="#82b366" stroke-width="0.8"/>
+<text x="657.0" y="358.0" font-family="Carlito" font-size="10.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 657.0 358.0)">ParallelPriorityMux</text>
+<text x="650.6" y="347.9" font-family="Carlito" font-size="10.027076363636365" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle"></text>
+<text x="650.6" y="404.9" font-family="Carlito" font-size="10.027076363636365" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle"></text>
+<text x="642.0" y="402.9" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">'1'</text>
+<path d="M668.0,358.0 L674.0,358.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="674.0" cy="358.0" r="2.8" fill="#000000"/>
+<polygon points="776.0,340.0 794.0,348.0 794.0,376.0 776.0,384.0" fill="#e6f2e5" stroke="#82b366" stroke-width="0.8"/>
+<text x="772.0" y="376.9" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">'0'</text>
+<rect x="684.0" y="412.0" width="92.0" height="22.0" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="0.75"/>
+<text x="730.0" y="426.3" font-family="Carlito" font-size="10.027076363636365" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">≤ eithreshold − 1</text>
+<path d="M674.0,358.0 L674.0,423.0 L680.1,423.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="684.0,423.0 676.2,420.0 676.2,426.0" fill="#000000"/>
+<path d="M534.0,92.0 L534.0,446.0 L752.0,446.0 L752.0,437.9" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="752.0,434.0 749.0,441.8 755.0,441.8" fill="#000000"/>
+<path d="M776.0,423.0 L785.0,423.0 L785.0,383.9" fill="none" stroke="#000000" stroke-width="0.8" stroke-dasharray="4 3"/>
+<polygon points="785.0,380.0 782.0,387.8 788.0,387.8" fill="#000000"/>
+<path d="M794.0,362.0 L806.0,362.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="806.0" cy="362.0" r="2.8" fill="#000000"/>
+<path d="M806.0,362.0 L806.0,304.0 L742.5,304.0 L742.5,282.9" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="742.5,279.0 739.5,286.8 745.5,286.8" fill="#000000"/>
+<path d="M806.0,362.0 L806.0,456.0 L246.0,456.0 L246.0,256.9" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="246.0,253.0 243.0,260.8 249.0,260.8" fill="#000000"/>
+<path d="M38.0,52.0 L184.1,52.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="188.0,52.0 180.2,49.0 180.2,55.0" fill="#000000"/>
+<text x="75.1" y="48.5" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">1</text>
+<text x="84.9" y="48.5" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">fromCSR_addr*</text>
+<path d="M53.9,56.0 L59.9,48.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="57.9" y="47.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">12</text>
+<path d="M38.0,74.0 L182.1,74.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="186.0,74.0 178.2,71.0 178.2,77.0" fill="#000000"/>
+<text x="75.1" y="70.5" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">1</text>
+<text x="84.9" y="70.5" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">fromCSR_wdata*</text>
+<path d="M53.9,78.0 L59.9,70.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="57.9" y="69.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">66</text>
+<path d="M38.0,122.0 L240.0,122.0 L240.0,77.9" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="240.0,74.0 237.0,81.8 243.0,81.8" fill="#000000"/>
+<text x="84.9" y="118.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">illegal_io_illegal_priv</text>
+<path d="M38.0,174.0 L200.1,174.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="204.0,174.0 196.2,171.0 196.2,177.0" fill="#000000"/>
+<text x="75.1" y="170.5" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">2</text>
+<text x="84.9" y="170.5" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">fromCSR_seteipnum*</text>
+<path d="M53.9,178.0 L59.9,170.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="57.9" y="169.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">9</text>
+<path d="M38.0,230.0 L176.1,230.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="180.0,230.0 172.2,227.0 172.2,233.0" fill="#000000"/>
+<text x="75.1" y="226.5" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">3</text>
+<text x="84.9" y="226.5" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">fromCSR_claim</text>
+<path d="M787.0,58.0 L952.1,58.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="956.0,58.0 948.2,55.0 948.2,61.0" fill="#000000"/>
+<text x="816.0" y="54.4" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">6</text>
+<text x="825.8" y="54.4" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">toCSR_illegal</text>
+<path d="M718.0,150.0 L952.1,150.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="956.0,150.0 948.2,147.0 948.2,153.0" fill="#000000"/>
+<text x="816.0" y="146.4" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">4</text>
+<text x="825.8" y="146.4" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">toCSR_rdata*</text>
+<path d="M932.2,154.0 L938.2,146.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="936.2" y="145.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">64</text>
+<path d="M790.0,214.0 L952.1,214.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="956.0,214.0 948.2,211.0 948.2,217.0" fill="#000000"/>
+<text x="816.0" y="210.4" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">5</text>
+<text x="825.8" y="210.4" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">toCSR_platSel</text>
+<path d="M787.0,262.0 L952.1,262.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="956.0,262.0 948.2,259.0 948.2,265.0" fill="#000000"/>
+<text x="816.0" y="258.4" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">5</text>
+<text x="825.8" y="258.4" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">toCSR_pending</text>
+<path d="M806.0,362.0 L952.1,362.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="956.0,362.0 948.2,359.0 948.2,365.0" fill="#000000"/>
+<text x="816.0" y="358.4" font-family="Carlito" font-size="12.20482374768089" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">5</text>
+<text x="825.8" y="358.4" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">toCSR_topei</text>
+<path d="M932.2,366.0 L938.2,358.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="936.2" y="357.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">9</text>
+<path d="M168.0,52.0 L168.0,18.0 L678.0,18.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="297.4" y="11.1" width="169.6" height="13.9" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="382.2" y="15.5" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">fromCSR_addr* (iselect, valid)</text>
+<path d="M678.0,18.0 L678.0,143.0 L688.1,143.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="692.0,143.0 684.2,140.0 684.2,146.0" fill="#000000"/>
+<rect x="671.6" y="38.8" width="12.9" height="95.8" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="673.9" y="86.8" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(-90 673.9 86.8)">fromCSR_addr_valid</text>
+<path d="M572.0,345.0 L642.1,345.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="646.0,345.0 638.2,342.0 638.2,348.0" fill="#000000"/>
+<text x="575.0" y="341.6" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">eip &amp; eie</text>
+<path d="M617.2,349.0 L623.2,341.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="621.2" y="340.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">512</text>
+<path d="M674.0,358.0 L674.0,350.0 L772.1,350.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="776.0,350.0 768.2,347.0 768.2,353.0" fill="#000000"/>
+<text x="696.6" y="346.5" font-family="Carlito" font-size="10.67922077922078" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">xtopei</text>
+<path d="M752.2,354.0 L758.2,346.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="756.2" y="345.0" font-family="Carlito" font-size="10.027076363636365" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">10</text>
+<rect x="-40.0" y="478.2" width="1062.5" height="95.4" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.25"/>
+<rect x="-40.0" y="478.2" width="30.7" height="17.6" rx="0" fill="#1f3864" stroke="#000000" stroke-width="1.25"/>
+<text x="-24.6" y="491.0" font-family="Carlito" font-size="11.354359925788497" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Key</text>
+<text x="-31.5" y="514.6" font-family="Carlito" font-size="12.20" font-weight="bold" fill="#e00000">1</text>
+<text x="-19.01" y="514.6" font-family="Carlito" font-size="11.39" font-weight="bold" fill="#000">Register access: </text>
+<text x="60.47" y="514.6" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">The 12-bit register number (iselect), operation and</text>
+<text x="-19.01" y="528.5" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">64-bit write data of a hart access, after the file selection.</text>
+<text x="-31.5" y="547.6" font-family="Carlito" font-size="12.20" font-weight="bold" fill="#e00000">2</text>
+<text x="-19.01" y="547.6" font-family="Carlito" font-size="11.39" font-weight="bold" fill="#000">MSI set: </text>
+<text x="24.47" y="547.6" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">The 9-bit identity and the set pulse: the pulse of the</text>
+<text x="-19.01" y="561.5" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">gateway and its repeat one cycle later.</text>
+<text x="323.1" y="514.6" font-family="Carlito" font-size="12.20" font-weight="bold" fill="#e00000">3</text>
+<text x="335.54" y="514.6" font-family="Carlito" font-size="11.39" font-weight="bold" fill="#000">Claim: </text>
+<text x="370.35" y="514.6" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">The claim of the top interrupt of the file.</text>
+<text x="323.1" y="533.7" font-family="Carlito" font-size="12.20" font-weight="bold" fill="#e00000">4</text>
+<text x="335.54" y="533.7" font-family="Carlito" font-size="11.39" font-weight="bold" fill="#000">Read data: </text>
+<text x="391.60" y="533.7" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">The register selected by iselect; 0 for an unmapped</text>
+<text x="335.54" y="547.6" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">register number and when no register access is valid.</text>
+<text x="677.6" y="514.6" font-family="Carlito" font-size="12.20" font-weight="bold" fill="#e00000">5</text>
+<text x="690.09" y="514.6" font-family="Carlito" font-size="11.39" font-weight="bold" fill="#000">Interrupt signals: </text>
+<text x="775.88" y="514.6" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">The platform-delivery select, the pending signal</text>
+<text x="690.09" y="528.5" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">and the 9-bit top interrupt of the file.</text>
+<text x="677.6" y="547.6" font-family="Carlito" font-size="12.20" font-weight="bold" fill="#e00000">6</text>
+<text x="690.09" y="547.6" font-family="Carlito" font-size="11.39" font-weight="bold" fill="#000">Illegal register number: </text>
+<text x="805.37" y="547.6" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">Raised for an odd register number in</text>
+<text x="690.09" y="561.5" font-family="Carlito" font-size="11.39" font-weight="normal" fill="#000">0x80…0xFF.</text>
+<rect x="-56.0" y="-10.0" width="1094.4" height="599.5" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

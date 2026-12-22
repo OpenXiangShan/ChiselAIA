@@ -1,0 +1,56 @@
+[[sec-preface]]
+== Preface
+
+This document describes the micro-architecture of the two interrupt-controller IPs of ChiselAIA, the OpenXiangShan Chisel implementation of the RISC-V Advanced Interrupt Architecture (AIA): the Incoming MSI Controller (IMSIC) and the Advanced Platform-Level Interrupt Controller (APLIC).
+
+Everything that the AIA specification defines (the interrupt files, the domains, the register fields and their meaning) is assumed and is described here only where this implementation restricts it, interprets it or differs from it.
+
+[[sec-revisions]]
+=== Revision History
+
+The revisions of this document are listed in <<tab-revisions>>.
+
+[[tab-revisions]]
+.Revision History
+[cols="2,1,7",options="header"]
+|===
+| Date | Revision | Comments
+| December 19, 2026 | 0.1 | First version of the ChiselAIA Micro-Architecture Specification.
+| December 19, 2026 | 1.0 | First release.
+|===
+
+[[sec-scope]]
+=== Scope
+
+This document covers the IMSIC and the APLIC at commit 7ca66c3, each in its TileLink variant (TLIMSIC, TLAPLIC) and its AXI4 variant (AXI4IMSIC, AXI4APLIC).
+
+All sizes and timings are given for the documented configuration (see <<sec-config-options>>). Where the IMSIC timing depends on the async bridge, it is given with the bridge enabled and with it disabled.
+
+The blocks around the IPs (bus masters, interconnect, wired interrupt sources and the CSR unit of the hart) are outside the scope of this document and appear only as the roles connected to the ports.
+
+[[sec-references]]
+=== References
+
+This document is based on the following documents:
+
+. The RISC-V Advanced Interrupt Architecture, Version 1.0 (ratified, June 2023). Chapter 3 defines the IMSIC and chapter 4 the APLIC; sections of this specification are cited as "AIA §n".
+. The SiFive TileLink Specification (TL-UL, the uncached lightweight conformance level), for the ports of the TileLink IPs.
+. The AMBA AXI and ACE Protocol Specification (AXI4), for the ports of the AXI4 IPs.
+. The ChiselAIA design sources at commit 7ca66c3, with its rocket-chip (905f59a35) and Utility (97bc806) submodules.
+
+[[sec-figure-conventions]]
+=== Figure Conventions
+
+The figures of this document follow the conventions listed below:
+
+. *Wire names*: Each connection carries the name of its signal or signal group in the generated Verilog. A name ending in "*" stands for every signal with that prefix, for example all signals of one bus channel. The wildcard name of a TileLink channel includes the ready of that channel, which runs in the opposite direction.
+. *Widths*: The number next to the short slash across a wire is its width in bits. For a signal group, it is the sum of the widths of its payload signals; the valid and ready signals of a handshake are not counted. A group of 16 bits or more is drawn as a thick line.
+. *Arrows*: Every arrow points from the module that drives the signal to the module that receives it. Requests and responses are drawn as separate wires.
+. *Call-outs*: Red numbers on a block figure are keyed by the Key panel inside the figure; on a flowchart, by the numbered step list that follows it.
+. *Neighbours*: Blocks outside the IP are drawn as yellow tags with a shadow, named by their role. On overview figures, the external ports are short hollow arrows, with the port name and its width written beside the arrow.
+. *Regions*: The outermost block of a figure has a thin dark-blue outline; blocks nested inside it have a black outline and their name on a dark label at the top edge.
+. *Cycle lines*: A thin teal dashed line marks a register boundary between two steps exactly one clock cycle apart. No line is drawn through a part that works over several cycles, such as a state machine, a FIFO read by a state machine or a configuration register.
+. *Configuration*: Names, widths and depths are those of the TileLink IPs in the documented configuration unless the figure says otherwise.
+. *Known issues*: A small red tag "KI n" marks logic drawn as the present design implements it, which differs from the specified behaviour; n is the known issue in <<tab-known-issues>>. The text gives the specified behaviour.
+. *Async bridge*: A part drawn in a dash-dot outline exists only with the async bridge; the dash-dot wire beside it is the direct connection that replaces it without the bridge.
+. *Cycles*: In the waveforms and the cycle tables, cycle n is the clock period that ends at clock edge n. A value written at edge n is visible from cycle n + 1, which the tables write as "after n"; "at n" means at edge n. Values in the waveforms are hexadecimal, and the state lane writes "wait" for waiting_ack.

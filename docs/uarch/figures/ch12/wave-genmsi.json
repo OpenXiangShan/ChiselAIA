@@ -1,0 +1,106 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p........"
+  },
+  {
+   "name": "cycle",
+   "wave": "222222222",
+   "data": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "name": "auto_fromCPU_in_a_valid",
+   "wave": "010....10",
+   "node": "..a......"
+  },
+  {
+   "name": "auto_fromCPU_in_a_ready",
+   "wave": "1.01....0"
+  },
+  {
+   "name": "auto_fromCPU_in_a_bits_address",
+   "wave": "x3x....3x",
+   "data": [
+    "19963000",
+    "19963000"
+   ]
+  },
+  {
+   "name": "auto_fromCPU_in_a_bits_data",
+   "wave": "x3x....3x",
+   "data": [
+    "8000b",
+    "0"
+   ]
+  },
+  {
+   "name": "auto_fromCPU_in_d_valid",
+   "wave": "0.10....1"
+  },
+  {
+   "name": "genmsi_Busy",
+   "wave": "0..1.0..."
+  },
+  {
+   "name": "io_msi_valid",
+   "wave": "0..10...."
+  },
+  {
+   "name": "state",
+   "wave": "5...55...",
+   "data": [
+    "idle",
+    "waiting_ack",
+    "idle"
+   ]
+  },
+  {
+   "name": "auto_toIMSIC_out_a_valid",
+   "wave": "0..10...."
+  },
+  {
+   "name": "auto_toIMSIC_out_a_ready",
+   "wave": "1........",
+   "node": "....b...."
+  },
+  {
+   "name": "auto_toIMSIC_out_a_bits_address",
+   "wave": "x..3x....",
+   "data": [
+    "61010000"
+   ]
+  },
+  {
+   "name": "auto_toIMSIC_out_a_bits_data",
+   "wave": "x..3x....",
+   "data": [
+    "b"
+   ]
+  },
+  {
+   "name": "auto_toIMSIC_out_d_valid",
+   "wave": "0...10..."
+  },
+  {
+   "name": "io_ack",
+   "wave": "0...10..."
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "edge": [
+  "a~>b 2 cycles"
+ ]
+}

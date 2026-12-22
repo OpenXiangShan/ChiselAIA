@@ -1,0 +1,33 @@
+[[sec-list-tables]]
+== Tables
+
+[cols="93,7",width=100%,frame=none,grid=none,role=front-list]
+|===
+|<<tab-revisions,Table 1-1: Revision History>> >|1
+|<<tab-known-issues,Table 2-1: Known Issues>> >|3
+|<<tab-port-params,Table 4-1: Bus Ports>> >|8
+|<<tab-imsic-params,Table 4-2: IMSIC Parameters>> >|10
+|<<tab-aplic-params,Table 4-3: APLIC Parameters>> >|11
+|<<tab-imsic-buffers,Table 5-1: IMSIC Bus-Side Buffers>> >|17
+|<<tab-imsic-windows,Table 5-2: IMSIC Address Windows>> >|19
+|<<tab-axi4tolite-states,Table 5-3: AXI4-Lite Converter Write States>> >|22
+|<<tab-axi4tolite-legality,Table 5-4: AXI4-Lite Converter Write Legality>> >|23
+|<<tab-axi4tolite-other,Table 5-5: AXI4-Lite Converter Downstream and Read Behaviour>> >|24
+|<<tab-msi-handshake-states,Table 6-1: MSI Handshake States>> >|27
+|<<tab-msi-link-cycles,Table 6-2: MSI Link Cycles with the Async Bridge>> >|28
+|<<tab-msi-link-cycles-nobridge,Table 6-3: MSI Link Cycles without the Async Bridge>> >|28
+|<<tab-intfile-numbering,Table 7-1: Interrupt-File Numbering>> >|31
+|<<tab-intfile-registers,Table 7-2: Interrupt-File Registers>> >|31
+|<<tab-topei-example,Table 7-3: Top Interrupt for Identities 5 and 9 Pending and Enabled>> >|34
+|<<tab-csr-signals,Table 8-1: CSR Interface Signals>> >|39
+|<<tab-iselect-map,Table 8-2: Register Numbers of an Interrupt File>> >|41
+|<<tab-csr-operations,Table 8-3: CSR Operations>> >|43
+|<<tab-aplic-buffers,Table 9-1: Storage Elements of an APLIC Domain>> >|46
+|<<tab-aplic-registers,Table 10-1: APLIC Domain Registers>> >|50
+|<<tab-aplic-pending-rules,Table 11-1: Pending-Bit Changes by Source Mode>> >|55
+|<<tab-send-states,Table 12-1: MSI Send States>> >|59
+|<<tab-imsic-latency,Table 13-1: IMSIC Latencies, MSI Write to Interrupt Pending>> >|66
+|<<tab-msi-cycles,Table 13-2: Steps of an MSI Write to an Interrupt File>> >|66
+|<<tab-aplic-latency,Table 13-3: APLIC Latencies, Wired Input or genmsi Write to MSI>> >|68
+|<<tab-wired-cycles,Table 13-4: Steps of a Wired Interrupt to an MSI>> >|68
+|===

@@ -1,0 +1,63 @@
+[[sec-terminology]]
+== Terminology
+
+The following terminology is used in this document:
+
+[cols="1,4",frame=all,grid=all]
+|===
+| Active source | A source of an APLIC domain whose sourcecfg has D = 0 and a source mode other than Inactive.
+| AIA | Advanced Interrupt Architecture, the RISC-V interrupt architecture that defines the IMSIC and the APLIC.
+| APLIC | Advanced Platform-Level Interrupt Controller. It receives wired interrupts and, in this design, forwards them to the harts as MSIs.
+| Async bridge | The pair of 3-stage synchronizers that carry the MSI handshake of an IMSIC between its bus clock and its CPU clock.
+| AXI4 | The AMBA AXI protocol, version 4, used by the ports of the AXI4 variants of the IPs.
+| Bus clock | The clock of the bus side of an IMSIC, on which its bus port, its MSI FIFO and its handshake state machine run.
+| Bus side | The part of an IMSIC that receives MSI writes from the bus and passes them to the CPU side.
+| Claim | The clearing of the pending bit of the top interrupt of an interrupt file, which the hart requests by a write to a *topei register.
+| CPU clock | The clock of the CPU side of an IMSIC, on which its interrupt files run.
+| CPU side | The part of an IMSIC that holds the interrupt files and the CSR interface to its hart.
+| CSR | Control and Status Register of a hart.
+| CSR unit | The part of a hart that holds its CSRs. It accesses the interrupt-file registers through the indirect register access and receives the interrupt signals of the IMSIC.
+| Documented configuration | The parameter set for which this document gives sizes and timings: the default IMSIC parameters, and the default APLIC parameters with groupsNum = 2 and membersNum = 2 (see <<sec-config-options>>).
+| Domain | An interrupt domain of the APLIC. This design has a machine-level domain (M domain) and a supervisor-level domain (S domain).
+| eidelivery | The interrupt-file register that enables delivery of interrupts from the file, or selects delivery from the APLIC instead.
+| eie | The interrupt-enable bits of an interrupt file, one per identity, held as eight 64-bit registers.
+| EIID | External Interrupt Identity, the identity that an MSI carries and that selects a pending bit in an interrupt file.
+| eip | The interrupt-pending bits of an interrupt file, one per identity, held as eight 64-bit registers.
+| eithreshold | The interrupt-file register that, when not zero, masks the identities equal to or above its value.
+| Extempore MSI | An MSI that software asks the APLIC to send through the genmsi register, independent of any interrupt source.
+| FIFO | First-In, First-Out buffer.
+| File f | The interrupt file with the flat index f, 0 to 8: file 0 is the M file, file 1 the S file and files 2 to 8 are guest files 1 to 7 (see <<tab-intfile-numbering>>). Guest file g is file 1 + g.
+| Four-phase handshake | A handshake in which the request rises, the acknowledge rises, the request falls and the acknowledge falls before the next transfer can start.
+| Gateway | The block at the CPU-side end of the MSI link that detects each new request and gives its identity and a set pulse to one interrupt file.
+| Group | A set of harts that the APLIC addresses with one group number. A hart index holds the group number in its upper bits.
+| Guest index | The number of a guest interrupt file of a hart, 1 to 7 in the documented configuration.
+| Guest interrupt file | An interrupt file of a hart for a virtual supervisor (VS) level, selected by the hart's hstatus.VGEIN field.
+| Hart | A RISC-V hardware thread.
+| Hart index | The number by which the APLIC addresses a hart: the group number in the upper bits and the member number in the lower bits.
+| hgeip | The hypervisor CSR whose bits 1 to GEILEN show the pending guest external interrupts of the guest files.
+| IMSIC | Incoming Message-Signalled Interrupt Controller. One IMSIC per hart holds the hart's interrupt files.
+| Interrupt file | The set of pending and enable bits, with eidelivery and eithreshold, for one privilege level of a hart: machine (M), supervisor (S) or one guest (VS).
+| iselect | The CSR that selects the register reached by the indirect register access of the hart (mireg, sireg, vsireg); its value is the register number of the CSR interface.
+| M window, S/VS window | The two address windows of the bus port of an IMSIC: the M window holds the page of the M file, the S/VS window the pages of the S file and the guest files.
+| Member | A hart within a group. A hart index holds the member number in its lower bits.
+| mip | The machine interrupt-pending CSR of a hart; its MEIP and SEIP bits show the external interrupts of the M and S files.
+| MSI | Message-Signalled Interrupt, an interrupt sent as a write to a memory-mapped register.
+| MSI FIFO | The 8-entry FIFO of the bus side of an IMSIC that holds the accepted MSIs until the MSI link takes them.
+| MSI link | The request and acknowledge handshake, with the 13-bit MSI, that carries each MSI from the bus side to the CPU side of an IMSIC.
+| OKAY, SLVERR | The AXI4 responses for a successful access and for a slave error.
+| Pending-write rule | The single rule of an APLIC domain through which every change of a pending bit passes (see <<sec-aplic-pending>>).
+| Platform delivery | Delivery of interrupts to a privilege level from a platform interrupt controller instead of from the interrupt file, selected by eidelivery = 0x4000_0000.
+| PutFull, AccessAck | The TileLink write request with a full mask and its response without data; Get and AccessAckData are the read request and its response.
+| Rectified input | The value of a wired interrupt input after inversion for the active-low and falling-edge source modes.
+| Send state machine | The 1-bit state machine of an APLIC domain (idle, waiting_ack) that allows one MSI to be outstanding at a time.
+| Set pulse | The one-cycle signal of the gateway that sets the pending bit of the identity of an MSI in one interrupt file.
+| TEE | Trusted Execution Environment. The TEE option of the IMSIC adds a second set of interrupt files for the trusted world.
+| TileLink (TL) | The SiFive on-chip bus protocol used by the ports of the TileLink variants of the IPs.
+| topei | The top external interrupt of an interrupt file: the identity of its highest-priority pending and enabled interrupt that is not masked by eithreshold, or 0.
+| topi | The top interrupt of an APLIC domain: the number of its lowest-numbered pending and enabled source, or 0.
+| Trigger | The one-cycle signal of an APLIC source that is 1 when its rectified input rises.
+| vgein | The guest-file select of the hart, the value of its hstatus.VGEIN field.
+| VS | Virtual Supervisor, the supervisor level of a guest.
+| Write handler | The logic of the bus side of an IMSIC that checks each write to seteipnum_le of one interrupt file and passes a valid MSI to the arbiter.
+| XLEN | The register width of the hart, 64 in this design.
+|===

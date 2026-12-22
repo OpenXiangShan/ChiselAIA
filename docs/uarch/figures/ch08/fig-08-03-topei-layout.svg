@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="547.7" height="97.7" viewBox="6.2 14.2 547.7 97.7">
+<rect data-bg="1" x="6.2" y="14.2" width="547.7" height="97.7" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="82.7" height="34.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="61.4" y="60.0" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="26.0" y="34.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">31</text>
+<text x="96.7" y="34.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">25</text>
+<rect x="102.7" y="40.0" width="177.3" height="34.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="191.4" y="60.0" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">interrupt identity (topei)</text>
+<text x="108.7" y="34.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">24</text>
+<text x="274.0" y="34.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">16</text>
+<rect x="280.0" y="40.0" width="82.7" height="34.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="321.4" y="60.0" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="286.0" y="34.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">15</text>
+<text x="356.7" y="34.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">9</text>
+<rect x="362.7" y="40.0" width="177.3" height="34.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="451.4" y="60.0" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">interrupt priority (topei)</text>
+<text x="368.7" y="34.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">8</text>
+<text x="534.0" y="34.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">0</text>
+<text x="280.0" y="96.0" font-family="Carlito" font-size="8.604206500956023" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">toCSR_topeis_0 (M), toCSR_topeis_1 (S), toCSR_topeis_2 (VS): 32 bits each</text>
+<rect x="7.2" y="15.2" width="545.7" height="95.7" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

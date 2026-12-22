@@ -1,0 +1,83 @@
+[[sec-performance]]
+== Performance
+
+All values in this chapter are given in clock cycles between the ports of one IP, with the bus clock and the CPU clock of the IMSIC taken to be the same clock. Each latency is counted from the clock edge at which the first event is sampled to the clock edge after which the last event is visible at the ports of the IP.footnote:[The present TileLink and AXI4 IMSIC wrappers always build the async bridge (see <<sec-imsic-params>> and <<sec-known-issues,known issue 1>>), so that the values given for an IMSIC with the bridge disabled apply only once that issue is fixed.]
+
+[[sec-latency]]
+=== IMSIC Latencies
+
+The latency of an MSI through an IMSIC is listed in <<tab-imsic-latency>> for each variant. It runs from the edge at which the bus port accepts the MSI write to the edge after which the pending signal and the top-interrupt output of the file change.
+
+[[tab-imsic-latency]]
+.IMSIC Latencies, MSI Write to Interrupt Pending
+[cols="7,30,13,50",options="header"]
+|===
+|S.No. |IMSIC |Latency (cycles) |Comment
+
+|1 |TileLink, async bridge disabled |3 |See <<tab-msi-cycles>>.
+|2 |TileLink, async bridge enabled |6 |The 3-stage synchronizer of the request adds 3 cycles.
+|3 |AXI4, async bridge enabled |5 |Counted from acceptance on the port, 2 cycles after AW and W valid: 7 cycles from AW and W valid.
+|===
+
+The latencies of the other steps inside the IMSIC, such as the read of an interrupt-file register by the hart and the claim of the top interrupt, are given with the steps in <<sec-csr-interface>> and <<sec-interrupt-files>>.
+
+An MSI goes through the steps listed in <<tab-msi-cycles>>, along the path of <<fig-msi-path>>, whose call-outs are the step numbers of the table. Edge 0 is the clock edge at which the bus port accepts the write; for the AXI4 IMSIC it is the edge at which the write address and the write data are both accepted. The steps of the TileLink IMSIC without the bridge are shown in <<fig-wave-msi-to-pending>>, and the link part of the AXI4 IMSIC with the bridge in <<fig-wave-msi-link-handshake>>.
+
+[[tab-msi-cycles]]
+.Steps of an MSI Write to an Interrupt File
+[cols="7,51,14,14,14",options="header"]
+|===
+|S.No. |Step |TileLink, no bridge (edge) |TileLink, bridge (edge) |AXI4, bridge (edge)
+
+|1 |The bus port returns the write response. |After 0 |After 0 |After 1
+|2 |The MSI has passed the FIFO of the bus side; the handshake state machine has taken it and raises the request of the MSI link. |After 1 |After 1 |After 0
+|3 |The request has reached the gateway (with the bridge, through the 3-stage synchronizer), and the gateway gives the identity to the target interrupt file for one cycle. |After 2 |After 5 |After 4
+|4 |The pending bit of the identity is set; the pending signal and the top interrupt of the file change. |After 3 |After 6 |After 5
+|5 |The acknowledge has reached the bus side (with the bridge, through the synchronizer of the bus side), and the request is lowered. |After 3 |After 9 |After 8
+|6 |The low acknowledge has reached the bus side; the handshake state machine is idle and can take the next MSI from the FIFO. |After 5 |After 17 |After 16
+|===
+
+[[fig-msi-path]]
+.IMSIC MSI Path (TileLink IMSIC)
+image::ch13/fig-13-01-msi-path.svg[IMSIC MSI Path (TileLink IMSIC),pdfwidth=100%]
+
+[[sec-aplic-latency]]
+=== APLIC Latencies
+
+The latencies of the APLIC, from a wired input or a genmsi write to the MSI on its MSI port, are the same for the TileLink and AXI4 APLICs and are listed in <<tab-aplic-latency>>. They are given for a slave that accepts the MSI write in the cycle in which it is offered and responds in the next cycle; each cycle by which the slave delays acceptance adds one cycle, and the comment gives the values for an AXI4 slave that raises AWREADY and WREADY together 2 cycles after the request.
+
+[[tab-aplic-latency]]
+.APLIC Latencies, Wired Input or genmsi Write to MSI
+[cols="7,30,26,11,26",options="header"]
+|===
+|S.No. |From |To |Latency (cycles) |Comment
+
+|1 |Wired input of an edge-sensitive source of the M domain first sampled high |MSI offered on the MSI port |3 |The same for a level-sensitive source delegated to the S domain.
+|2 |Wired input first sampled high, as in row 1 |MSI write accepted on the MSI port |4 |6 when the AXI4 slave raises AWREADY and WREADY 2 cycles after the request.
+|3 |Write to genmsi accepted on the register port |Extempore MSI offered on the MSI port |1 |
+|4 |Write to genmsi accepted on the register port |MSI write accepted on the MSI port |2 |4 when the AXI4 slave raises AWREADY and WREADY 2 cycles after the request.
+|===
+
+The wired interrupt of row 2 of <<tab-aplic-latency>> goes through the steps listed in <<tab-wired-cycles>>, from the first clock edge that samples the input high (edge 0); in both columns the slave returns the write response in the cycle after it accepts the write.
+
+[[tab-wired-cycles]]
+.Steps of a Wired Interrupt to an MSI
+[cols="7,55,19,19",options="header"]
+|===
+|S.No. |Step |Slave ready at once (edge) |Slave ready 2 cycles later (edge)
+
+|1 |The input has passed the 3-stage synchronizer of the domain and its rising edge is detected. |After 2 |After 2
+|2 |The pending bit of the source is set; the source is the top interrupt of the domain, and the domain offers its MSI. |After 3 |After 3
+|3 |The MSI write is accepted on the MSI port. |At 4 |At 6
+|4 |The acknowledge of the MSI write is received; the pending bit of the source is cleared and the domain is idle again. |After 5 |After 7
+|===
+
+[[sec-throughput]]
+=== Throughput
+
+The throughput of the IPs is limited at the following four points:
+
+. *Bus port of an IMSIC*: Each window of the TileLink IMSIC accepts at most one write every 2 cycles, since its 1-entry request queue accepts no request in the cycle in which it holds one (see <<sec-imsic-windows>>); the writes of one master to one file are accepted every second cycle (see <<fig-wave-imsic-write-backpressure>>). The AXI4-Lite converter of the AXI4 IMSIC handles one write at a time: a write is accepted on the port 2 cycles after AW and W become valid, and the converter takes the next write 5 cycles after the previous one became valid (see <<fig-wave-axi4tolite-write>>). Both rates hold while the 8-entry MSI FIFO has room.
+. *MSI link of an IMSIC*: Once the FIFO has filled, MSIs reach the interrupt files at one every 17 cycles with the async bridge and one every 5 cycles without it (see <<sec-msi-link-timing>>).
+. *MSI port of an APLIC domain*: Each domain has one MSI outstanding (see <<sec-aplic-msi>>). With the slave of <<tab-wired-cycles>>, the domain is idle again 2 cycles after it offers the MSI. The crossbar accepts one MSI per cycle, so of two MSIs offered in the same cycle, one is accepted 1 cycle later.
+. *Register port of an APLIC domain*: One register access every 2 cycles (see <<sec-aplic-register-access>>).

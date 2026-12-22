@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604.7" height="432.7" viewBox="30.5 -9.2 604.7 432.7">
+<rect data-bg="1" x="30.5" y="-9.2" width="604.7" height="432.7" fill="#ffffff"/>
+<rect x="120.0" y="60.0" width="360.0" height="160.0" rx="0" fill="#ffffff" stroke="#1f3864" stroke-width="0.9"/>
+<rect x="250.9" y="60.0" width="98.2" height="16.2" rx="0" fill="#1f3864" stroke="#1f3864" stroke-width="0.9"/>
+<text x="300.0" y="71.8" font-family="Carlito" font-size="10.447965036875171" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">IMSIC (TLIMSIC)</text>
+<rect x="136.0" y="88.0" width="110.0" height="104.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="191.0" y="132.6" font-family="Carlito" font-size="10.447965036875171" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Bus side</text>
+<text x="191.0" y="144.9" font-family="Carlito" font-size="9.21879267959574" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">axireg</text>
+<text x="191.0" y="155.9" font-family="Carlito" font-size="9.21879267959574" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">bus clock</text>
+<rect x="354.0" y="88.0" width="110.0" height="104.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="409.0" y="132.6" font-family="Carlito" font-size="10.447965036875171" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">CPU side</text>
+<text x="409.0" y="144.9" font-family="Carlito" font-size="9.21879267959574" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">imsic</text>
+<text x="409.0" y="155.9" font-family="Carlito" font-size="9.21879267959574" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">CPU clock</text>
+<rect x="138.5" y="8.5" width="110.0" height="24.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="136.0" y="6.0" width="110.0" height="24.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="191.0" y="21.7" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Bus master</text>
+<rect x="535.9" y="120.5" width="84.0" height="44.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="533.4" y="118.0" width="84.0" height="44.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="575.4" y="137.4" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Hart</text>
+<text x="575.4" y="149.9" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">CSR unit</text>
+<rect x="222.5" y="266.5" width="160.0" height="24.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="220.0" y="264.0" width="160.0" height="24.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="300.0" y="279.7" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Clocks and resets</text>
+<polygon points="163.8,30.0 163.8,79.0 160.0,79.0 170.0,88.0 180.0,79.0 176.2,79.0 176.2,30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<polygon points="205.8,88.0 205.8,39.0 202.0,39.0 212.0,30.0 222.0,39.0 218.2,39.0 218.2,88.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="154.0" y="40.0" font-family="Carlito" font-size="8.142060038240919" font-weight="bold" font-style="normal" fill="#000" text-anchor="end">auto_axireg_xbar_in_a_*</text>
+<text x="154.0" y="51.3" font-family="Carlito" font-size="8.142060038240919" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">TileLink A, 69</text>
+<text x="228.0" y="40.0" font-family="Carlito" font-size="8.142060038240919" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">auto_axireg_xbar_in_d_*</text>
+<text x="228.0" y="51.3" font-family="Carlito" font-size="8.142060038240919" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">TileLink D, 12</text>
+<rect x="45.7" y="29.6" width="9.4" height="13.5" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="50.4" y="40.9" font-family="Carlito" font-size="11.062551215514887" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">1</text>
+<path d="M246.0,112.0 L350.5,112.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="354.0,112.0 347.0,109.2 347.0,114.8" fill="#000000"/>
+<text x="264.1" y="108.8" font-family="Carlito" font-size="9.910406992624965" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">2</text>
+<text x="272.1" y="108.8" font-family="Carlito" font-size="8.671606118546844" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">msiio_vld_req</text>
+<path d="M333.0,116.0 L339.0,108.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="337.0" y="107.0" font-family="Carlito" font-size="8.142060038240917" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">1</text>
+<path d="M246.0,140.0 L350.5,140.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="354.0,140.0 347.0,137.0 347.0,143.0" fill="#000000"/>
+<text x="272.1" y="136.8" font-family="Carlito" font-size="8.671606118546844" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">msiio_data</text>
+<path d="M333.0,144.0 L339.0,136.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="337.0" y="135.0" font-family="Carlito" font-size="8.142060038240917" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">13</text>
+<path d="M354.0,168.0 L249.5,168.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="246.0,168.0 253.0,170.8 253.0,165.2" fill="#000000"/>
+<text x="272.1" y="164.8" font-family="Carlito" font-size="8.671606118546844" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">msiio_vld_ack</text>
+<path d="M333.0,172.0 L339.0,164.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="337.0" y="163.0" font-family="Carlito" font-size="8.142060038240917" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">1</text>
+<polygon points="464.0,121.8 524.4,121.8 524.4,118.0 533.4,128.0 524.4,138.0 524.4,134.2 464.0,134.2" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<polygon points="533.4,145.8 473.0,145.8 473.0,142.0 464.0,152.0 473.0,162.0 473.0,158.2 533.4,158.2" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="486.0" y="101.7" font-family="Carlito" font-size="8.142060038240919" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">toCSR_*</text>
+<text x="486.0" y="113.0" font-family="Carlito" font-size="8.142060038240919" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">172</text>
+<text x="486.0" y="175.0" font-family="Carlito" font-size="8.142060038240919" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">fromCSR_*</text>
+<text x="486.0" y="186.3" font-family="Carlito" font-size="8.142060038240919" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">90</text>
+<rect x="520.4" y="91.3" width="9.4" height="13.5" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="525.1" y="102.6" font-family="Carlito" font-size="11.062551215514887" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">3</text>
+<rect x="528.7" y="164.6" width="9.4" height="13.5" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="533.4" y="175.9" font-family="Carlito" font-size="11.062551215514887" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">4</text>
+<polygon points="184.8,264.0 184.8,201.0 181.0,201.0 191.0,192.0 201.0,201.0 197.2,201.0 197.2,264.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<polygon points="402.8,264.0 402.8,201.0 399.0,201.0 409.0,192.0 419.0,201.0 415.2,201.0 415.2,264.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="207.0" y="236.0" font-family="Carlito" font-size="8.142060038240919" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">soc_clock, soc_reset</text>
+<text x="207.0" y="247.3" font-family="Carlito" font-size="8.142060038240919" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">1, 1</text>
+<text x="393.0" y="236.0" font-family="Carlito" font-size="8.142060038240919" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">clock, reset</text>
+<text x="393.0" y="247.3" font-family="Carlito" font-size="8.142060038240919" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">1, 1</text>
+<rect x="295.4" y="225.6" width="9.4" height="13.5" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="300.1" y="236.9" font-family="Carlito" font-size="11.062551215514887" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">5</text>
+<rect x="45.7" y="302.1" width="574.2" height="106.1" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.25"/>
+<rect x="45.7" y="302.1" width="29.2" height="16.2" rx="0" fill="#1f3864" stroke="#000000" stroke-width="1.25"/>
+<text x="60.3" y="313.8" font-family="Carlito" font-size="10.447965036875171" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Key</text>
+<text x="52.6" y="333.5" font-family="Carlito" font-size="11.15" font-weight="bold" fill="#e00000">1</text>
+<text x="63.38" y="333.5" font-family="Carlito" font-size="9.25" font-weight="bold" fill="#000">Bus port: </text>
+<text x="102.47" y="333.5" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">MSI writes from a bus master into the interrupt files:</text>
+<text x="63.38" y="344.8" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">TileLink A channel in, D channel out.</text>
+<text x="52.6" y="360.3" font-family="Carlito" font-size="11.15" font-weight="bold" fill="#e00000">2</text>
+<text x="63.38" y="360.3" font-family="Carlito" font-size="9.25" font-weight="bold" fill="#000">MSI link: </text>
+<text x="101.07" y="360.3" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">Request, 13-bit identity and file index, and acknowledge</text>
+<text x="63.38" y="371.5" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">between the bus side and the CPU side.</text>
+<text x="52.6" y="387.0" font-family="Carlito" font-size="11.15" font-weight="bold" fill="#e00000">3</text>
+<text x="63.38" y="387.0" font-family="Carlito" font-size="9.25" font-weight="bold" fill="#000">To the hart: </text>
+<text x="112.70" y="387.0" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">Pending signals, top interrupts and delivery selects of</text>
+<text x="63.38" y="398.3" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">the interrupt files; read data and illegal flag of the register accesses.</text>
+<text x="340.2" y="333.5" font-family="Carlito" font-size="11.15" font-weight="bold" fill="#e00000">4</text>
+<text x="350.94" y="333.5" font-family="Carlito" font-size="9.25" font-weight="bold" fill="#000">From the hart: </text>
+<text x="410.74" y="333.5" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">Indirect register accesses and claims of the top</text>
+<text x="350.94" y="344.8" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">interrupts.</text>
+<text x="340.2" y="360.3" font-family="Carlito" font-size="11.15" font-weight="bold" fill="#e00000">5</text>
+<text x="350.94" y="360.3" font-family="Carlito" font-size="9.25" font-weight="bold" fill="#000">Clocks and resets: </text>
+<text x="423.68" y="360.3" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">Bus clock and reset of the bus side; CPU clock and</text>
+<text x="350.94" y="371.5" font-family="Carlito" font-size="9.25" font-weight="normal" fill="#000">reset of the CPU side.</text>
+<rect x="31.5" y="-8.2" width="602.7" height="430.7" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

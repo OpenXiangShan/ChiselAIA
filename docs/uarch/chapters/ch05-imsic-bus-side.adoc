@@ -1,0 +1,179 @@
+[[sec-imsic-bus-side]]
+== IMSIC Bus Side
+
+The bus side of an IMSIC receives the MSI writes from the bus port, checks each written identity and passes the valid ones, one at a time, to the CPU side. It runs on the bus clock (see <<sec-clock-reset>>). Its place in the IMSIC is shown in <<fig-imsic>>.
+
+[[sec-imsic-buffers]]
+=== Buffers
+
+The bus side of the TileLink IMSIC is shown in detail in <<fig-imsic-bus-side>>. It holds the 6 buffers listed in <<tab-imsic-buffers>>.
+
+[[tab-imsic-buffers]]
+.IMSIC Bus-Side Buffers
+[cols="7,26,15,52",options="header"]
+|===
+|S.No. |Buffer |Size |Comment
+
+|1 |M window request queue (Queue1_RegMapperInput) |1 × 47 bits |Holds a register request of the M window between its acceptance and its bus response: read flag (1 bit), word index (10 bits), data (32 bits) and byte mask (4 bits).
+|2 |S/VS window request queue (Queue1_RegMapperInput_1) |1 × 50 bits |The same for the S/VS window, with a 13-bit word index.
+|3 |D-channel source and size registers (sourceReg, sizeReg and sourceReg_1, sizeReg_1) |2 × (16 + 2) bits |One pair for each window. Each holds the source and size of the last accepted request for its bus response (TileLink IMSIC only).
+|4 |Write-response holders (respValid_o) |9 × 1 bit |One for each interrupt file. Holds the pending bus response of an accepted write to the file (see <<sec-imsic-write-handlers>>).
+|5 |MSI FIFO (fifo_sync) |8 × 13 bits |Holds the accepted 13-bit MSIs until the MSI link takes them (see <<sec-imsic-fifo>>).
+|6 |MSI link data register (msi_id_data) |1 × 13 bits |Holds the MSI that is on the MSI link (see <<sec-msi-link-signals>>).
+|===
+
+[[sec-imsic-windows]]
+=== Address Windows and seteipnum Registers
+
+The bus port decodes the two windows listed in <<tab-imsic-windows>> at a 17-bit IMSIC-local address; the values in brackets are those of the documented configuration. Each window has its own register mapper behind the local crossbar. The word index of an access is address[11:2] in the M window and address[14:2] in the S/VS window.
+
+[page-layout=landscape]
+<<<
+
+[[fig-imsic-bus-side]]
+.IMSIC Bus Side (TileLink IMSIC)
+image::ch05/fig-05-02-bus-side.svg[IMSIC Bus Side (TileLink IMSIC),pdfwidth=100%]
+
+[page-layout=portrait]
+<<<
+
+[[tab-imsic-windows]]
+.IMSIC Address Windows
+[cols="7,15,30,48",options="header"]
+|===
+|S.No. |Window |IMSIC-local addresses |Contents
+
+|1 |M window |mAddr to mAddr + 0xFFF (0x0_0000 to 0x0_0FFF) |The page of file 0, the M file: 4 KiB.
+|2 |S/VS window |sgAddr to sgAddr + 2^n^ − 1, where n = log~2~(1 + geilen) rounded up + 12 (0x1_0000 to 0x1_7FFF) |The page of file 1, the S file, at offset 0, and the page of guest file g (file 1 + g) at offset g · 0x1000: 32 KiB.
+|===
+
+Each interrupt file has exactly one 32-bit register, seteipnum_le, at offset 0 of its 4 KiB page. Reads of seteipnum_le return 0. Every other offset reads 0 and ignores writes, and seteipnum_be (offset 4) is not implemented.
+
+A window access goes through its register mapper as follows:
+
+. *Acceptance*: The window accepts one request at a time: it holds the request in its 1-entry request queue until the response is taken. In the TileLink IMSIC, it keeps the 16-bit A-channel source and the size of the accepted request for the D response.
+. *Request type*: A request with opcode Get (4) is a read and every other request a write; reads and writes of 1 to 4 bytes are accepted.
+. *Response*: The window answers a read with AccessAckData and a write with AccessAck, at the earliest in the cycle after acceptance; a write to seteipnum_le is answered as described in <<sec-imsic-write-handlers>>.
+
+[[sec-imsic-write-handlers]]
+=== Write Handlers
+
+The bus side holds one write handler for each of the 9 interrupt files. The handling of a write to seteipnum_le is shown in <<fig-imsic-write-flow>>.
+
+[[fig-imsic-write-flow]]
+.seteipnum Write Handling
+image::ch05/fig-05-03-write-flow.svg[seteipnum Write Handling,pdfwidth=87%]
+
+A write to seteipnum_le of file f goes through the following 7 steps, whose numbers are the call-outs of <<fig-imsic-write-flow>>:
+
+. *Request queue*: The window accepts the write only when its 1-entry request queue has room in the same cycle; otherwise the write waits on the bus.
+. *Full-word check*: If the write is not to offset 0 of a file page, or not all 4 byte-mask bits are set, then the write is accepted and answered without effect.
+. *Response check*: If the write-response holder of the file still holds the response of an earlier write, then the handler does not accept the write, and the write waits.
+. *Identity check*: The write carries a valid identity when data ≠ 0 and data < 2^9^ (all 32 bits compared). A valid write raises arbiter input f. An invalid write is accepted and dropped, and the write-response holder is set for it as for a valid write, so that it is answered on the bus.
+. *Arbitration*: The handler accepts a valid write only when the arbiter grants input f and the FIFO has room in the same cycle (see <<sec-imsic-arbiter>> and <<sec-imsic-fifo>>); otherwise the write waits.
+. *Enqueue*: At the clock edge that accepts the write, the 13-bit MSI enters the FIFO, and the handler sets the write-response holder of the file.
+. *Response*: The window drives the bus response in the next cycle, and the holder is cleared when the bus takes it.
+
+If the write-response holder is set and cleared in the same cycle, the set wins. The bus write response therefore means that the MSI has entered the FIFO, not that its pending bit is set.
+
+A burst of 20 MSIs (identities 0x15 to 0x28) from one master to the M file of a TileLink IMSIC without the async bridge is shown in <<fig-wave-imsic-write-backpressure>>, in two rows. Cycle 0 is the cycle in which the first write is accepted. The fifo_sync entries lane is computed from the FIFO pointers, since the FIFO has no count register.
+
+[[fig-wave-imsic-write-backpressure]]
+.IMSIC Write Back-pressure (TileLink IMSIC, Async Bridge Disabled)
+image::ch05/wave-imsic-write-backpressure.svg[IMSIC Write Back-pressure (TileLink IMSIC, Async Bridge Disabled),pdfwidth=100%]
+
+The cycles in <<fig-wave-imsic-write-backpressure>> are as follows:
+
+. *Cycles 0 and 1*: The first write (data 15) is accepted in cycle 0 and enters the FIFO at the end of the cycle. Its response is valid in cycle 1 together with the write-response holder, which holds the A-channel ready low, so the writes of one master are accepted at most every second cycle.
+. *Cycles 2 to 24*: Writes 16 to 21 are accepted every second cycle, while the MSI link takes one MSI every 5 cycles; the FIFO fills from 0 to 7 entries.
+. *Cycles 25 to 43*: With the FIFO full, each waiting write is accepted in the cycle after a dequeue (cycles 27, 32, 37 and 42): one write every 5 cycles, the rate of the MSI link.
+
+[[sec-imsic-arbiter]]
+=== Arbiter
+
+The 9 write handlers share the FIFO through a 9-input round-robin arbiter with a 4-bit last-grant register, which holds the index of the last granted input and resets to 0. The arbiter grants the lowest-numbered requesting input above the last grant, or else the lowest-numbered requesting input. The last-grant register is updated only when the FIFO takes the arbiter output.
+
+[[sec-imsic-fifo]]
+=== MSI FIFO and Back-pressure
+
+The FIFO holds 8 entries of 13 bits in flops. It has no flow-through and no pipelined path: an MSI that enters the FIFO at a clock edge can leave it at the next edge at the earliest. The FIFO gives its oldest entry to the handshake state machine of the MSI link (see <<sec-msi-handshake>>).
+
+When the FIFO is full, the arbiter output is not ready, so the write handlers stall and the bus port back-pressures through the request queue; no MSI write is lost. Once the FIFO is full, a burst is accepted at the rate of the MSI link (see <<sec-msi-link-timing>>).
+
+[[sec-imsic-axi4]]
+=== AXI4 Variant
+
+The bus side of the AXI4 IMSIC puts an AXI4-Lite converter in front of the blocks of the TileLink variant: a crossbar, two register mappers, the write handlers, the FIFO and the handshake state machine (<<sec-imsic-windows>> to <<sec-imsic-fifo>>). The converter reduces the AXI4 port to single 32-bit writes; its write state machine is shown in <<fig-axi4tolite-fsm>>.
+
+[[fig-axi4tolite-fsm]]
+.AXI4-Lite Converter Write State Machine
+image::ch05/fig-05-04-axi4tolite.svg[AXI4-Lite Converter Write State Machine,pdfwidth=65%]
+
+The converter handles one write at a time with a 2-bit state register and the three states listed in <<tab-axi4tolite-states>>; each state holds while its exit condition is false.
+
+[[tab-axi4tolite-states]]
+.AXI4-Lite Converter Write States
+[cols="7,12,11,30,40",options="header"]
+|===
+|S.No. |State |Encoding |Outputs |Transition
+
+|1 |sIDLE |0 |None. |When AW and W are both valid: the converter latches the AW beat and the first W beat, next state sWCH. This is the reset state.
+|2 |sWCH |1 |A legal write is forwarded to the windows; AW ready and W ready (see below). |When the final W beat has been taken and the AW beat accepted and (the write is illegal or the downstream B is valid): next state sBCH.
+|3 |sBCH |2 |B valid on the AXI4 port. |When the upstream B ready is high: next state sIDLE.
+|===
+
+In sWCH, the converter also takes the remaining W beats of a burst. For a burst (AWLEN > 0), only the first W beat is forwarded, as one MSI; the converter takes the further W beats, drops them, and returns one B response for the whole burst.
+
+For a legal write, the converter raises AW ready and W ready of the port in the same cycle, once the window has accepted the write, so that a master that waits for both in the same cycle completes its write. The MSI enters the FIFO 1 cycle after the master raises AW and W valid; the write is accepted on the port 1 cycle later, and the B response follows 2 cycles after acceptance.
+
+A legal write and an illegal write through the converter of an AXI4 IMSIC are shown in <<fig-wave-axi4tolite-write>>: the legal write of EIID 3 to the M file, and a later write with AWSIZE = 1 (2 bytes). Cycle 0 is the first cycle in which AW and W are valid.
+
+[[fig-wave-axi4tolite-write]]
+.AXI4-Lite Converter Write (AXI4 IMSIC)
+image::ch05/wave-axi4tolite-write.svg[AXI4-Lite Converter Write (AXI4 IMSIC),pdfwidth=100%]
+
+The cycles in <<fig-wave-axi4tolite-write>> are as follows:
+
+. *Cycles 0 to 5*: The legal write follows the timing above: it is forwarded and enters the FIFO in cycle 1, is accepted on the port in cycle 2, and receives B = OKAY in cycle 4; the converter is in sIDLE again in cycle 5.
+. *Cycles 139 to 145*: The illegal write (size 1) is latched at the end of cycle 139 but neither forwarded nor enqueued. It is accepted in cycle 141 and answered in cycle 143 with SLVERR.
+
+The converter treats a write as illegal, drops it and does not forward it, under the conditions listed in <<tab-axi4tolite-legality>>.
+
+[[tab-axi4tolite-legality]]
+.AXI4-Lite Converter Write Legality
+[cols="7,40,18,35",options="header"]
+|===
+|S.No. |Condition |B response |Comment
+
+|1 |addr[11:0] ≠ 0 |OKAY (2'b00) |Not offset 0 of a file page.
+|2 |size ≠ 2 |SLVERR (2'b10) |Not a 4-byte beat.
+|3 |strb ∉ {0xF, 0x0} |SLVERR (2'b10) |Partial word.
+|4 |addr[1:0] ≠ 0 |SLVERR (2'b10) |Misaligned.
+|5 |lock = 1 |OKAY (2'b00) |Exclusive access.
+|6 |strb = 0 |OKAY (2'b00) |No byte written.
+|7 |None of the above |OKAY (2'b00) |Forwarded to the window.
+|===
+
+The behaviour of the converter toward the windows and for reads is listed in <<tab-axi4tolite-other>>.
+
+[[tab-axi4tolite-other]]
+.AXI4-Lite Converter Downstream and Read Behaviour
+[cols="7,25,68",options="header"]
+|===
+|S.No. |Item |Behaviour
+
+|1 |Downstream write |The AW beat is sent with ID 0 and size 2, the W beat with strobe 0xF and last 1, at the 17-bit IMSIC-local address.
+|2 |Reads |No read is forwarded; the downstream read channel does not exist. The converter answers each AR itself with data 0 in ARLEN + 1 beats, RLAST on the last beat, and RRESP SLVERR when the size is not 2 or addr[1:0] ≠ 0.
+|3 |Windows |Each window accepts a write only when AW and W are valid in the same cycle, gives reads priority over writes, and answers every access with OKAY (RLAST = 1 on a read).
+|===
+
+[[sec-tee]]
+=== TEE Option
+
+The TEE option is selected by the HasTEEIMSIC parameter. The documented configuration does not select it, so the TEE logic and its two ports, the world-select input and the notice output, are not generated.
+
+With the TEE option, the bus side of the IMSIC has a second register path at the TEE window addresses (see <<tab-imsic-params>>), and the CPU side holds a second IMSIC core for the trusted world. Both worlds share one bus port, and the windows of both worlds are reached through one local crossbar inside the IMSIC.
+
+The world-select input from the hart selects the IMSIC core of one world for the CSR interface: that core receives the access valid, the write valid and the S-level and VS-level claims. The M-level claim and the M-level outputs (the top interrupt, the platform-delivery select and the pending signal of the M file) always belong to the core of the normal world.
+
+The notice output is the OR of the S-level and VS-level pending signals of the other world: of the normal world when the world select is 1, and of the trusted world when it is 0.
