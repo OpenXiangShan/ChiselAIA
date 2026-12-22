@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net">
+<diagram id="p1" name="fig-12-01-send-states">
+<mxGraphModel dx="520" dy="230" grid="0" gridSize="10" guides="1" page="1" pageWidth="540" pageHeight="250" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="c2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#002060;strokeWidth=1;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="45.9" y="40.3" width="393.6" height="140.1" as="geometry"/></mxCell>
+<mxCell id="c3" value="&lt;i&gt;idle&lt;/i&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef3f8;strokeColor=#000000;strokeWidth=1;fontSize=9.1;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="112.5" y="82.5" width="75.0" height="75.0" as="geometry"/></mxCell>
+<mxCell id="c4" value="&lt;i&gt;waiting_ack&lt;/i&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef3f8;strokeColor=#000000;strokeWidth=1;fontSize=9.1;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="352.5" y="82.5" width="75.0" height="75.0" as="geometry"/></mxCell>
+<mxCell id="c5" value="" style="edgeStyle=none;html=1;rounded=0;jumpStyle=arc;endArrow=block;startArrow=none;endFill=1;startFill=1;endSize=7;startSize=7;strokeColor=#000000;strokeWidth=1;fontFamily=Calibri;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="78.5" y="119.99999999999999" as="sourcePoint"/><mxPoint x="112.5" y="120.0" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c6" value="reset" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=8.571428571428571;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="53.2" y="114.9" width="22.3" height="10.7" as="geometry"/></mxCell>
+<mxCell id="c7" value="" style="edgeStyle=none;curved=1;html=1;rounded=0;endArrow=classic;endFill=1;endSize=7;strokeColor=#000000;strokeWidth=1;fontFamily=Calibri;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="184.3" y="104.9" as="sourcePoint"/><mxPoint x="355.7" y="104.9" as="targetPoint"/><Array as="points"><mxPoint x="270.0" y="67.2"/></Array></mxGeometry></mxCell>
+<mxCell id="c8" value="io_msi_valid &amp;amp; io_msi_ready" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=8.0;spacing=0;rotation=0.0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="211.6" y="71.6" width="116.8" height="9.5" as="geometry"/></mxCell>
+<mxCell id="c9" value="" style="edgeStyle=none;curved=1;html=1;rounded=0;endArrow=classic;endFill=1;endSize=7;strokeColor=#000000;strokeWidth=1;fontFamily=Calibri;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="355.7" y="135.1" as="sourcePoint"/><mxPoint x="184.3" y="135.1" as="targetPoint"/><Array as="points"><mxPoint x="270.0" y="172.8"/></Array></mxGeometry></mxCell>
+<mxCell id="c10" value="io_ack" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=8.0;spacing=0;rotation=0.0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="255.5" y="159.0" width="29.1" height="9.5" as="geometry"/></mxCell>
+<mxCell id="c11" value="" style="edgeStyle=none;curved=1;html=1;rounded=0;endArrow=classic;endFill=1;endSize=7;strokeColor=#000000;strokeWidth=1;fontFamily=Calibri;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="132.4" y="86.9" as="sourcePoint"/><mxPoint x="167.6" y="86.9" as="targetPoint"/><Array as="points"><mxPoint x="99.8" y="69.4"/><mxPoint x="200.2" y="69.4"/></Array></mxGeometry></mxCell>
+<mxCell id="c12" value="no MSI offered,&lt;br&gt;or not accepted" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=8.0;spacing=0;rotation=0.0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="116.7" y="51.8" width="66.7" height="19.0" as="geometry"/></mxCell>
+<mxCell id="c13" value="" style="edgeStyle=none;curved=1;html=1;rounded=0;endArrow=classic;endFill=1;endSize=7;strokeColor=#000000;strokeWidth=1;fontFamily=Calibri;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="372.4" y="86.9" as="sourcePoint"/><mxPoint x="407.6" y="86.9" as="targetPoint"/><Array as="points"><mxPoint x="339.8" y="69.4"/><mxPoint x="440.2" y="69.4"/></Array></mxGeometry></mxCell>
+<mxCell id="c14" value="no acknowledge" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=8.0;spacing=0;rotation=0.0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="358.8" y="61.3" width="62.5" height="9.5" as="geometry"/></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

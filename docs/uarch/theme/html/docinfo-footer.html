@@ -1,0 +1,115 @@
+<script>
+(function () {
+  var toc = document.getElementById('toc');
+  if (!toc) return;
+  // wrap the list in a scroll area and add a header with the title and a filter box
+  var list = toc.querySelector('ul.sectlevel0, ul.sectlevel1');
+  var scroll = document.createElement('div'); scroll.id = 'toc-scroll';
+  toc.appendChild(scroll);
+  Array.prototype.slice.call(toc.querySelectorAll(':scope > ul')).forEach(function (u) { scroll.appendChild(u); });
+  var head = document.createElement('div'); head.id = 'toc-head';
+  var h1 = document.querySelector('#header > h1');
+  var rev = document.querySelector('#header .details');
+  head.innerHTML = '<div class="doc-title"></div><div class="doc-rev"></div>' +
+    '<input id="toc-filter" type="search" placeholder="Filter contents…" aria-label="Filter contents">' +
+    '<div id="toc-tools"><button type="button" id="toc-expand">Expand all</button>' +
+    '<button type="button" id="toc-collapse">Collapse all</button></div>';
+  head.querySelector('.doc-title').textContent = h1 ? h1.textContent : document.title;
+  head.querySelector('.doc-rev').textContent = rev ? rev.textContent.replace(/\s+/g, ' ').trim() : '';
+  toc.insertBefore(head, scroll);
+
+  // collapsible levels: level 3 and deeper start collapsed
+  toc.querySelectorAll('li').forEach(function (li) {
+    var sub = li.querySelector(':scope > ul');
+    if (!sub) return;
+    var t = document.createElement('span'); t.className = 'twisty'; t.textContent = '▸';
+    li.insertBefore(t, li.firstChild);
+    var depth = 0, p = li.parentElement; while (p && p !== scroll) { if (p.tagName === 'UL') depth++; p = p.parentElement; }
+    if (depth >= 2) li.classList.add('collapsed'); else t.textContent = '▾';
+    t.addEventListener('click', function () {
+      li.classList.toggle('collapsed'); t.textContent = li.classList.contains('collapsed') ? '▸' : '▾';
+    });
+  });
+
+  // expand all / collapse all
+  function setAll(collapsed) {
+    toc.querySelectorAll('li').forEach(function (li) {
+      var tw = li.querySelector(':scope > .twisty');
+      if (!tw) return;
+      li.classList.toggle('collapsed', collapsed);
+      tw.textContent = collapsed ? '▸' : '▾';
+    });
+  }
+  document.getElementById('toc-expand').addEventListener('click', function () { setAll(false); });
+  document.getElementById('toc-collapse').addEventListener('click', function () { setAll(true); });
+
+  // resizable panel: drag its right edge; the width is remembered
+  var root = document.documentElement, KEY = 'chiselaia-uarch-toc-width';
+  function setWidth(w) {
+    w = Math.max(200, Math.min(w, Math.round(window.innerWidth * 0.6)));
+    root.style.setProperty('--toc-w', w + 'px');
+    resizer.style.left = w + 'px';
+  }
+  var resizer = document.createElement('div'); resizer.id = 'toc-resizer';
+  resizer.title = 'Drag to resize the contents panel (double-click to reset)';
+  document.body.appendChild(resizer);
+  var saved = parseInt(localStorage.getItem(KEY) || '', 10);
+  setWidth(saved || toc.getBoundingClientRect().width);
+  resizer.addEventListener('mousedown', function (e) {
+    e.preventDefault();
+    resizer.classList.add('dragging'); document.body.classList.add('toc-resizing');
+    function move(ev) { setWidth(ev.clientX); }
+    function up() {
+      document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up);
+      resizer.classList.remove('dragging'); document.body.classList.remove('toc-resizing');
+      localStorage.setItem(KEY, parseInt(getComputedStyle(root).getPropertyValue('--toc-w'), 10));
+    }
+    document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
+  });
+  resizer.addEventListener('dblclick', function () { localStorage.removeItem(KEY); setWidth(340); });
+  window.addEventListener('resize', function () { setWidth(toc.getBoundingClientRect().width); });
+  if (window.matchMedia('(max-width: 900px)').matches) resizer.style.display = 'none';
+
+  // filter
+  var input = document.getElementById('toc-filter');
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    toc.querySelectorAll('li').forEach(function (li) {
+      if (!q) { li.classList.remove('hidden'); return; }
+      var hit = li.textContent.toLowerCase().indexOf(q) >= 0;
+      li.classList.toggle('hidden', !hit);
+      if (hit) li.classList.remove('collapsed');
+    });
+  });
+
+  // highlight the section being read, and keep it visible in the panel
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  var current = null;
+  function spy() {
+    var y = window.scrollY + 80, idx = -1;
+    for (var i = 0; i < targets.length; i++) { if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) idx = i; }
+    var a = idx >= 0 ? links[idx] : null;
+    if (a === current) return;
+    if (current) current.classList.remove('active');
+    current = a;
+    if (!a) return;
+    a.classList.add('active');
+    var li = a.parentElement;
+    while (li && li !== scroll) { if (li.tagName === 'LI' && li.classList.contains('collapsed')) { li.classList.remove('collapsed'); var tw = li.querySelector(':scope > .twisty'); if (tw) tw.textContent = '▾'; } li = li.parentElement; }
+    var r = a.getBoundingClientRect(), s = scroll.getBoundingClientRect();
+    if (r.top < s.top + 40 || r.bottom > s.bottom - 40) scroll.scrollTop += r.top - s.top - s.height / 3;
+  }
+  // figures: as wide as their drawing allows (up to the full column), small ones not blown up
+  function sizeFigures() {
+    document.querySelectorAll('.imageblock img').forEach(function (img) {
+      var w = img.naturalWidth || 0;
+      if (w) img.style.width = 'min(100%, ' + Math.round(w * 1.45) + 'px)';
+    });
+  }
+  window.addEventListener('load', sizeFigures); sizeFigures();
+
+  window.addEventListener('scroll', function () { window.requestAnimationFrame(spy); }, { passive: true });
+  spy();
+})();
+</script>

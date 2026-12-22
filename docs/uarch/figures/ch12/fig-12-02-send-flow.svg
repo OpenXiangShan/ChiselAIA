@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550.2" height="686.7" viewBox="-5.3 -8.8 550.2 686.7">
+<rect data-bg="1" x="-5.3" y="-8.8" width="550.2" height="686.7" fill="#ffffff"/>
+<rect x="175.0" y="5.0" width="150.0" height="30.0" rx="15.0" fill="#e6f2e5" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="17.0" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">idle</text>
+<text x="250.0" y="28.4" font-family="Carlito" font-size="9.751434034416826" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Each cycle</text>
+<polygon points="250,54.0 335.0,84 250,114.0 165.0,84" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="81.4" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">idle</text>
+<text x="250.0" y="92.2" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">genmsi_Busy = 1?</text>
+<polygon points="250,133.0 350.0,168 250,203.0 150.0,168" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="159.9" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">idle</text>
+<text x="250.0" y="170.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">domaincfg_IE = 1</text>
+<text x="250.0" y="181.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">and topi ≠ 0?</text>
+<rect x="145.0" y="228.0" width="210.0" height="40.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="239.9" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">idle</text>
+<text x="250.0" y="250.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Offer the MSI of source topi:</text>
+<text x="250.0" y="261.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">target[topi] address and EIID</text>
+<rect x="381.0" y="148.0" width="150.0" height="40.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="456.0" y="159.9" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">idle</text>
+<text x="456.0" y="170.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Offer the extempore MSI:</text>
+<text x="456.0" y="181.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">genmsi address and EIID</text>
+<polygon points="250,306.0 335.0,336 250,366.0 165.0,336" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="333.4" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">idle</text>
+<text x="250.0" y="344.2" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">io_msi_ready = 1?</text>
+<polygon points="250,390.0 345.0,424 250,458.0 155.0,424" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="415.9" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">waiting_ack</text>
+<text x="250.0" y="426.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Acknowledge</text>
+<text x="250.0" y="437.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(io_ack = 1)?</text>
+<polygon points="250,473.0 345.0,508 250,543.0 155.0,508" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="499.9" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">waiting_ack</text>
+<text x="250.0" y="510.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">genmsi_Busy = 1</text>
+<text x="250.0" y="521.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(in this cycle)?</text>
+<rect x="386.0" y="491.0" width="140.0" height="34.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="456.0" y="505.4" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">waiting_ack</text>
+<text x="456.0" y="516.2" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">genmsi_Busy := 0</text>
+<rect x="145.0" y="572.0" width="210.0" height="40.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="583.9" font-family="Carlito" font-size="8.260038240917783" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">waiting_ack</text>
+<text x="250.0" y="594.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Clear the pending bit of the</text>
+<text x="250.0" y="605.7" font-family="Carlito" font-size="9.177820267686425" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">top source of this cycle (topi)</text>
+<rect x="195.0" y="640.0" width="110.0" height="24.0" rx="12.0" fill="#e6f2e5" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="655.4" font-family="Carlito" font-size="9.751434034416826" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">idle</text>
+<path d="M250.0,35.0 L250.0,50.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,54.0 252.8,47.0 247.2,47.0" fill="#000000"/>
+<path d="M250.0,114.0 L250.0,129.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,133.0 252.8,126.0 247.2,126.0" fill="#000000"/>
+<text x="256.0" y="125.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">N</text>
+<path d="M250.0,203.0 L250.0,224.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,228.0 252.8,221.0 247.2,221.0" fill="#000000"/>
+<text x="256.0" y="214.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<path d="M250.0,268.0 L250.0,302.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,306.0 252.8,299.0 247.2,299.0" fill="#000000"/>
+<path d="M250.0,366.0 L250.0,386.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,390.0 252.8,383.0 247.2,383.0" fill="#000000"/>
+<text x="256.0" y="377.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<path d="M250.0,458.0 L250.0,469.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,473.0 252.8,466.0 247.2,466.0" fill="#000000"/>
+<text x="256.0" y="469.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<path d="M250.0,543.0 L250.0,568.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,572.0 252.8,565.0 247.2,565.0" fill="#000000"/>
+<text x="256.0" y="554.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">N</text>
+<path d="M250.0,612.0 L250.0,636.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,640.0 252.8,633.0 247.2,633.0" fill="#000000"/>
+<path d="M335.0,84.0 L456.0,84.0 L456.0,144.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="456.0,148.0 458.8,141.0 453.2,141.0" fill="#000000"/>
+<text x="395.5" y="79.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Y</text>
+<path d="M456.0,188.0 L456.0,336.0 L338.5,336.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="335.0,336.0 342.0,338.8 342.0,333.2" fill="#000000"/>
+<path d="M345.0,508.0 L382.5,508.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="386.0,508.0 379.0,505.2 379.0,510.8" fill="#000000"/>
+<text x="365.5" y="503.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Y</text>
+<path d="M456.0,525.0 L456.0,652.0 L308.5,652.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="305.0,652.0 312.0,654.8 312.0,649.2" fill="#000000"/>
+<path d="M150.0,168.0 L52.0,168.0 L52.0,20.0 L171.5,20.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="175.0,20.0 168.0,17.2 168.0,22.8" fill="#000000"/>
+<text x="101.0" y="163.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N</text>
+<text x="44.0" y="94.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">next cycle</text>
+<path d="M165.0,336.0 L52.0,336.0 L52.0,168.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="52.0" cy="168.0" r="2.8" fill="#000000"/>
+<text x="128.5" y="331.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N</text>
+<text x="58.0" y="350.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">select again,</text>
+<text x="58.0" y="360.3" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">next cycle</text>
+<path d="M155.0,424.0 L121.0,424.0 L121.0,381.0 L250.0,381.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="250.0" cy="381.0" r="2.8" fill="#000000"/>
+<text x="138.0" y="419.0" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N</text>
+<text x="113.0" y="400.5" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">wait,</text>
+<text x="113.0" y="410.8" font-family="Carlito" font-size="8.833652007648183" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">next cycle</text>
+<rect x="182.5" y="59.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="187.0" y="69.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">1</text>
+<rect x="167.5" y="141.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="172.0" y="151.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">2</text>
+<rect x="131.5" y="241.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="136.0" y="251.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">3</text>
+<rect x="367.5" y="147.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="372.0" y="157.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">4</text>
+<rect x="182.5" y="311.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="187.0" y="321.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">5</text>
+<rect x="172.5" y="399.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="177.0" y="409.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">6</text>
+<rect x="172.5" y="481.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="177.0" y="491.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">7</text>
+<rect x="390.5" y="474.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="395.0" y="484.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">8</text>
+<rect x="131.5" y="585.1" width="9.0" height="12.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="136.0" y="595.7" font-family="Carlito" font-size="10.325047801147228" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">9</text>
+<rect x="58.0" y="310.0" width="24.3" height="11.6" rx="3.5" fill="none" stroke="#e00000" stroke-width="0.9"/>
+<text x="70.1" y="318.6" font-family="Carlito" font-size="8.03" font-weight="bold" fill="#e00000" text-anchor="middle">KI 8</text>
+<rect x="315.0" y="527.0" width="24.3" height="11.6" rx="3.5" fill="none" stroke="#e00000" stroke-width="0.9"/>
+<text x="327.1" y="535.6" font-family="Carlito" font-size="8.03" font-weight="bold" fill="#e00000" text-anchor="middle">KI 9</text>
+<rect x="361.0" y="584.0" width="41.3" height="11.6" rx="3.5" fill="none" stroke="#e00000" stroke-width="0.9"/>
+<text x="381.6" y="592.6" font-family="Carlito" font-size="8.03" font-weight="bold" fill="#e00000" text-anchor="middle">KI 7, 10</text>
+<rect x="-4.3" y="-7.8" width="548.2" height="684.7" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

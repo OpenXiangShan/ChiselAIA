@@ -1,0 +1,37 @@
+[[sec-open-questions]]
+== Open Questions
+
+The open questions, the values still to be confirmed and the known issues of the design are listed in the three sections below. Each item names the sections that depend on it.
+
+[[sec-open-questions-list]]
+=== Open Questions
+
+No question remains that needs an answer from the ChiselAIA designers.
+
+[[sec-tbf-tbc]]
+=== TBCs
+
+No item remains To Be Confirmed (TBC).
+
+[[sec-known-issues]]
+=== Known Issues
+
+The behaviours listed in <<tab-known-issues>> differ from the AIA specification or look like defects. Each item has been confirmed by simulation of the RTL. The upstream documentation of ChiselAIA treats any difference from the AIA specification as an implementation bug; the other chapters therefore give the specified behaviour, with a footnote at each difference.
+
+[[tab-known-issues]]
+.Known Issues
+[cols="7,63,30",options="header"]
+|===
+|S.No. |Issue |Affects
+
+|1 |The TileLink and AXI4 IMSIC wrappers ignore the imsicIntSrcWidth, geilen, vgeinWidth, iselectWidth and EnableImsicAsyncBridge values passed to them, and build their bus side and interrupt files with the default values (imsicIntSrcWidth = 9, geilen = 7, vgeinWidth = 6, iselectWidth = 12, async bridge enabled). Only the CSR-interface ports of the wrapper take the widths of the passed parameters: toCSR.pendings carries the low bits of the internal pending vector, and vgein and the indirect register number are zero-extended. An IMSIC built with imsicIntSrcWidth = 6 and geilen = 3 therefore accepts identities up to 511, has guest files 1 to 7, and has no toCSR.pendings bit for guest files 4 to 7. An IMSIC built with EnableImsicAsyncBridge = false still has the async bridge with its 3-stage synchronizers on the request and the acknowledge of the MSI link, and each MSI occupies the link for 17 cycles instead of 5. This breaks the intent of the wrapper parameters, not a rule of the AIA. |<<sec-imsic-params>>, <<sec-msi-cdc>>, <<sec-performance>>
+|2 |If a CSR write of the hart to an eip register and the set of an MSI to the same 64-bit eip word fall in the same cycle, then the MSI set wins and the CSR write to that word is lost. Since each MSI sets its bit in two consecutive cycles, the window is two cycles for each MSI. The write of the hart is silently discarded, against AIA §3.7 and §3.8.3. |<<sec-intfile-concurrent>>
+|3 |The vstopei output selects the guest file with only bits 2:0 of vgein − 1, while the guest register access and the guest claim compare the whole vgein. A vgein greater than 8 makes vstopei report the top interrupt of guest file ((vgein − 1) mod 8) + 1, or 0 if vgein is a multiple of 8, although a value of VGEIN greater than GEILEN selects no guest file (AIA §2.3 and the hstatus.VGEIN rule of the privileged architecture). |<<sec-csr-topei>>
+|4 |The S domain does not check the D bits of the M domain: its sourcecfg, ie and target registers are writable for every source, and setip, setipnum and setipnum_le make it forward MSIs for sources that the M domain has kept; only the wired input is gated by the D bit. A write to sourcecfg of the S domain with bit 10 = 1 stores D = 1 (the register reads 0x400) instead of setting the register to 0. Software of the S domain can therefore send MSIs for sources that are not delegated to it, against AIA §4.2 and §4.5.2. |<<sec-aplic-delegation>>
+|5 |mmsiaddrcfgh (0x1BC4) of the S domain reads 0x8000_0000 (L = 1), as in the M domain, and ignores writes. The register reads 0 for a domain not at machine level (AIA §4.5.3). Minor: the MSI addresses are fixed, so the value has no effect on the MSIs. |<<sec-aplic-register-special>>
+|6 |setipnum, setipnum_le, clripnum, setienum and clrienum use only bits 6:0 of the written value, so a value of 128 or more acts on source (value mod 128) instead of being ignored. A write with an out-of-range value changes the pending or enable bit of another source, against AIA §4.5.6, §4.5.8, §4.5.10, §4.5.12 and §4.5.13. |<<sec-aplic-register-special>>
+|7 |For a Level1 or Level0 source, the pending bit is written only while the rectified input is 1: it is not cleared when the input goes low, nor by in_clrip, clripnum or the MSI acknowledge while the input is low. A level source that is de-asserted before its MSI is acknowledged, or while the domain or the source is disabled, is forwarded again and again (one MSI each time the domain is idle) until its input is asserted again, and a claim of its identity at the IMSIC is followed by a new MSI. This breaks AIA §4.7 and §4.9. |<<sec-aplic-pending>>, <<sec-aplic-send-fsm>>
+|8 |The MSI that a domain offers (address and data) follows the current top source and genmsi.Busy while it waits for the bus to accept it; it is not held stable while valid is high. When the MSI port of the AXI4 APLIC is answered by an AXI4 IMSIC, the AXI4-Lite converter of the IMSIC captures AW and W when both become valid, so if the top source or genmsi.Busy changes during the wait, the IMSIC receives the earlier MSI while the domain treats the later one as sent: the later interrupt or extempore MSI is lost, and the earlier one is sent again. This breaks the AXI rule that a source keeps VALID and its information stable until the handshake (AMBA AXI, A3.2.1), and AIA §4.9 and §4.5.15. With a slave of the MSI port that accepts each MSI in the cycle in which it is offered, as the TileLink IMSIC does, the issue does not show. |<<sec-aplic-topi>>, <<sec-aplic-send-fsm>>, <<sec-aplic-axi-port>>
+|9 |If genmsi is written while the MSI of a source waits for its acknowledge, the acknowledge clears genmsi.Busy instead of the pending bit of the source. The extempore MSI is never sent although Busy reads 0, and the MSI of the source is sent a second time, against AIA §4.5.15. The window is the time from the acceptance of the MSI to its acknowledge, which the slave of the MSI port sets: 1 cycle for each MSI when the slave returns the write response in the cycle after it accepts the write. |<<sec-aplic-topi>>, <<sec-aplic-send-fsm>>
+|10 |On the acknowledge of an MSI, the domain clears the pending bit of the source that is the top source in the acknowledge cycle, not of the source whose MSI was sent. If a lower-numbered source becomes pending and enabled while the MSI waits for its acknowledge, its pending bit is cleared without an MSI, so its interrupt is lost, and the source that was sent stays pending and is sent again, against AIA §4.9. Same window as known issue 9. |<<sec-aplic-topi>>, <<sec-aplic-send-fsm>>
+|===

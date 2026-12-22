@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net">
+<diagram id="p1" name="fig-08-03-topei-layout">
+<mxGraphModel dx="560" dy="110" grid="0" gridSize="10" guides="1" page="1" pageWidth="580" pageHeight="130" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="c2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#002060;strokeWidth=1;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="7.2" y="15.2" width="545.7" height="95.7" as="geometry"/></mxCell>
+<mxCell id="c3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.75;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="20" y="40" width="82.7" height="34" as="geometry"/></mxCell>
+<mxCell id="c4" value="0" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=9.177820267686425;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="59.0" y="51.3" width="4.8" height="11.5" as="geometry"/></mxCell>
+<mxCell id="c5" value="31" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="26" y="25.8" width="8.9" height="10.8" as="geometry"/></mxCell>
+<mxCell id="c6" value="25" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="87.8" y="25.8" width="8.9" height="10.8" as="geometry"/></mxCell>
+<mxCell id="c7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;strokeWidth=0.75;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="102.7" y="40" width="177.3" height="34" as="geometry"/></mxCell>
+<mxCell id="c8" value="interrupt identity (topei)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=9.177820267686425;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="129.3" y="51.3" width="124.1" height="11.5" as="geometry"/></mxCell>
+<mxCell id="c9" value="24" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="108.7" y="25.8" width="8.9" height="10.8" as="geometry"/></mxCell>
+<mxCell id="c10" value="16" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="265.1" y="25.8" width="8.9" height="10.8" as="geometry"/></mxCell>
+<mxCell id="c11" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.75;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="280.0" y="40" width="82.7" height="34" as="geometry"/></mxCell>
+<mxCell id="c12" value="0" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=9.177820267686425;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="319.0" y="51.3" width="4.8" height="11.5" as="geometry"/></mxCell>
+<mxCell id="c13" value="15" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="286.0" y="25.8" width="8.9" height="10.8" as="geometry"/></mxCell>
+<mxCell id="c14" value="9" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="352.3" y="25.8" width="4.5" height="10.8" as="geometry"/></mxCell>
+<mxCell id="c15" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;strokeWidth=0.75;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="362.7" y="40" width="177.3" height="34" as="geometry"/></mxCell>
+<mxCell id="c16" value="interrupt priority (topei)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=9.177820267686425;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="389.3" y="51.3" width="124.1" height="11.5" as="geometry"/></mxCell>
+<mxCell id="c17" value="8" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="368.7" y="25.8" width="4.5" height="10.8" as="geometry"/></mxCell>
+<mxCell id="c18" value="0" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="529.5" y="25.8" width="4.5" height="10.8" as="geometry"/></mxCell>
+<mxCell id="c19" value="toCSR_topeis_0 (M), toCSR_topeis_1 (S), toCSR_topeis_2 (VS): 32 bits each" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=8.604206500956023;fontStyle=0;fontColor=#000000;spacing=0;fontFamily=Calibri;" vertex="1" parent="1"><mxGeometry x="116.7" y="87.8" width="326.6" height="10.8" as="geometry"/></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

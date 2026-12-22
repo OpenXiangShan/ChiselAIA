@@ -1,0 +1,211 @@
+# Asciidoctor PDF theme for the ChiselAIA micro-architecture specification.
+# Fonts (../fonts): Carlito (SIL Open Font License, metric-compatible with Calibri),
+# DejaVu Sans Mono (code), DejaVu Sans (symbol fallback).
+font:
+  catalog:
+    Carlito:
+      normal: Carlito-Regular.ttf
+      bold: Carlito-Bold.ttf
+      italic: Carlito-Italic.ttf
+      bold_italic: Carlito-BoldItalic.ttf
+    DejaVuSansMono:
+      normal: DejaVuSansMono.ttf
+      bold: DejaVuSansMono-Bold.ttf
+      italic: DejaVuSansMono.ttf
+      bold_italic: DejaVuSansMono-Bold.ttf
+    DejaVuSans:
+      normal: DejaVuSans.ttf
+      bold: DejaVuSans.ttf
+      italic: DejaVuSans.ttf
+      bold_italic: DejaVuSans.ttf
+  fallbacks: [DejaVuSans]
+
+page:
+  layout: portrait
+  size: A4
+  margin: [66, 36, 52, 36]
+
+base:
+  font_family: Carlito
+  font_size: 11
+  font_color: '000000'
+  line_height_length: 11
+  line_height: 1.08
+  font_size_large: 13
+  font_size_small: 9
+  align: justify
+  border_color: '000000'
+  border_width: 0.5
+
+vertical_rhythm: 8
+horizontal_rhythm: 18
+
+link:
+  font_color: '1f4d78'
+
+codespan:
+  font_family: DejaVuSansMono
+  font_size: 0.85em
+  font_color: '000000'
+
+prose:
+  margin_top: 0
+  margin_bottom: 8
+
+block:
+  margin_top: 0
+  margin_bottom: 8
+
+heading:
+  font_family: Carlito
+  font_style: normal
+  font_color: '2d74b5'
+  line_height: 1.0
+  margin_top: 12
+  margin_bottom: 6
+  min_height_after: auto
+  h1_font_size: 16
+  h2_font_size: 16
+  h3_font_size: 13
+  h4_font_size: 12
+  h4_font_color: '1f4d78'
+  h5_font_size: 11
+  h5_font_style: italic
+  h6_font_size: 11
+
+title_page:
+  align: right
+  background_image: image:cover.svg[]
+  title:
+    top: 47.5%
+    font_size: 30
+    font_color: '000000'
+    font_style: normal
+    text_transform: uppercase
+    line_height: 1.25
+    margin_bottom: 10
+  subtitle:
+    font_size: 18
+    font_color: '515151'
+    font_style: normal
+    line_height: 1.1
+    margin_bottom: 4
+  authors:
+    font_size: 13
+    font_color: '515151'
+    margin_top: 6
+  revision:
+    font_size: 16
+    font_color: '515151'
+    margin_top: 4
+
+toc:
+  title:
+    font_size: 16
+    font_color: '2d74b5'
+    align: left
+  font_size: 11
+  line_height: 1.0
+  h2_line_height: 1.55
+  h3_line_height: 1.55
+  h4_line_height: 1.6
+  h5_line_height: 1.6
+  indent: 11
+  h2_font_style: bold
+  dot_leader:
+    content: '. '
+    font_color: '000000'
+    levels: all
+
+header:
+  height: 51
+  font_size: 11
+  font_color: '000000'
+  border_color: '000000'
+  border_width: 0.5
+  vertical_align: top
+  padding: [27, 0, 0, 0]
+  recto: &header
+    left:
+      content: '{running-title}'
+    right:
+      content: '{revdate}'
+  verso: *header
+
+footer:
+  height: 39
+  font_size: 10.5
+  font_color: '000000'
+  border_color: '000000'
+  border_width: 0.5
+  vertical_align: top
+  padding: [4, 0, 0, 0]
+  recto: &footer
+    left:
+      content: '{footer-left}'
+    center:
+      content: '{footer-center}'
+    right:
+      content: '[.footer-label]#P a g e#  | *{page-number}*'
+  verso: *footer
+
+running_content:
+  start_at: toc
+page_numbering:
+  start_at: body
+
+caption:
+  font_style: italic
+  font_size: 10.5
+  font_color: '44536a'
+  align: center
+  margin_inside: 4
+  margin_outside: 10
+
+image:
+  align: center
+
+table:
+  font_size: 10
+  border_color: '000000'
+  border_width: 0.5
+  grid_color: '000000'
+  grid_width: 0.5
+  cell_padding: [2.5, 4.5, 2.5, 4.5]
+  line_height: 1.0
+  head:
+    font_style: bold
+    background_color: 'dbe5f1'
+    border_bottom_width: 0.5
+  caption:
+    side: top
+    align: center
+    max_width: none
+
+list:
+  indent: 18
+  item_spacing: 2
+  marker_font_color: '000000'
+
+code:
+  font_family: DejaVuSansMono
+  font_size: 8.5
+  font_color: '000000'
+  background_color: 'ffffff'
+  border_color: '000000'
+  border_width: 0.5
+  border_radius: 0
+  padding: [4, 5, 4, 5]
+  line_height: 1.15
+
+footnotes:
+  font_size: 9.5
+  item_spacing: 2
+
+admonition:
+  label:
+    font_style: bold
+
+role:
+  footer-label:
+    font_color: '919191'

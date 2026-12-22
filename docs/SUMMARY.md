@@ -6,3 +6,4 @@
 * [📩IMSIC](./imsic.md)
 * [🧶APLIC](./aplic.md)
 * [🧭集成指南（Integration Guide）](./integration.md)
+* [📐uArch Specification](./uarch.md)

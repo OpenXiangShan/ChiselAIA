@@ -1,0 +1,133 @@
+[[sec-interrupt-files]]
+== Interrupt Files
+
+The interrupt files hold the interrupt state of the hart: for each file, the pending and enable bits of 511 identities, the delivery enable and the threshold. They run on the CPU clock. The logic of one interrupt file is shown in <<fig-intfile>>.
+
+[[sec-intfile-organisation]]
+=== Organisation
+
+The CPU side of an IMSIC holds one gateway and 9 interrupt files, numbered as listed in <<tab-intfile-numbering>>. The M and S files are built with platform delivery and the guest files without it. The two kinds of file differ only in the reset value and the write filter of eidelivery and in the platform-delivery select.
+
+[[tab-intfile-numbering]]
+.Interrupt-File Numbering
+[cols="7,8,12,7,18,8,20,20",options="header"]
+|===
+|File f |File |Guest index g |Level |Bus window, offset |Pending bit |Claim |Top-interrupt output
+
+|0 |M |– |M |M window, 0x0 |0 |M-level claim |mtopei
+|1 |S |– |S |S/VS window, 0x0 |1 |S-level claim |stopei
+|2 to 8 |Guest |1 to 7 (g = f − 1) |VS |S/VS window, g · 0x1000 |f |VS-level claim when vgein = g |vstopei when vgein = g
+|===
+
+The selection of the file of each hart-side signal by vgein is described in <<sec-csr-file-routing>>.
+
+[[sec-intfile-registers]]
+=== Registers
+
+Each interrupt file holds the four indirect registers listed in <<tab-intfile-registers>>, in flops with synchronous reset; the register numbers by which the hart reaches them are given in <<sec-csr-access>>.
+
+[[tab-intfile-registers]]
+.Interrupt-File Registers
+[cols="7,16,14,22,41",options="header"]
+|===
+|S.No. |Register |Size |Reset |Write
+
+|1 |eidelivery |64 bits |0x4000_0000 (M, S files), 0 (guest files) |Filtered, see below.
+|2 |eithreshold |64 bits |0 |All 64 bits stored.
+|3 |eip0 to eip7 |8 × 64 bits |0 |Bit 0 of eip0 is always written 0.
+|4 |eie0 to eie7 |8 × 64 bits |0 |Bit 0 of eie0 is always written 0.
+|===
+
+Writes to eidelivery are filtered: for M/S files the written value is ANDed with 0x4000_0001 and kept only if it equals 0, 1 or 0x4000_0000, otherwise 0 is stored; for guest files it is ANDed with 1.
+
+[page-layout=landscape]
+<<<
+
+[[fig-intfile]]
+.Interrupt File (M or S File)
+image::ch07/fig-07-01-intfile.svg[Interrupt File (M or S File),pdfwidth=100%]
+
+[page-layout=portrait]
+<<<
+
+The MSI path never sets bit 0 of eip0, since the write handlers drop identity 0 (see <<sec-imsic-write-handlers>>).
+
+The registered read data and the registered illegal flag of each file have no reset.
+
+[[sec-intfile-msi-set]]
+=== MSI Set
+
+On a set pulse (see <<sec-msi-gateway>>), the file sets the eip bit of the identity: bits 8:6 of the identity select the eip register and bits 5:0 the bit in it. The bit is set at the clock edge that ends the cycle of the set pulse, and the pending signal and the top interrupt of the file follow combinationally.
+
+The path of one MSI from the bus to the pending signal of an interrupt file of a TileLink IMSIC with the async bridge disabled is shown in <<fig-wave-msi-to-pending>>. The MSI is EIID 5 for the M file, with eidelivery = 1 and bit 5 of eie0 set. Cycle 0 is the cycle in which the bus write is accepted, and the arrow marks the 3 cycles of row 1 of <<tab-imsic-latency>>.
+
+[[fig-wave-msi-to-pending]]
+.MSI to Interrupt Pending (TileLink IMSIC, Async Bridge Disabled)
+image::ch07/wave-msi-to-pending.svg[MSI to Interrupt Pending (TileLink IMSIC, Async Bridge Disabled),pdfwidth=80%]
+
+The cycles follow column 1 of <<tab-msi-cycles>>. The write (data 5, M file) is accepted in cycle 0, the link request is high from cycle 2, and the set pulse is high in cycles 3 and 4. From cycle 4, eip0 is 0x20, the topei of the M file is 5, its pending signal is 1 and the mtopei output is 0x0005_0005.
+
+[[sec-intfile-topei]]
+=== Top Interrupt Selection
+
+The top interrupt (topei) of a file is selected combinationally from the eip and eie bits and the threshold, as shown in <<fig-topei-flow>>.
+
+[[fig-topei-flow]]
+.Top Interrupt Selection
+image::ch07/fig-07-02-topei-flow.svg[Top Interrupt Selection,pdfwidth=80%]
+
+The selection goes through the following 4 steps, whose numbers are the call-outs of <<fig-topei-flow>>:
+
+. *Enabled pending bits*: The file ANDs the 512 eip bits with the 512 eie bits.
+. *Priority tree*: topei is the lowest index i with eip[i] & eie[i], selected by a parallel priority-mux tree, or 0 if the file has none.
+. *Threshold filter*: The filter returns topei only if topei ≤ eithreshold − 1 (64-bit arithmetic), and 0 otherwise.
+. *Pending*: The pending signal of the file is derived from the filtered topei (see <<sec-intfile-signals>>).
+
+The result of the selection for identities 5 and 9 pending and enabled, with several thresholds, is listed in <<tab-topei-example>>.
+
+[[tab-topei-example]]
+.Top Interrupt for Identities 5 and 9 Pending and Enabled
+[cols="7,20,20,53",options="header"]
+|===
+|S.No. |eithreshold |topei, pending |Comment
+
+|1 |0 |5, 1 |eithreshold = 0 masks no identity.
+|2 |6 |5, 1 |Identities 6 and above are masked; 5 passes.
+|3 |600 |5, 1 |A threshold above 511 masks no identity.
+|4 |5 |0, 0 |The selected identity 5 is masked, and so is 9.
+|5 |1 |0, 0 |Every identity is masked.
+|===
+
+[[sec-intfile-signals]]
+=== Interrupt Signals to the Hart
+
+Each file drives its pending signal high when its eidelivery is 1 and its topei is not 0; the signal is combinational. Bit f of the pending output to the hart is the pending signal of file f (see <<tab-intfile-numbering>>).
+
+The M and S files drive their platform-delivery selects high when their eidelivery is 0x4000_0000.
+
+[[sec-intfile-claim]]
+=== Claim
+
+A claim (a one-cycle pulse on the claim input of the file) clears the eip bit of the current topei of its file at the clock edge that ends the claim cycle; the pending signal and the top interrupt change after that edge. The file of each claim is given in <<sec-csr-file-routing>>. A claim with topei = 0 clears bit 0 of eip0, which is always 0, and so has no effect.
+
+Two claims in the M file of a TileLink IMSIC are shown in <<fig-wave-claim>>. Identities 5 and 9 are pending and enabled, eidelivery is 1 and eithreshold is 0. Cycle 0 is the cycle of the first claim.
+
+[[fig-wave-claim]]
+.Claim (TileLink IMSIC)
+image::ch07/wave-claim.svg[Claim (TileLink IMSIC),pdfwidth=76%]
+
+The cycles in <<fig-wave-claim>> are as follows:
+
+. *Cycles −2 and −1*: eip0 is 220 (identities 5 and 9). The M file reports topei 5 (mtopei output 0x0005_0005), and its pending signal is 1.
+. *Cycle 0*: The M-level claim is high for one cycle. At the end of the cycle the eip bit of the reported identity, 5, is cleared.
+. *Cycle 1*: eip0 is 200, and the topei and the mtopei output report identity 9 (0x0009_0009); the pending signal stays 1.
+. *Cycles 3 and 4*: The second claim, in cycle 3, clears identity 9. From cycle 4, eip0, the topei and the pending signal are 0.
+
+[[sec-intfile-concurrent]]
+=== Concurrent Updates of the eip Array
+
+An eip register of a file can be updated in one cycle by a register access of the hart, by an MSI set and by a claim.
+
+If a CSR write to an eip register and an MSI set to the same eip word occur in the same cycle, then the word takes the value written by the CSR access, with the bit of the MSI set in addition.footnote:[The present design differs: the MSI set wins and the CSR write to that word is lost (see <<sec-known-issues,known issue 2>>).] In the present design, each eip word is updated by a priority multiplexer: the claim clear first, then the MSI set, then the register write (KI 2 in <<fig-intfile>>).
+
+If a claim and an MSI set to the same eip word of a file occur in the same cycle, then the claim clears the bit of the top interrupt at the clock edge of that cycle. The identity of the MSI still ends up pending, at the latest through the repeated set pulse of the gateway in the next cycle (see <<sec-msi-gateway>>).
