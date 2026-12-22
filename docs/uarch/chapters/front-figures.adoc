@@ -1,0 +1,44 @@
+[[sec-list-figures]]
+== Figures
+
+[cols="93,7",width=100%,frame=none,grid=none,role=front-list]
+|===
+|<<fig-imsic-context,Figure 4-1: IMSIC and its Neighbours (TileLink IMSIC)>> >|8
+|<<fig-aplic-context,Figure 4-2: APLIC and its Neighbours (TileLink APLIC)>> >|9
+|<<fig-imsic,Figure 4-3: IMSIC Block Diagram (TileLink IMSIC)>> >|13
+|<<fig-aplic,Figure 4-4: APLIC Block Diagram (TileLink APLIC)>> >|15
+|<<fig-clock-domains,Figure 4-5: IMSIC Clock Domains>> >|16
+|<<fig-imsic-bus-side,Figure 5-1: IMSIC Bus Side (TileLink IMSIC)>> >|18
+|<<fig-imsic-write-flow,Figure 5-2: seteipnum Write Handling>> >|20
+|<<fig-wave-imsic-write-backpressure,Figure 5-3: IMSIC Write Back-pressure (TileLink IMSIC, Async Bridge Disabled)>> >|21
+|<<fig-axi4tolite-fsm,Figure 5-4: AXI4-Lite Converter Write State Machine>> >|22
+|<<fig-wave-axi4tolite-write,Figure 5-5: AXI4-Lite Converter Write (AXI4 IMSIC)>> >|23
+|<<fig-msi-link,Figure 6-1: MSI Link>> >|26
+|<<fig-msi-handshake-fsm,Figure 6-2: MSI Handshake State Machine>> >|27
+|<<fig-wave-msi-link-handshake,Figure 6-3: MSI Link Handshake (AXI4 IMSIC, Async Bridge Enabled)>> >|29
+|<<fig-wave-msi-link-two-msis,Figure 6-4: Two Consecutive MSIs on the Link (TileLink IMSIC, Async Bridge Disabled)>> >|30
+|<<fig-intfile,Figure 7-1: Interrupt File (M or S File)>> >|32
+|<<fig-wave-msi-to-pending,Figure 7-2: MSI to Interrupt Pending (TileLink IMSIC, Async Bridge Disabled)>> >|33
+|<<fig-topei-flow,Figure 7-3: Top Interrupt Selection>> >|34
+|<<fig-wave-claim,Figure 7-4: Claim (TileLink IMSIC)>> >|35
+|<<fig-csr-path,Figure 8-1: CSR Access Path>> >|38
+|<<fig-csr-check,Figure 8-2: CSR Access Check>> >|40
+|<<fig-file-select,Figure 8-3: File Selection toward the Hart>> >|42
+|<<fig-wave-indirect-csr-access,Figure 8-4: Indirect CSR Read and Write (TileLink IMSIC)>> >|44
+|<<fig-topei-layout,Figure 8-5: *topei Value Layout>> >|45
+|<<fig-domain,Figure 9-1: APLIC Domain (M Domain)>> >|48
+|<<fig-wave-aplic-register-access,Figure 10-1: APLIC Register Read and Write (TileLink APLIC)>> >|49
+|<<fig-aplic-registers,Figure 10-2: APLIC Register Layouts>> >|51
+|<<fig-input-path,Figure 11-1: Wired Input Path of One Source (M Domain)>> >|54
+|<<fig-wave-wired-edge-to-pending,Figure 11-2: Wired Edge to Pending (TileLink APLIC)>> >|55
+|<<fig-pending-flow,Figure 11-3: Pending-Bit Update>> >|56
+|<<fig-send-datapath,Figure 12-1: MSI Send Datapath of a Domain (M Domain)>> >|58
+|<<fig-send-states,Figure 12-2: MSI Send State Machine>> >|59
+|<<fig-send-flow,Figure 12-3: MSI Selection, Send and Acknowledge>> >|60
+|<<fig-msi-address,Figure 12-4: MSI Address Layout>> >|61
+|<<fig-msi-crossbar,Figure 12-5: MSI Crossbar (TileLink APLIC)>> >|62
+|<<fig-wave-msi-crossbar,Figure 12-6: Two Domains Offering an MSI in the Same Cycle (TileLink APLIC)>> >|63
+|<<fig-wave-wired-interrupt-to-msi,Figure 12-7: Wired Interrupt to MSI (TileLink APLIC)>> >|64
+|<<fig-wave-genmsi,Figure 12-8: Extempore MSI through genmsi (TileLink APLIC)>> >|65
+|<<fig-msi-path,Figure 13-1: IMSIC MSI Path (TileLink IMSIC)>> >|67
+|===

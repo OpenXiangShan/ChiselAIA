@@ -1,0 +1,107 @@
+[[sec-aplic-registers]]
+== APLIC Domain Registers
+
+Each domain has a 16 KiB control region of 32-bit registers, at mDomainBaseAddr for the M domain and at sDomainBaseAddr for the S domain (see <<tab-aplic-params>>). Both domains have the same register map.
+
+[[sec-aplic-register-access]]
+=== Register Access
+
+An access to the control region of a domain reaches the domain through the register crossbar (connections 1 to 3 of <<fig-aplic>>). The glue logic of the register port treats an A-channel Get as a read and every other request as a write, and forms a 49-bit register request: the read flag, a 12-bit word index (address bits [13:2]), the 32-bit data and the 4-bit mask.
+
+The request enters the 1-entry request queue of the domain, and the 33-bit response (read flag and 32-bit read data) returns from the register logic; the glue logic keeps the fields of the bus response in the registers of rows 11 and 12 of <<tab-aplic-buffers>>.
+
+A register access goes through the request queue as follows:
+
+. *Acceptance*: The domain accepts a request at the first clock edge at which the request is valid and the request queue is empty.
+. *Effect*: At the next edge, a write changes the register; all register reads are combinational from the register state.
+. *Response*: The response, with the read data for a read, is valid in the cycle after acceptance, and the queue is empty again at the edge at which the response is taken.
+. *Rate*: Since the queue accepts no request in the cycle in which it holds one, a domain accepts one register access every 2 cycles.
+. *Partial writes*: A write is applied only if all 4 bits of its byte mask are set; a write with a partial mask is accepted and answered without effect.
+
+Three register accesses to the M domain of a TileLink APLIC, offered back to back, are shown in <<fig-wave-aplic-register-access>>: a write of 0x88 to setie[0] (sources 3 and 7, both active), a read of setie[0] and a write of 0x08 to clrie[0]. Cycle 0 is the cycle in which the first request is accepted; the D-channel ready is high in every cycle.
+
+[[fig-wave-aplic-register-access]]
+.APLIC Register Read and Write (TileLink APLIC)
+image::ch10/wave-aplic-register-access.svg[APLIC Register Read and Write (TileLink APLIC),pdfwidth=85%]
+
+The write to setie[0] is accepted in cycle 0 and answered in cycle 1, while the read, already offered, waits with the A-channel ready low because the queue is full. The read is accepted in cycle 2 and returns 0x88 in cycle 3, and the write to clrie[0] is accepted in cycle 4 and answered in cycle 5; the enable bit of source 3 changes at the end of cycles 1 and 5.
+
+[[sec-aplic-register-inventory]]
+=== Register Inventory
+
+The registers of a domain are listed in <<tab-aplic-registers>>. Every other offset reads 0 and ignores writes. No interrupt delivery control structures (offset 0x4000 and up) exist, so the domains support MSI delivery mode only.
+
+[[tab-aplic-registers]]
+.APLIC Domain Registers
+[cols="7,17,16,9,14,37",options="header"]
+|===
+|S.No. |Offset |Register |Count |Reset value |Comment
+
+|1 |0x0000 |domaincfg |1 |0x8000_0004 |Only IE is writable (see <<sec-aplic-domaincfg>>).
+|2 |0x0004 + 4 · (i − 1) |sourcecfg[i] |127 |0 |i = 1 to 127 (see <<sec-aplic-sourcecfg>>).
+|3 |0x1BC4 |mmsiaddrcfgh |1 |0x8000_0000 (M domain), 0 (S domain) |Read-only (see <<sec-aplic-register-special>>).
+|4 |0x1C00 + 4k |setip[k] |4 |0 |k = 0 to 3 (see <<sec-aplic-ip-ie-registers>>).
+|5 |0x1CDC |setipnum |1 |0 |Reads 0.
+|6 |0x1D00 + 4k |in_clrip[k] |4 |– |Reads the rectified inputs.
+|7 |0x1DDC |clripnum |1 |0 |Reads 0.
+|8 |0x1E00 + 4k |setie[k] |4 |0 |
+|9 |0x1EDC |setienum |1 |0 |Reads 0.
+|10 |0x1F00 + 4k |clrie[k] |4 |0 |Reads 0.
+|11 |0x1FDC |clrienum |1 |0 |Reads 0.
+|12 |0x2000 |setipnum_le |1 |0 |Reads 0.
+|13 |0x2004 |setipnum_be |1 |0 |Not implemented: reads 0, ignores writes.
+|14 |0x3000 |genmsi |1 |0 |See <<sec-aplic-genmsi>>.
+|15 |0x3004 + 4 · (i − 1) |target[i] |127 |0 |i = 1 to 127 (see <<sec-aplic-target>>).
+|===
+
+[[sec-aplic-register-classes]]
+=== Register Classes
+
+The registers of a domain fall into the following four classes:
+
+. *Per-source registers*: sourcecfg[i] and target[i] have one 32-bit register for each source i from 1 to 127.
+. *Bit-array registers*: setip[k], in_clrip[k], setie[k] and clrie[k] each have 4 registers, in which bit j of register k belongs to source 32k + j.
+. *By-number registers*: setipnum, setipnum_le, clripnum, setienum and clrienum take the number of one source and act on its pending or enable bit.
+. *Fixed registers*: domaincfg, mmsiaddrcfgh and genmsi are single registers of the domain.
+
+The layouts of domaincfg, sourcecfg, genmsi and target in the documented configuration are shown in <<fig-aplic-registers>>.
+
+[[fig-aplic-registers]]
+.APLIC Register Layouts
+image::ch10/fig-10-01-registers.svg[APLIC Register Layouts,pdfwidth=100%]
+
+[[sec-aplic-domaincfg]]
+=== domaincfg
+
+domaincfg reads DM = 1 (MSI delivery mode) and BE = 0 (little-endian), as shown in <<fig-aplic-registers>>. Only IE (bit 8) is writable; a write of any other bit is ignored.
+
+[[sec-aplic-sourcecfg]]
+=== sourcecfg
+
+Each sourcecfg[i] stores a 1-bit D and a 3-bit SM, and reads SM as 0 when D = 1. A write stores bit 10 of the data as D. If D = 1, then SM is set to 0; otherwise bits 2:0 of the data are stored as SM, except that a reserved mode (2 or 3) is stored as Inactive. The supported source modes are Inactive (0), Detached (1), Edge1 (4), Edge0 (5), Level1 (6) and Level0 (7).
+
+[[sec-aplic-ip-ie-registers]]
+=== Pending and Enable Registers
+
+A write to setip[k] or in_clrip[k] sets the 32 pending bits to the value that setip[k] reads, ORed with the written data or ANDed with its inverse, and applies it bit by bit through the pending-write rule (see <<sec-aplic-pending>>). Writes to setipnum, setipnum_le and clripnum pass through the same rule; the written values that the by-number registers ignore are given in <<sec-aplic-register-special>>.
+
+[[sec-aplic-genmsi]]
+=== genmsi
+
+genmsi holds a hart index as wide as the group number and the member number together (2 bits in the documented configuration), a 1-bit Busy and an EIID of imsicIntSrcWidth bits (9 bits), at the positions shown in <<fig-aplic-registers>>. If Busy = 0, then a write stores the hart index and the EIID, each truncated to its width, and sets Busy to 1. Writes while Busy = 1 are ignored.
+
+An extempore MSI is sent by the steps of <<sec-aplic-send-fsm>> from the next cycle in which the send state machine is idle; genmsi accepts a new write once the acknowledge has cleared Busy (see <<sec-aplic-genmsi-walk>>).
+
+[[sec-aplic-target]]
+=== target
+
+Each target[i] of an active source holds a 2-bit hart index, a guest index and a 9-bit EIID. The guest index is log~2~(geilen) rounded up bits wide in the S domain, which is 3 bits in the documented configuration, and does not exist in the M domain. The fields are at the positions shown in <<fig-aplic-registers>>, and a write stores each field truncated to its width.
+
+With this width, guest number geilen cannot be selected when geilen is a power of two (for example, geilen = 8).
+
+[[sec-aplic-register-special]]
+=== Special Cases of the Register Map
+
+mmsiaddrcfgh (0x1BC4) of the M domain reads 0x8000_0000 (L = 1, locked) and ignores writes; mmsiaddrcfg, smsiaddrcfg and smsiaddrcfgh read 0. Since the MSI addresses are fixed by the APLIC parameters (see <<sec-aplic-msi-address>>), no MSI address configuration register is writable. In the S domain, mmsiaddrcfg and mmsiaddrcfgh read 0 (AIA §4.5.3).footnote:[The present design differs (see <<sec-known-issues,known issue 5>>).]
+
+If the value written to setipnum, setipnum_le, clripnum, setienum or clrienum is 0 or is not the number of an active source of the domain, then the write is ignored. Otherwise, the write acts on the pending or enable bit of the source with that number.footnote:[The present design differs: a value of 128 or more acts on source (value mod 128) (see <<sec-known-issues,known issue 6>>).]

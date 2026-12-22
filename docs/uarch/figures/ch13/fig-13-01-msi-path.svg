@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820.6" height="907.5" viewBox="-24.1 -14.1 820.6 907.5">
+<rect data-bg="1" x="-24.1" y="-14.1" width="820.6" height="907.5" fill="#ffffff"/>
+<rect x="2.5" y="30.5" width="52.0" height="70.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="0.0" y="28.0" width="52.0" height="70.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="26.0" y="59.7" font-family="Carlito" font-size="13.245033112582782" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Bus</text>
+<text x="26.0" y="75.6" font-family="Carlito" font-size="13.245033112582782" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">master</text>
+<path d="M72.0,44.0 Q68.0,44.0 68.0,48.0 L68.0,59.0 Q68.0,63.0 64.0,63.0 Q68.0,63.0 68.0,67.0 L68.0,78.0 Q68.0,82.0 72.0,82.0" fill="none" stroke="#000000" stroke-width="1.3"/>
+<rect x="84.0" y="10.0" width="280.0" height="666.0" rx="0" fill="#ffffff" stroke="#1f3864" stroke-width="0.9"/>
+<rect x="84.0" y="10.0" width="236.5" height="21.8" rx="0" fill="#1f3864" stroke="#1f3864" stroke-width="0.9"/>
+<text x="202.2" y="25.8" font-family="Carlito" font-size="14.072847682119205" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Bus clock: axireg (soc_clock)</text>
+<rect x="446.0" y="10.0" width="236.0" height="666.0" rx="0" fill="#ffffff" stroke="#1f3864" stroke-width="0.9"/>
+<rect x="484.2" y="10.0" width="197.8" height="21.8" rx="0" fill="#1f3864" stroke="#1f3864" stroke-width="0.9"/>
+<text x="583.1" y="25.8" font-family="Carlito" font-size="14.072847682119205" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">CPU clock: imsic (clock)</text>
+<rect x="736.5" y="58.5" width="36.0" height="100.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="734.0" y="56.0" width="36.0" height="100.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="752.0" y="94.7" font-family="Carlito" font-size="13.245033112582782" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Hart</text>
+<text x="752.0" y="110.6" font-family="Carlito" font-size="13.245033112582782" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">CSR</text>
+<text x="752.0" y="126.5" font-family="Carlito" font-size="13.245033112582782" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">unit</text>
+<path d="M720.0,84.0 Q724.0,84.0 724.0,88.0 L724.0,102.0 Q724.0,106.0 728.0,106.0 Q724.0,106.0 724.0,110.0 L724.0,124.0 Q724.0,128.0 720.0,128.0" fill="none" stroke="#000000" stroke-width="1.3"/>
+<rect x="236.0" y="36.0" width="112.0" height="52.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="292.0" y="58.7" font-family="Carlito" font-size="13.245033112582782" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Bus port</text>
+<text x="292.0" y="74.6" font-family="Carlito" font-size="12.417218543046358" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">xbar (TLXbar_2)</text>
+<rect x="236.0" y="196.0" width="112.0" height="58.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="292.0" y="213.7" font-family="Carlito" font-size="13.245033112582782" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Window and</text>
+<text x="292.0" y="229.6" font-family="Carlito" font-size="13.245033112582782" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">write handler</text>
+<text x="292.0" y="245.5" font-family="Carlito" font-size="12.417218543046358" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">reggen (RegGen)</text>
+<rect x="236.0" y="344.0" width="112.0" height="62.0" rx="0" fill="#f5f0f8" stroke="#9673a6" stroke-width="0.75"/>
+<text x="292.0" y="363.7" font-family="Carlito" font-size="13.245033112582782" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">fifo_sync</text>
+<text x="292.0" y="379.6" font-family="Carlito" font-size="12.417218543046358" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(8 × 13)</text>
+<rect x="269.5" y="391.0" width="9.0" height="11.0" rx="0" fill="#ffffff" stroke="#9673a6" stroke-width="0.6"/>
+<rect x="278.5" y="391.0" width="9.0" height="11.0" rx="0" fill="#ffffff" stroke="#9673a6" stroke-width="0.6"/>
+<rect x="287.5" y="391.0" width="9.0" height="11.0" rx="0" fill="#ffffff" stroke="#9673a6" stroke-width="0.6"/>
+<circle cx="298.4" cy="399.0" r="0.8" fill="#000000"/>
+<circle cx="301.0" cy="399.0" r="0.8" fill="#000000"/>
+<circle cx="303.6" cy="399.0" r="0.8" fill="#000000"/>
+<rect x="305.5" y="391.0" width="9.0" height="11.0" rx="0" fill="#ffffff" stroke="#9673a6" stroke-width="0.6"/>
+<rect x="226.0" y="494.0" width="122.0" height="82.0" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="0.75"/>
+<text x="287.0" y="509.5" font-family="Carlito" font-size="12.417218543046358" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Handshake</text>
+<text x="287.0" y="524.4" font-family="Carlito" font-size="12.417218543046358" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">state machine</text>
+<text x="287.0" y="539.3" font-family="Carlito" font-size="11.589403973509935" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">handshakeState,</text>
+<text x="287.0" y="554.2" font-family="Carlito" font-size="11.589403973509935" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">msi_vld_req,</text>
+<text x="287.0" y="569.1" font-family="Carlito" font-size="11.589403973509935" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">msi_id_data</text>
+<rect x="246.2" y="472.1" width="11.6" height="18.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="252.0" y="487.3" font-family="Carlito" font-size="14.900662251655628" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">6</text>
+<rect x="230.0" y="612.0" width="124.0" height="46.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75" stroke-dasharray="8 3 2 3"/>
+<text x="292.0" y="631.9" font-family="Carlito" font-size="12.417218543046358" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Ack synchronizer</text>
+<text x="292.0" y="646.8" font-family="Carlito" font-size="11.589403973509935" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">msi_vld_ack_soc_chain</text>
+<rect x="246.2" y="580.1" width="11.6" height="18.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="252.0" y="595.3" font-family="Carlito" font-size="14.900662251655628" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">5</text>
+<rect x="352.2" y="484.1" width="11.6" height="18.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="358.0" y="499.3" font-family="Carlito" font-size="14.900662251655628" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">2</text>
+<rect x="458.0" y="490.0" width="126.0" height="46.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75" stroke-dasharray="8 3 2 3"/>
+<text x="521.0" y="509.9" font-family="Carlito" font-size="12.417218543046358" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Request synchronizer</text>
+<text x="521.0" y="524.8" font-family="Carlito" font-size="11.589403973509935" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">msi_vld_req_cpu_chain</text>
+<rect x="466.0" y="330.0" width="136.0" height="58.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="534.0" y="347.7" font-family="Carlito" font-size="13.245033112582782" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Gateway</text>
+<text x="534.0" y="363.6" font-family="Carlito" font-size="12.417218543046358" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">imsicGateWay</text>
+<text x="534.0" y="379.5" font-family="Carlito" font-size="12.417218543046358" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(IMSICGateWay)</text>
+<rect x="472.0" y="54.0" width="90.0" height="84.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<rect x="469.0" y="57.0" width="90.0" height="84.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<rect x="466.0" y="60.0" width="90.0" height="84.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="511.0" y="82.8" font-family="Carlito" font-size="13.245033112582782" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Interrupt</text>
+<text x="511.0" y="98.7" font-family="Carlito" font-size="13.245033112582782" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">files</text>
+<text x="511.0" y="114.6" font-family="Carlito" font-size="12.417218543046358" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">intFile …</text>
+<text x="511.0" y="130.5" font-family="Carlito" font-size="12.417218543046358" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">intFile_8</text>
+<rect x="476.2" y="308.1" width="11.6" height="18.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="482.0" y="323.3" font-family="Carlito" font-size="14.900662251655628" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">3</text>
+<rect x="448.2" y="92.1" width="11.6" height="18.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="454.0" y="107.3" font-family="Carlito" font-size="14.900662251655628" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">4</text>
+<text x="96.0" y="690.0" font-family="Carlito" font-size="11.589403973509935" font-weight="normal" font-style="italic" fill="#000" text-anchor="start">Dash-dot: only with the async bridge; without it the wire passes straight through.</text>
+<path d="M76.0,50.0 L231.7,50.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="236.0,50.0 227.4,46.7 227.4,53.3" fill="#000000"/>
+<text x="98.5" y="46.2" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">auto_axireg_xbar_in_a*</text>
+<path d="M236.0,76.0 L80.3,76.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="76.0,76.0 84.6,79.3 84.6,72.7" fill="#000000"/>
+<text x="87.6" y="72.2" font-family="Carlito" font-size="13.447145588636987" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="start">1</text>
+<text x="98.5" y="72.2" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">auto_axireg_xbar_in_d*</text>
+<path d="M278.0,88.0 L278.0,191.7" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="278.0,196.0 281.3,187.4 274.7,187.4" fill="#000000"/>
+<text x="274.2" y="184.4" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 274.2 184.4)">regmapIOs_*_1*</text>
+<path d="M320.0,196.0 L320.0,92.3" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="320.0,88.0 316.7,96.6 323.3,96.6" fill="#000000"/>
+<text x="316.2" y="184.4" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 316.2 184.4)">regmapIOs_*_2*</text>
+<path d="M278.0,254.0 L278.0,339.7" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="278.0,344.0 281.3,335.4 274.7,335.4" fill="#000000"/>
+<text x="274.3" y="322.5" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 274.3 322.5)">io_valid</text>
+<path d="M275.0,332.3 L281.0,324.3" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="282.0" y="334.3" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">1</text>
+<path d="M320.0,254.0 L320.0,339.7" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="320.0,344.0 323.3,335.4 316.7,335.4" fill="#000000"/>
+<text x="316.3" y="322.5" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 316.3 322.5)">io_seteipnum</text>
+<path d="M317.0,332.3 L323.0,324.3" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="324.0" y="334.3" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">13</text>
+<path d="M278.0,494.0 L278.0,410.3" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="278.0,406.0 274.7,414.6 281.3,414.6" fill="#000000"/>
+<text x="274.3" y="490.9" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 274.3 490.9)">io_deq_ready</text>
+<path d="M275.0,423.6 L281.0,415.6" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="282.0" y="425.6" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">1</text>
+<path d="M320.0,406.0 L320.0,489.7" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="320.0,494.0 323.3,485.4 316.7,485.4" fill="#000000"/>
+<text x="316.3" y="476.8" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 316.3 476.8)">io_deq_bits</text>
+<path d="M317.0,482.3 L323.0,474.3" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="324.0" y="484.3" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">13</text>
+<path d="M278.0,612.0 L278.0,580.3" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="278.0,576.0 274.7,584.6 281.3,584.6" fill="#000000"/>
+<text x="274.3" y="609.0" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 274.3 609.0)">io_q</text>
+<path d="M348.0,512.0 L453.7,512.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="458.0,512.0 449.4,508.7 449.4,515.3" fill="#000000"/>
+<text x="365.9" y="508.3" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">msiio_vld_req</text>
+<path d="M348.0,540.0 L598.0,540.0 L598.0,392.3" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="598.0,388.0 594.7,396.6 601.3,396.6" fill="#000000"/>
+<path d="M595.0,406.0 L601.0,398.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="602.0" y="408.0" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">13</text>
+<text x="365.9" y="536.3" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">msiio_data</text>
+<path d="M506.0,490.0 L506.0,392.3" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="506.0,388.0 502.7,396.6 509.3,396.6" fill="#000000"/>
+<text x="502.3" y="455.7" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 502.3 455.7)">io_q</text>
+<path d="M602.0,372.0 L620.0,372.0 L620.0,660.0 L390.0,660.0 L390.0,636.0 L358.3,636.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="354.0,636.0 362.6,639.3 362.6,632.7" fill="#000000"/>
+<text x="475.2" y="656.6" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">msiio_vld_ack</text>
+<path d="M496.0,330.0 L496.0,148.3" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="496.0,144.0 492.7,152.6 499.3,152.6" fill="#000000"/>
+<text x="492.6" y="280.6" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 492.6 280.6)">msi_valid_o</text>
+<path d="M493.0,161.6 L499.0,153.6" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="500.0" y="163.6" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">9</text>
+<path d="M538.0,330.0 L538.0,148.3" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="538.0,144.0 534.7,152.6 541.3,152.6" fill="#000000"/>
+<text x="534.6" y="280.6" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start" transform="rotate(-90 534.6 280.6)">msi_data_o</text>
+<path d="M535.0,161.6 L541.0,153.6" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="542.0" y="163.6" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">9</text>
+<path d="M562.0,94.0 L711.7,94.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="716.0,94.0 707.4,90.7 707.4,97.3" fill="#000000"/>
+<text x="565.0" y="90.2" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">toCSR_pendings</text>
+<path d="M652.1,98.0 L658.1,90.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="656.1" y="89.0" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">9</text>
+<path d="M562.0,124.0 L711.7,124.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="716.0,124.0 707.4,120.7 707.4,127.3" fill="#000000"/>
+<text x="565.0" y="120.2" font-family="Carlito" font-size="11.766252390057364" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">toCSR_topeis_*</text>
+<path d="M652.1,128.0 L658.1,120.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="656.1" y="119.0" font-family="Carlito" font-size="11.047726577437858" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">3×32</text>
+<rect x="0.0" y="708.7" width="772.5" height="160.7" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.25"/>
+<rect x="0.0" y="708.7" width="35.2" height="21.8" rx="0" fill="#1f3864" stroke="#000000" stroke-width="1.25"/>
+<text x="17.6" y="724.5" font-family="Carlito" font-size="14.072847682119205" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Key</text>
+<text x="9.4" y="751.2" font-family="Carlito" font-size="15.13" font-weight="bold" fill="#e00000">1</text>
+<text x="23.98" y="751.2" font-family="Carlito" font-size="12.55" font-weight="bold" fill="#000">Write response: </text>
+<text x="112.87" y="751.2" font-family="Carlito" font-size="12.55" font-weight="normal" fill="#000">The bus port returns the write response of the MSI on the D channel.</text>
+<text x="9.4" y="772.2" font-family="Carlito" font-size="15.13" font-weight="bold" fill="#e00000">2</text>
+<text x="23.98" y="772.2" font-family="Carlito" font-size="12.55" font-weight="bold" fill="#000">Link request: </text>
+<text x="97.03" y="772.2" font-family="Carlito" font-size="12.55" font-weight="normal" fill="#000">The handshake state machine takes the MSI from the FIFO and raises the request.</text>
+<text x="9.4" y="793.1" font-family="Carlito" font-size="15.13" font-weight="bold" fill="#e00000">3</text>
+<text x="23.98" y="793.1" font-family="Carlito" font-size="12.55" font-weight="bold" fill="#000">Gateway set pulse: </text>
+<text x="128.70" y="793.1" font-family="Carlito" font-size="12.55" font-weight="normal" fill="#000">The gateway gives the identity to the target interrupt file for one cycle.</text>
+<text x="9.4" y="814.1" font-family="Carlito" font-size="15.13" font-weight="bold" fill="#e00000">4</text>
+<text x="23.98" y="814.1" font-family="Carlito" font-size="12.55" font-weight="bold" fill="#000">Pending set: </text>
+<text x="93.87" y="814.1" font-family="Carlito" font-size="12.55" font-weight="normal" fill="#000">The eip bit of the identity is set; the pending signal and the top interrupt change.</text>
+<text x="9.4" y="835.0" font-family="Carlito" font-size="15.13" font-weight="bold" fill="#e00000">5</text>
+<text x="23.98" y="835.0" font-family="Carlito" font-size="12.55" font-weight="bold" fill="#000">Request lowered: </text>
+<text x="121.50" y="835.0" font-family="Carlito" font-size="12.55" font-weight="normal" fill="#000">The acknowledge has reached the bus side; the state machine lowers the request.</text>
+<text x="9.4" y="856.0" font-family="Carlito" font-size="15.13" font-weight="bold" fill="#e00000">6</text>
+<text x="23.98" y="856.0" font-family="Carlito" font-size="12.55" font-weight="bold" fill="#000">Link idle: </text>
+<text x="76.33" y="856.0" font-family="Carlito" font-size="12.55" font-weight="normal" fill="#000">The low acknowledge has reached the bus side; the state machine takes the next MSI.</text>
+<rect x="-23.1" y="-13.1" width="818.6" height="905.5" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

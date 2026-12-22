@@ -1,0 +1,186 @@
+[[sec-overview]]
+== Overview
+
+ChiselAIA consists of two interrupt-controller IPs. The IMSIC holds the interrupt files of one hart: it receives MSIs as writes on its bus port, sets their pending bits, and signals the top interrupts to the CSR unit of its hart. The APLIC receives wired interrupts and forwards them as MSI writes to IMSICs.
+
+[[sec-neighbours]]
+=== IMSIC and its Neighbours
+
+The IMSIC and the neighbours of its ports are shown in <<fig-imsic-context>>.
+
+[[fig-imsic-context]]
+.IMSIC and its Neighbours (TileLink IMSIC)
+image::ch04/fig-04-01-imsic-context.svg[IMSIC and its Neighbours (TileLink IMSIC),pdfwidth=100%]
+
+The bus port (connection 1) is the slave port of the IMSIC. It decodes the two windows of the IMSIC at a 17-bit IMSIC-local address (see <<sec-imsic-windows>>). The bus ports of both IPs are listed in <<tab-port-params>>.
+
+[[tab-port-params]]
+.Bus Ports
+[cols="7,23,35,35",options="header"]
+|===
+|S.No. |Port |TileLink variant |AXI4 variant
+
+|1 |IMSIC bus port (slave) |32-bit data, 4-bit mask, 2-bit size, 6-bit source |6-bit ID, 32-bit data, 4-bit strobe, 8-bit burst length, 3-bit size
+|2 |APLIC register port (slave) |29-bit address, 32-bit data, 4-bit mask, 2-bit size, 4-bit source |4-bit ID, 29-bit address, 32-bit data
+|3 |APLIC MSI port (master) |32-bit address, 32-bit data, 4-bit mask, 2-bit size, 5-bit source; the D response is the acknowledge |5-bit ID; the B response is the acknowledge
+|===
+
+The MSI link (connection 2) is described in <<sec-msi-link>>, the clocks and resets (connection 5) in <<sec-clock-reset>>, and the signals to and from the hart (connections 3 and 4) in <<sec-csr-interface>>.
+
+[[sec-aplic-neighbours]]
+=== APLIC and its Neighbours
+
+The APLIC and the neighbours of its ports are shown in <<fig-aplic-context>>.
+
+[[fig-aplic-context]]
+.APLIC and its Neighbours (TileLink APLIC)
+image::ch04/fig-04-02-aplic-context.svg[APLIC and its Neighbours (TileLink APLIC),pdfwidth=100%]
+
+The register port (connection 1) of the APLIC reaches the registers of <<sec-aplic-registers>>. The wired inputs (connection 2) are those of sources 1 to 127 (see <<sec-aplic-sources>>). Each MSI on the master MSI port (connection 3) is a 32-bit write to the window of an interrupt file of an IMSIC (see <<sec-aplic-msi>>). The widths of both ports are listed in <<tab-port-params>>, and the clock and reset (connection 4) are described in <<sec-clock-reset>>.
+
+[[sec-features]]
+=== Features
+
+ChiselAIA implements the following features of the AIA specification:
+
+* An IMSIC with a machine-level interrupt file, a supervisor-level interrupt file and guest interrupt files (7 in the documented configuration), with 511 identities per file in the documented configuration.
+* MSI writes to the little-endian set-pending register of each interrupt file.
+* Indirect access from the hart to the interrupt-file registers, the top-interrupt values and the claim of the top interrupt.
+* Selection of platform delivery in the machine-level and supervisor-level interrupt files.
+* An APLIC with a machine-level domain and a supervisor-level domain to which the machine-level domain can delegate sources, with 127 wired sources in the documented configuration.
+* Delivery of APLIC interrupts as MSIs only, and extempore MSIs through genmsi.
+* TileLink and AXI4 variants of both IPs.
+* An optional second set of interrupt files in the IMSIC for a trusted execution environment (see <<sec-tee>>).
+
+The register width of the interrupt files is fixed at 64 bits (XLEN = 64); RV32 harts are not supported. The following features are not supported:
+
+* *APLIC direct delivery mode*: The domains have no interrupt delivery control structures (see <<sec-aplic-register-inventory>>).
+* *Big-endian APLIC domains*: domaincfg.BE is always 0 (see <<sec-aplic-registers>>).
+* *Big-endian set-pending registers*: seteipnum_be of the interrupt files and setipnum_be of the APLIC domains are not implemented (see <<sec-imsic-bus-side>> and <<sec-aplic-registers>>).
+* *Software-programmed MSI addresses*: The MSI addresses of the APLIC are fixed by parameters (see <<sec-aplic-msi>>).
+* *More than two APLIC domains*: The APLIC always has exactly the M domain and the S domain (see <<sec-aplic-structure>>).
+* *Child index*: The child index of a delegated source is not stored (see <<sec-aplic-structure>>).
+
+[[sec-config-options]]
+=== Configuration Options
+
+The IMSIC and the APLIC each take a parameter set. The IMSIC parameters are listed in <<tab-imsic-params>>, with their values in the documented configuration, which are the default values.
+
+[[tab-imsic-params]]
+.IMSIC Parameters
+[cols="7,22,12,12,47",options="header"]
+|===
+|S.No. |Parameter |Default |Documented |Comment
+
+|1 |imsicIntSrcWidth |9 |9 |Restricted to 6 to 11, which gives 64 to 2048 eip and eie bit positions per interrupt file. With 9, each file has 2^9^ = 512 bit positions (identities 1 to 511 are usable; bit 0 is read-only zero), 512 / 64 = 8 eip and 8 eie registers, and a 9-bit identity.
+|2 |geilen |7 |7 |Number of guest interrupt files. Each IMSIC has 2 + geilen = 9 interrupt files (M, S and 7 guests) for 3 privilege levels (M, S and VS), so a file index is log~2~(9) rounded up = 4 bits wide, and the MSI from the bus side to the CPU side is 9 + 4 = 13 bits (see <<sec-msi-link-signals>>).
+|3 |vgeinWidth |6 |6 |Width of the guest-file select from the hart. Has to be at least log~2~(geilen) rounded up.
+|4 |iselectWidth |12 |12 |Width of the indirect register number from the hart. Has to be at least 8.
+|5 |mAddr |0x0 |0x0 |IMSIC-local base address of the M window on the bus port (see <<sec-imsic-windows>>).
+|6 |sgAddr |0x1_0000 |0x1_0000 |IMSIC-local base address of the S/VS window on the bus port.
+|7 |EnableImsicAsyncBridge |true |true |Selects the synchronizers between the bus clock and the CPU clock (see <<sec-clock-reset>> and <<sec-msi-cdc>>). The present TileLink and AXI4 wrappers always build the bridge (see <<sec-imsic-params>> and <<sec-known-issues,known issue 1>>).
+|8 |HasTEEIMSIC |false |false |Selects the TEE option (see <<sec-tee>>).
+|9 |HartIDBits |9 |9 |Used only for the addresses of the TEE windows: with the defaults, the TEE M window is at mAddr + 2^21^ = 0x20_0000 (21 = HartIDBits + 12) and the TEE S/VS window at sgAddr + 2^24^ = 0x101_0000 (24 = HartIDBits + log~2~(1 + geilen) rounded up + 12), both IMSIC-local.
+|===
+
+The APLIC parameters are listed in <<tab-aplic-params>>. The documented configuration uses the default values, except that it has two groups of harts (groupsNum = 2).
+
+[[tab-aplic-params]]
+.APLIC Parameters
+[cols="7,21,14,14,44",options="header"]
+|===
+|S.No. |Parameter |Default |Documented |Comment
+
+|1 |aplicIntSrcWidth |7 |7 |At most 10. Gives 2^7^ = 128 source numbers, of which sources 1 to 127 exist (source 0 has no state), and 128 / 32 = 4 words of the setip, in_clrip, setie and clrie registers.
+|2 |imsicIntSrcWidth |9 |9 |Width of the identity (EIID) in the target and genmsi registers.
+|3 |mDomainBaseAddr |0x1996_0000 |0x1996_0000 |Base address of the M domain control region on the register port.
+|4 |sDomainBaseAddr |0x1996_4000 |0x1996_4000 |Base address of the S domain control region on the register port.
+|5 |mDomainMemWidth |14 |14 |Size of the M domain control region: 2^14^ bytes = 16 KiB.
+|6 |sDomainMemWidth |14 |14 |Size of the S domain control region: 16 KiB.
+|7 |membersNum |2 |2 |Harts per group. The member number is k = log~2~(membersNum) rounded up bits wide: 1 in the documented configuration.
+|8 |groupsNum |1 |2 |Groups of harts. The group number is j = log~2~(groupsNum) rounded up bits wide: 1 in the documented configuration.
+|9 |mBaseAddr |0x6100_0000 |0x6100_0000 |Base address of the MSI addresses of the M domain, at which the M windows of the target IMSICs are expected.
+|10 |sgBaseAddr |0x8290_0000 |0x8290_0000 |Base address of the MSI addresses of the S domain, at which the S/VS windows of the target IMSICs are expected.
+|11 |geilen |7 |7 |Number of guest interrupt files of each target IMSIC, as seen by the S domain.
+|===
+
+Each interrupt file of an IMSIC has a 4 KiB page. From this and the parameters, the APLIC derives the following three address shifts, named C, D and E as in the AIA specification; the window of a member or group n is n · 2^shift^ bytes above the base:
+
+. *C = 12*: The M windows of two members of a group are 2^12^ bytes = 4 KiB apart.
+. *D = log~2~(geilen + 1) rounded up + 12 = 15*: Their S/VS windows, each of which holds the S file and the guest files, are 2^15^ bytes = 32 KiB apart.
+. *E = k + the larger of C and D = 16*: Two groups are 2^16^ bytes = 64 KiB apart.
+
+How the APLIC forms an MSI address from them is described in <<sec-aplic-msi-address>>.
+
+The APLIC checks the following six conditions on its parameters when it is built:
+
+. aplicIntSrcWidth is at most 10.
+. mBaseAddr is aligned to 2^(k+C)^, and sgBaseAddr to 2^(k+D)^.
+. (2^j^ − 1) · 2^E^ has no bit in common with mBaseAddr, nor with sgBaseAddr.
+. Each domain control region is at least 16 KiB.
+. Each domain control region is aligned to its size.
+. The two domain control regions do not overlap.
+
+The upstream documentation also requires that aplicIntSrcWidth is less than imsicIntSrcWidth, since the APLIC sources become MSIs whose identities have to be identities of the IMSIC. The APLIC does not check this condition.
+
+[[sec-imsic-params]]
+==== IMSIC Wrapper Parameters
+
+The TileLink and AXI4 IMSICs build their bus side and CPU side from the IMSIC parameter set passed to them (<<tab-imsic-params>>). An IMSIC built with EnableImsicAsyncBridge = false has no async bridge, and its MSI link takes the timing of <<tab-msi-link-cycles-nobridge>>.footnote:[The present design differs: the wrappers build the bus side and the interrupt files with the default values of imsicIntSrcWidth, geilen, vgeinWidth, iselectWidth and EnableImsicAsyncBridge, and only their CSR-interface ports take the widths of the passed parameters (see <<sec-known-issues,known issue 1>>).]
+
+[[sec-internal-blocks]]
+=== Internal Blocks
+
+Each IP has a TileLink wrapper and an AXI4 wrapper, which share the core logic of the IP. The crossbars inside the IPs are the rocket-chip TileLink and AXI4 crossbars with their default round-robin arbitration; the AXI4 crossbar keeps its default 2-entry write-address queue and at most 7 transactions in flight for each ID.
+
+[[sec-imsic-blocks]]
+==== IMSIC Internal Blocks
+
+The IMSIC consists of a bus side and a CPU side, shown for the TileLink IMSIC in <<fig-imsic>>. The bus side holds the local crossbar, the register mappers, the write handlers, the MSI FIFO and the handshake state machine of the MSI link. The CPU side holds one IMSIC core with the gateway, the interrupt files and the CSR select and merge logic, and a second core with the TEE option (see <<sec-tee>>).
+
+The blocks are described in the order of an MSI: the windows and write handlers in <<sec-imsic-bus-side>>, the MSI link in <<sec-msi-link>>, the interrupt files in <<sec-interrupt-files>> and the CSR interface in <<sec-csr-interface>>.
+
+The AXI4 IMSIC has the same blocks, except that its bus side has an AXI4 front end (see <<sec-imsic-axi4>>).
+
+
+[[fig-imsic]]
+.IMSIC Block Diagram (TileLink IMSIC)
+image::ch05/fig-05-01-imsic.svg[IMSIC Block Diagram (TileLink IMSIC),pdfwidth=100%]
+
+
+[[sec-aplic-blocks]]
+==== APLIC Internal Blocks
+
+The APLIC consists of a register crossbar that gives each domain its own register port and 16 KiB control region, the APLIC core with the M domain and the S domain, and an MSI crossbar that merges the MSIs of the two domains onto the MSI port. Each domain has its own register mapper with a 1-entry request queue. The blocks of the TileLink APLIC are shown in <<fig-aplic>>; the domains are described in <<sec-aplic-structure>>.
+
+[page-layout=landscape]
+<<<
+
+[[fig-aplic]]
+.APLIC Block Diagram (TileLink APLIC)
+image::ch09/fig-09-01-aplic.svg[APLIC Block Diagram (TileLink APLIC),pdfwidth=100%]
+
+[page-layout=portrait]
+<<<
+
+[[sec-clock-reset]]
+=== Clocking and Reset
+
+Each IMSIC has two clock domains, which are shown in <<fig-clock-domains>>. The bus side, with its register mappers, the set-pending logic, the MSI FIFO and the handshake state machine, runs on the bus clock and the bus reset. The CPU side, with the gateway and the interrupt files, runs on the CPU clock and the CPU reset.
+
+Only the following three signals cross between the two clock domains:
+
+. *MSI request*: From the bus side to the CPU side.
+. *MSI data*: The 13-bit MSI, from the bus side to the CPU side.
+. *MSI acknowledge*: From the CPU side to the bus side.
+
+The request and the acknowledge each pass a 3-flop synchronizer chain when the async bridge is enabled (EnableImsicAsyncBridge = true, the default), and connect directly without it; the synchronizers stay in the path when the bus clock and the CPU clock are one clock. How the link is synchronized, and why the data needs none, is described in <<sec-msi-link>>.
+
+The APLIC, with both domains and its bus wrappers, has one clock and one reset. Its wired inputs are asynchronous to this clock and are synchronized inside each domain (see <<sec-aplic-sources>>).
+
+The flops of the synchronizers have an asynchronous reset. All other state elements of both IPs have a synchronous, active-high reset.
+
+[[fig-clock-domains]]
+.IMSIC Clock Domains
+image::ch04/fig-04-03-clock-domains.svg[IMSIC Clock Domains,pdfwidth=100%]
+

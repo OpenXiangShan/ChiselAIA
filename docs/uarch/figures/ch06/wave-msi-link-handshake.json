@@ -1,0 +1,129 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p...................."
+  },
+  {
+   "name": "cycle",
+   "wave": "222222222222222222222",
+   "data": [
+    "-2",
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18"
+   ]
+  },
+  {
+   "name": "fifo_sync.do_deq",
+   "wave": "0.10................."
+  },
+  {
+   "name": "handshakeState",
+   "wave": "5..5.......5.......5.",
+   "data": [
+    "idle",
+    "waitAckSet",
+    "waitAckClr",
+    "idle"
+   ]
+  },
+  {
+   "name": "msi_vld_req",
+   "wave": "0..1.......0........."
+  },
+  {
+   "name": "msi_id_data",
+   "wave": "3..3.................",
+   "data": [
+    "0",
+    "1"
+   ]
+  },
+  {
+   "name": "msi_vld_req_cpu_chain.sync_2",
+   "wave": "0...1.......0........"
+  },
+  {
+   "name": "msi_vld_req_cpu_chain.sync_1",
+   "wave": "0....1.......0......."
+  },
+  {
+   "name": "msi_vld_req_cpu_chain.sync_0",
+   "wave": "0.....1.......0......"
+  },
+  {
+   "name": "msi_vld_ris_cpu",
+   "wave": "0.....10............."
+  },
+  {
+   "name": "msi_vld_ack_cpu",
+   "wave": "0......1.......0....."
+  },
+  {
+   "name": "msi_intf_valids",
+   "wave": "4......44............",
+   "data": [
+    "0",
+    "1",
+    "0"
+   ]
+  },
+  {
+   "name": "msi_data_catch",
+   "wave": "4......4.............",
+   "data": [
+    "0",
+    "1"
+   ]
+  },
+  {
+   "name": "msi_valid_delayed",
+   "wave": "0.......10..........."
+  },
+  {
+   "name": "fromCSR_seteipnum_valid",
+   "wave": "0......1.0..........."
+  },
+  {
+   "name": "eips_0",
+   "wave": "2.......2............",
+   "data": [
+    "0",
+    "2"
+   ]
+  },
+  {
+   "name": "msi_vld_ack_soc_chain.sync_2",
+   "wave": "0.......1.......0...."
+  },
+  {
+   "name": "msi_vld_ack_soc_chain.sync_1",
+   "wave": "0........1.......0..."
+  },
+  {
+   "name": "msi_vld_ack_soc_chain.sync_0",
+   "wave": "0.........1.......0.."
+  }
+ ],
+ "config": {
+  "hscale": 1
+ }
+}

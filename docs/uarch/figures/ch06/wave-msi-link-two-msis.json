@@ -1,0 +1,120 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p.............."
+  },
+  {
+   "name": "cycle",
+   "wave": "222222222222222",
+   "data": [
+    "-2",
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "name": "auto_axireg_xbar_in_a_valid",
+   "wave": "101.01...01...0"
+  },
+  {
+   "name": "auto_axireg_xbar_in_a_ready",
+   "wave": "10.10...10...10"
+  },
+  {
+   "name": "fifo_sync entries",
+   "wave": "55.55...55...55",
+   "data": [
+    "7",
+    "8",
+    "7",
+    "8",
+    "7",
+    "8",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "name": "fifo_sync.do_deq",
+   "wave": "0.10...10...10.",
+   "node": "...a....b......"
+  },
+  {
+   "name": "handshakeState",
+   "wave": "5.55.5.55.5.55.",
+   "data": [
+    "waitAckClr",
+    "idle",
+    "waitAckSet",
+    "waitAckClr",
+    "idle",
+    "waitAckSet",
+    "waitAckClr",
+    "idle",
+    "waitAckSet"
+   ]
+  },
+  {
+   "name": "msi_vld_req",
+   "wave": "0..1.0..1.0..1."
+  },
+  {
+   "name": "msi_id_data",
+   "wave": "3..3....3....3.",
+   "data": [
+    "19",
+    "1a",
+    "1b",
+    "1c"
+   ]
+  },
+  {
+   "name": "msi_vld_ris_cpu",
+   "wave": "0..10...10...10"
+  },
+  {
+   "name": "msi_vld_ack_cpu",
+   "wave": "10..1.0..1.0..1"
+  },
+  {
+   "name": "msi_intf_valids",
+   "wave": "4...44...44...4",
+   "data": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "0",
+    "1"
+   ]
+  },
+  {
+   "name": "eips_0",
+   "wave": "2....2....2....",
+   "data": [
+    "3e00000",
+    "7e00000",
+    "fe00000"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "edge": [
+  "a~>b 5 cycles"
+ ]
+}

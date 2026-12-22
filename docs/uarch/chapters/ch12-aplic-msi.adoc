@@ -1,0 +1,125 @@
+[[sec-aplic-msi]]
+== APLIC MSI Generation
+
+Each domain forwards its pending and enabled sources, and the extempore MSIs written to genmsi, as MSI writes to the IMSICs. Each domain has at most one MSI outstanding; the two domains send independently, and the MSI crossbar merges their MSIs (see <<sec-aplic-msi-crossbar>>).
+
+In the waveforms of this chapter, the slave of the MSI port accepts each MSI in the cycle in which it is offered and returns the write response in the next cycle.
+
+[[sec-aplic-topi]]
+=== MSI Send Datapath
+
+The logic that selects, offers and acknowledges the MSI of a domain is shown in <<fig-send-datapath>> for the M domain. It is combinational except for the 1-bit send state: no register holds the MSI that is offered or the number of the source whose MSI was sent, so the domain selects its MSI again in each cycle, and on the acknowledge it acts on the values of that cycle. The S domain has the same logic, with the guest index of target[topi] in the address.
+
+In each cycle, the domain ANDs the 127 pending bits with the 127 enable bits, and a parallel priority multiplexer selects the top source (topi): the lowest-numbered source with both bits set, or 0 if there is none. topi selects target[topi]: its hart index (and, in the S domain, its guest index) forms the MSI address (see <<sec-aplic-msi-address>>), and its EIID is the MSI data.
+
+If genmsi.Busy = 1, then the hart index and the EIID of genmsi are selected instead, so the extempore MSI has priority over the pending sources. When and how the MSI is offered and acknowledged is described in <<sec-aplic-send-fsm>>.
+
+[[fig-send-datapath]]
+.MSI Send Datapath of a Domain (M Domain)
+image::ch12/fig-12-04-send-datapath.svg[MSI Send Datapath of a Domain (M Domain),pdfwidth=100%]
+
+[[sec-aplic-send-fsm]]
+=== Send State Machine
+
+Each domain has a 1-bit MSI send state machine with the two states idle and waiting_ack, as shown in <<fig-send-states>>. Its states are listed in <<tab-send-states>>.
+
+[[fig-send-states]]
+.MSI Send State Machine
+image::ch12/fig-12-01-send-states.svg[MSI Send State Machine,pdfwidth=75%]
+
+[[tab-send-states]]
+.MSI Send States
+[%unbreakable,cols="7,15,11,22,45",options="header"]
+|===
+|S.No. |State |Encoding |MSI offered |Transition
+
+|1 |idle |0 |When genmsi.Busy = 1, or domaincfg.IE = 1 and topi ≠ 0 |When the MSI crossbar accepts the MSI (valid and ready both 1): next state waiting_ack. This is the reset state.
+|2 |waiting_ack |1 |Never |On the acknowledge of the MSI write: genmsi.Busy or the pending bit of the sent source is cleared, next state idle.
+|===
+
+The selection, send and acknowledge of an MSI are shown in <<fig-send-flow>>.
+
+A domain sends an MSI in the following steps:
+
+. *Extempore check (idle)*: In each cycle in the idle state, the domain first checks genmsi.Busy.
+. *Source check (idle)*: If genmsi.Busy = 0, then the domain checks that domaincfg.IE = 1 and that topi is not 0. If not, then it offers no MSI in this cycle.
+. *Source MSI (idle)*: The domain offers the MSI of source topi (see <<sec-aplic-topi>>).
+. *Extempore MSI (idle)*: If genmsi.Busy = 1, then the domain offers the extempore MSI of genmsi.
+. *Accept (idle)*: If the MSI crossbar is ready, then the MSI is accepted and the state machine moves to waiting_ack. Otherwise, the domain keeps offering the same MSI, with the same address and data, until the crossbar accepts it.footnote:[The present design differs: the domain selects its MSI again in each cycle (see <<sec-known-issues,known issue 8>>).]
+. *Wait (waiting_ack)*: The domain waits for the acknowledge of the MSI write and offers no other MSI.
+. *Acknowledge (waiting_ack)*: On the acknowledge, the state machine returns to idle, and the domain checks whether the MSI that was sent was the extempore MSI.
+. *Busy clear (waiting_ack)*: If it was the extempore MSI, then genmsi.Busy is cleared.footnote:[The present design differs: the acknowledge tests genmsi.Busy of the acknowledge cycle (see <<sec-known-issues,known issue 9>>).]
+. *Pending clear (waiting_ack)*: Otherwise, the pending bit of the source whose MSI was sent is cleared, through the pending-write rule (see <<sec-aplic-pending>>).footnote:[The present design differs: the acknowledge clears the pending bit of the top source of the acknowledge cycle (see <<sec-known-issues,known issue 10>>), and not that of a level-sensitive source whose input is low (see <<sec-known-issues,known issue 7>>).]
+
+[[fig-send-flow]]
+.MSI Selection, Send and Acknowledge
+image::ch12/fig-12-02-send-flow.svg[MSI Selection, Send and Acknowledge,pdfwidth=93%]
+
+[[sec-aplic-msi-address]]
+=== MSI Address
+
+The MSI address is formed from the base address of the domain, the hart index and the guest index, as shown in <<fig-msi-address>>. The hart index holds the group number in its upper j bits and the member number in its lower k bits, where j and k are the widths given in <<tab-aplic-params>>.
+
+The domain forms the address by ORing four fields: its base address, the group number shifted left by E bits, the member number shifted left by C bits in the M domain or by D bits in the S domain, and the guest index shifted left by 12 bits (C, D and E are given in <<sec-config-options>>). The base address is mBaseAddr in the M domain and sgBaseAddr in the S domain. The guest index is that of target[i] in the S domain and 0 in the M domain; the extempore MSI always uses guest index 0. The address is 64 bits wide inside the domain.
+
+[[fig-msi-address]]
+.MSI Address Layout
+image::ch12/fig-12-03-msi-address.svg[MSI Address Layout,pdfwidth=100%]
+
+In the documented configuration (j = k = 1, E = 16, C = 12, D = 15), the fields fall at the bit positions shown in <<fig-msi-address>>.
+
+[[sec-aplic-msi-crossbar]]
+=== MSI Crossbar
+
+The MSI crossbar merges the MSIs of the two domains onto the MSI port of the APLIC and returns each acknowledge to the domain that sent the MSI. Its logic in the TileLink APLIC is shown in <<fig-msi-crossbar>>. The crossbar has no register on the path of an MSI; only its arbitration state is a register.
+
+[[fig-msi-crossbar]]
+.MSI Crossbar (TileLink APLIC)
+image::ch12/fig-12-05-msi-crossbar.svg[MSI Crossbar (TileLink APLIC),pdfwidth=100%]
+
+The crossbar passes an MSI as follows:
+
+. *Grant*: If only one domain offers an MSI, then it is granted at once. If both offer in the same cycle, then the round-robin arbiter grants the input that was not granted last (the M domain is input 0, the S domain input 1); after reset, the S domain wins the first contention. The granted input sees the ready of the MSI port, and the other input sees ready 0 and keeps its MSI offered.
+. *Source*: The crossbar sends the granted MSI as a PutFull of 4 bytes (size 2, mask 0xF), with source 16 for the M domain and source 0 for the S domain.
+. *Acknowledge*: The D-channel valid goes to the M domain when bit 4 of the D source is 1, and to the S domain otherwise; the D-channel ready is tied to 1.
+
+In the AXI4 APLIC, the MSI crossbar is an AXI4 crossbar with the same input order: it adds the domain as bit 4 of the AW ID and returns BVALID by bit 4 of the B ID. A domain that loses a contention is accepted after the winner, when the slave of the MSI port is ready again.
+
+Both domains of a TileLink APLIC offering an MSI in the same cycle are shown in <<fig-wave-msi-crossbar>>. Source 3 of the M domain (target hart 0, EIID 3) and source 5 of the S domain (delegated, target hart 1, guest index 0, EIID 5) became pending in the same cycle. Cycle 0 is the cycle in which both domains offer their MSI.
+
+[[fig-wave-msi-crossbar]]
+.Two Domains Offering an MSI in the Same Cycle (TileLink APLIC)
+image::ch12/wave-msi-crossbar.svg[Two Domains Offering an MSI in the Same Cycle (TileLink APLIC),pdfwidth=65%]
+
+In cycle 0 both domains offer; the M domain was granted last, so the S domain is accepted (source 0, address 0x8290_8000, data 5). The M domain keeps offering and is accepted in cycle 1 (source 0x10, address 0x6100_0000, data 3), one cycle later than without the contention. Each D response, one cycle after acceptance, is the acknowledge of its domain.
+
+[[sec-aplic-tl-port]]
+=== TileLink MSI Port
+
+In the TileLink APLIC, each domain is a TileLink client with the source range 0 to 15 that sends each MSI as a PutFull with source 0 and size 2 at the MSI address. The A-channel valid and ready are the MSI valid and ready of the domain, and the D-channel valid is its acknowledge.
+
+The MSI sent for the wired interrupt of <<fig-wave-wired-edge-to-pending>> is shown in <<fig-wave-wired-interrupt-to-msi>>, on the TileLink MSI port. target[7] holds hart index 1 and EIID 9. Cycle 0 is the cycle at whose end the input is first sampled high, and the arrow marks the 4 cycles of row 2 of <<tab-aplic-latency>>.
+
+[[fig-wave-wired-interrupt-to-msi]]
+.Wired Interrupt to MSI (TileLink APLIC)
+image::ch12/wave-wired-interrupt-to-msi.svg[Wired Interrupt to MSI (TileLink APLIC),pdfwidth=85%]
+
+In cycle 4, the pending bit of source 7 is set and the domain offers a PutFull to 0x6100_1000 (hart index 1: member number at bit 12) with data 9, which is accepted at the end of the cycle. The D response in cycle 5 is the acknowledge. In cycle 6, the pending bit is cleared and the domain is idle, while the input of source 7 stays high.
+
+[[sec-aplic-axi-port]]
+=== AXI4 MSI Port
+
+In the AXI4 APLIC, each domain drives AW (MSI address, size 2, ID 0) and W (MSI data, the strobe of a 4-byte write, last = 1) valid together with its MSI valid; BREADY is tied to 1, and BVALID is the acknowledge. The domain keeps AW and W valid, with the same address and data, until both are accepted.footnote:[The present design differs (see <<sec-known-issues,known issue 8>>).]
+
+Since AW and W share one valid, the MSI ready of the domain is AWREADY ANDed with WREADY: an MSI is accepted only when both are high in the same cycle, and a slave that accepts AW and W in different cycles is not supported.
+
+[[sec-aplic-genmsi-walk]]
+=== Extempore MSI
+
+An extempore MSI of the M domain is shown in <<fig-wave-genmsi>>, on the TileLink MSI port. genmsi (offset 0x3000) is written with 0x0008_000b, that is Hart Index 2 and EIID 11. Cycle 0 is the cycle in which the register write is accepted, and the arrow marks the 2 cycles of row 4 of <<tab-aplic-latency>>.
+
+[[fig-wave-genmsi]]
+.Extempore MSI through genmsi (TileLink APLIC)
+image::ch12/wave-genmsi.svg[Extempore MSI through genmsi (TileLink APLIC),pdfwidth=85%]
+
+The write of 0x0008_000b (hart index 2, EIID 11) is accepted in cycle 0 and sets genmsi.Busy from cycle 2. In cycle 2, the idle domain offers a PutFull to 0x6101_0000 (group number at bit 16) with data b, which is accepted at the end of the cycle. Its D response in cycle 3 clears Busy, and the domain is idle from cycle 4.

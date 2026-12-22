@@ -1,0 +1,122 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p......................"
+  },
+  {
+   "name": "cycle",
+   "wave": "22222222222222222222222",
+   "data": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+   ]
+  },
+  {
+   "name": "auto_axireg_xbar_in_a_valid",
+   "wave": "01010101010101010101010"
+  },
+  {
+   "name": "auto_axireg_xbar_in_a_ready",
+   "wave": "1.010101010101010101010"
+  },
+  {
+   "name": "auto_axireg_xbar_in_a_bits_data",
+   "wave": "x3x3x3x3x3x3x3x3x3x3x3x",
+   "data": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "1a",
+    "1b",
+    "1c",
+    "1d",
+    "1e",
+    "1f"
+   ]
+  },
+  {
+   "name": "auto_axireg_xbar_in_d_valid",
+   "wave": "0.101010101010101010101"
+  },
+  {
+   "name": "respValid_o",
+   "wave": "0.101010101010101010101"
+  },
+  {
+   "name": "events.io_out_valid",
+   "wave": "01010101010101010101010"
+  },
+  {
+   "name": "events.io_out_ready",
+   "wave": "1......................"
+  },
+  {
+   "name": "fifo_sync entries",
+   "wave": "5.555.5...5.555.5...5.5",
+   "data": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "name": "fifo_sync.do_deq",
+   "wave": "0.10...10...10...10...1"
+  },
+  {
+   "name": "handshakeState",
+   "wave": "5..5.5.55.5.55.5.55.5.5",
+   "data": [
+    "idle",
+    "waitAckSet",
+    "waitAckClr",
+    "idle",
+    "waitAckSet",
+    "waitAckClr",
+    "idle",
+    "waitAckSet",
+    "waitAckClr",
+    "idle",
+    "waitAckSet",
+    "waitAckClr",
+    "idle"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1
+ }
+}

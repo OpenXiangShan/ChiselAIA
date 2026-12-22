@@ -1,0 +1,63 @@
+= ChiselAIA: Micro-Architecture Specification
+:doctype: book
+:revnumber: 1.0
+:revdate: December 19, 2026
+:running-title: ChiselAIA Micro-Architecture Specification v1.0
+:footer-left: ChiselAIA
+:footer-center: Final
+:title-page:
+:toc:
+:toc-title: Contents
+:toclevels: 4
+:sectnums:
+:chapter-signifier!:
+:sectnumlevels: 5
+:xrefstyle: short
+:figure-caption: Figure
+:table-caption: Table
+:imagesdir: figures
+:pdf-theme: uarch-theme.yml
+:pdf-themesdir: {docdir}/theme
+:pdf-fontsdir: {docdir}/fonts;GEM_FONTS_DIR
+:chapters: chapters
+
+ifdef::backend-pdf[]
+:sectnums!:
+include::{chapters}/front-figures.adoc[]
+
+include::{chapters}/front-tables.adoc[]
+:sectnums:
+endif::[]
+
+// chapters are added here as they are written
+
+include::{chapters}/ch01-preface.adoc[]
+
+include::{chapters}/ch02-open-questions.adoc[]
+
+include::{chapters}/ch03-terminology.adoc[]
+
+include::{chapters}/ch04-overview.adoc[]
+
+// ch05 to ch12 (w2, w3) go here, in chapter order
+
+include::{chapters}/ch05-imsic-bus-side.adoc[]
+
+include::{chapters}/ch06-msi-link.adoc[]
+
+include::{chapters}/ch07-interrupt-files.adoc[]
+
+include::{chapters}/ch08-csr-interface.adoc[]
+
+include::{chapters}/ch09-aplic-structure.adoc[]
+
+include::{chapters}/ch10-aplic-registers.adoc[]
+
+include::{chapters}/ch11-aplic-sources.adoc[]
+
+include::{chapters}/ch12-aplic-msi.adoc[]
+
+
+include::{chapters}/ch13-performance.adoc[]
+
+

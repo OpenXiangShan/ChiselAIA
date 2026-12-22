@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="627.3" height="407.9" viewBox="-10.8 -8.8 627.3 407.9">
+<rect data-bg="1" x="-10.8" y="-8.8" width="627.3" height="407.9" fill="#ffffff"/>
+<rect x="150.0" y="60.0" width="250.0" height="160.0" rx="0" fill="#ffffff" stroke="#1f3864" stroke-width="0.9"/>
+<rect x="150.0" y="60.0" width="98.2" height="16.2" rx="0" fill="#1f3864" stroke="#1f3864" stroke-width="0.9"/>
+<text x="199.1" y="71.8" font-family="Carlito" font-size="10.447965036875171" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">APLIC (TLAPLIC)</text>
+<rect x="166.0" y="88.0" width="218.0" height="104.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="275.0" y="132.6" font-family="Carlito" font-size="10.447965036875171" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">APLIC core (aplic)</text>
+<text x="275.0" y="144.9" font-family="Carlito" font-size="9.21879267959574" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">M domain (domains_0)</text>
+<text x="275.0" y="155.9" font-family="Carlito" font-size="9.21879267959574" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">S domain (domains_1)</text>
+<rect x="207.5" y="8.5" width="140.0" height="24.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="205.0" y="6.0" width="140.0" height="24.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="275.0" y="21.7" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Bus master</text>
+<rect x="6.5" y="120.5" width="96.0" height="44.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="4.0" y="118.0" width="96.0" height="44.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="52.0" y="137.4" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Wired interrupt</text>
+<text x="52.0" y="149.9" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">sources</text>
+<rect x="501.6" y="120.5" width="100.0" height="44.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="499.1" y="118.0" width="100.0" height="44.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="549.1" y="137.4" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">IMSICs</text>
+<text x="549.1" y="149.9" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(MSI targets)</text>
+<rect x="207.5" y="266.5" width="140.0" height="24.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="205.0" y="264.0" width="140.0" height="24.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="275.0" y="279.7" font-family="Carlito" font-size="10.447965036875171" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Clock and reset</text>
+<polygon points="246.8,30.0 246.8,79.0 243.0,79.0 253.0,88.0 263.0,79.0 259.2,79.0 259.2,30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<polygon points="290.8,88.0 290.8,39.0 287.0,39.0 297.0,30.0 307.0,39.0 303.2,39.0 303.2,88.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="237.0" y="40.0" font-family="Carlito" font-size="8.446360611854683" font-weight="bold" font-style="normal" fill="#000" text-anchor="end">auto_fromCPU_in_a_*</text>
+<text x="237.0" y="51.8" font-family="Carlito" font-size="8.446360611854683" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">TileLink A, 79</text>
+<text x="313.0" y="40.0" font-family="Carlito" font-size="8.446360611854683" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">auto_fromCPU_in_d_*</text>
+<text x="313.0" y="51.8" font-family="Carlito" font-size="8.446360611854683" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">TileLink D, 42</text>
+<rect x="145.4" y="29.6" width="9.4" height="13.5" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="150.1" y="40.9" font-family="Carlito" font-size="11.062551215514887" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">1</text>
+<polygon points="100.0,133.8 157.0,133.8 157.0,130.0 166.0,140.0 157.0,150.0 157.0,146.2 100.0,146.2" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="104.0" y="113.2" font-family="Carlito" font-size="8.446360611854683" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">intSrcs_1 …</text>
+<text x="104.0" y="125.0" font-family="Carlito" font-size="8.446360611854683" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">intSrcs_127</text>
+<text x="104.0" y="164.0" font-family="Carlito" font-size="8.446360611854683" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">127 × 1</text>
+<rect x="138.4" y="153.6" width="9.4" height="13.5" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="143.1" y="164.9" font-family="Carlito" font-size="11.062551215514887" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">2</text>
+<polygon points="384.0,121.8 490.1,121.8 490.1,118.0 499.1,128.0 490.1,138.0 490.1,134.2 384.0,134.2" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<polygon points="499.1,145.8 393.0,145.8 393.0,142.0 384.0,152.0 393.0,162.0 393.0,158.2 499.1,158.2" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="406.0" y="101.2" font-family="Carlito" font-size="8.446360611854683" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">auto_toIMSIC_out_a_*</text>
+<text x="406.0" y="113.0" font-family="Carlito" font-size="8.446360611854683" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">75</text>
+<text x="406.0" y="175.0" font-family="Carlito" font-size="8.446360611854683" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">auto_toIMSIC_out_d_*</text>
+<text x="406.0" y="186.8" font-family="Carlito" font-size="8.446360611854683" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">11</text>
+<rect x="494.4" y="90.9" width="9.4" height="13.5" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="499.1" y="102.2" font-family="Carlito" font-size="11.062551215514887" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">3</text>
+<polygon points="268.8,264.0 268.8,201.0 265.0,201.0 275.0,192.0 285.0,201.0 281.2,201.0 281.2,264.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="291.0" y="236.0" font-family="Carlito" font-size="8.446360611854683" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">clock, reset</text>
+<text x="291.0" y="247.8" font-family="Carlito" font-size="8.446360611854683" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">1, 1</text>
+<rect x="346.2" y="225.6" width="9.4" height="13.5" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="350.9" y="236.9" font-family="Carlito" font-size="11.062551215514887" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">4</text>
+<rect x="4.0" y="302.5" width="597.6" height="81.7" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.25"/>
+<rect x="4.0" y="302.5" width="29.2" height="16.2" rx="0" fill="#1f3864" stroke="#000000" stroke-width="1.25"/>
+<text x="18.6" y="314.2" font-family="Carlito" font-size="10.447965036875171" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Key</text>
+<text x="11.2" y="334.5" font-family="Carlito" font-size="11.57" font-weight="bold" fill="#e00000">1</text>
+<text x="22.34" y="334.5" font-family="Carlito" font-size="9.60" font-weight="bold" fill="#000">Register port: </text>
+<text x="81.07" y="334.5" font-family="Carlito" font-size="9.60" font-weight="normal" fill="#000">Reads and writes of the registers of both domains by a</text>
+<text x="22.34" y="346.2" font-family="Carlito" font-size="9.60" font-weight="normal" fill="#000">bus master: TileLink A channel in, D channel out.</text>
+<text x="11.2" y="362.3" font-family="Carlito" font-size="11.57" font-weight="bold" fill="#e00000">2</text>
+<text x="22.34" y="362.3" font-family="Carlito" font-size="9.60" font-weight="bold" fill="#000">Wired interrupt inputs: </text>
+<text x="119.17" y="362.3" font-family="Carlito" font-size="9.60" font-weight="normal" fill="#000">127 single-bit inputs, one for each wired</text>
+<text x="22.34" y="374.0" font-family="Carlito" font-size="9.60" font-weight="normal" fill="#000">source.</text>
+<text x="310.5" y="334.5" font-family="Carlito" font-size="11.57" font-weight="bold" fill="#e00000">3</text>
+<text x="321.62" y="334.5" font-family="Carlito" font-size="9.60" font-weight="bold" fill="#000">MSI port: </text>
+<text x="363.30" y="334.5" font-family="Carlito" font-size="9.60" font-weight="normal" fill="#000">MSI writes of both domains to the bus ports of the IMSICs,</text>
+<text x="321.62" y="346.2" font-family="Carlito" font-size="9.60" font-weight="normal" fill="#000">and their acknowledges.</text>
+<text x="310.5" y="362.3" font-family="Carlito" font-size="11.57" font-weight="bold" fill="#e00000">4</text>
+<text x="321.62" y="362.3" font-family="Carlito" font-size="9.60" font-weight="bold" fill="#000">Clock and reset: </text>
+<text x="389.42" y="362.3" font-family="Carlito" font-size="9.60" font-weight="normal" fill="#000">The one clock and reset of the APLIC.</text>
+<rect x="-9.8" y="-7.8" width="625.3" height="405.9" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684.8" height="408.4" viewBox="-5.7 -2.7 684.8 408.4">
+<rect data-bg="1" x="-5.7" y="-2.7" width="684.8" height="408.4" fill="#ffffff"/>
+<text x="10.0" y="42.7" font-family="Carlito" font-size="11.144496039333518" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">domaincfg</text>
+<rect x="133.9" y="24.0" width="106.1" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="186.9" y="42.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0x80</text>
+<text x="139.9" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">31</text>
+<text x="233.9" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">24</text>
+<rect x="239.9" y="24.0" width="198.9" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="339.4" y="42.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="245.9" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">23</text>
+<text x="432.8" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">9</text>
+<rect x="438.8" y="24.0" width="21.0" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="449.3" y="42.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">IE</text>
+<text x="449.3" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">8</text>
+<rect x="459.8" y="24.0" width="66.3" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="492.9" y="42.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="465.8" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">7</text>
+<text x="520.1" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">3</text>
+<rect x="526.1" y="24.0" width="41.5" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="546.8" y="42.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">DM = 1</text>
+<text x="546.8" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">2</text>
+<rect x="567.6" y="24.0" width="21.0" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="578.0" y="42.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="578.0" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">1</text>
+<rect x="588.5" y="24.0" width="41.5" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="609.3" y="42.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">BE = 0</text>
+<text x="609.3" y="20.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="10.0" y="102.7" font-family="Carlito" font-size="11.144496039333518" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">sourcecfg[i], D = 0</text>
+<rect x="133.9" y="84.0" width="311.5" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="289.6" y="102.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="139.9" y="80.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">31</text>
+<text x="439.4" y="80.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">11</text>
+<rect x="445.4" y="84.0" width="36.2" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="463.5" y="102.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">D = 0</text>
+<text x="463.5" y="80.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">10</text>
+<rect x="481.6" y="84.0" width="103.8" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="533.6" y="102.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="487.6" y="80.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">9</text>
+<text x="579.5" y="80.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">3</text>
+<rect x="585.5" y="84.0" width="44.6" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="607.8" y="102.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">SM</text>
+<text x="591.5" y="80.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">2</text>
+<text x="624.1" y="80.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">0</text>
+<text x="10.0" y="162.7" font-family="Carlito" font-size="11.144496039333518" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">sourcecfg[i], D = 1</text>
+<rect x="133.9" y="144.0" width="311.5" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="289.6" y="162.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="139.9" y="140.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">31</text>
+<text x="439.4" y="140.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">11</text>
+<rect x="445.4" y="144.0" width="36.2" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="463.5" y="162.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">D = 1</text>
+<text x="463.5" y="140.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">10</text>
+<rect x="481.6" y="144.0" width="148.4" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="555.8" y="162.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Child Index (reads 0)</text>
+<text x="487.6" y="140.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">9</text>
+<text x="624.0" y="140.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">0</text>
+<text x="10.0" y="222.7" font-family="Carlito" font-size="11.144496039333518" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">genmsi</text>
+<rect x="133.9" y="204.0" width="165.3" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="216.5" y="222.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="139.9" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">31</text>
+<text x="293.2" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">20</text>
+<rect x="299.2" y="204.0" width="62.4" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="330.4" y="222.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Hart Index</text>
+<text x="305.2" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">19</text>
+<text x="355.6" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">18</text>
+<rect x="361.6" y="204.0" width="68.9" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="396.0" y="222.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="367.6" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">17</text>
+<text x="424.5" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">13</text>
+<rect x="430.5" y="204.0" width="31.0" height="30.0" rx="0" fill="#e3edf8" stroke="#000000" stroke-width="0.75"/>
+<text x="446.0" y="222.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Busy</text>
+<text x="446.0" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">12</text>
+<rect x="461.5" y="204.0" width="44.6" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="483.7" y="222.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="467.5" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">11</text>
+<text x="500.0" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">9</text>
+<rect x="506.0" y="204.0" width="124.0" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="568.0" y="222.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">EIID</text>
+<text x="512.0" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">8</text>
+<text x="624.0" y="200.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">0</text>
+<text x="10.0" y="282.7" font-family="Carlito" font-size="11.144496039333518" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">target[i], M domain</text>
+<rect x="133.9" y="264.0" width="173.5" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="220.6" y="282.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="139.9" y="260.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">31</text>
+<text x="301.3" y="260.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">20</text>
+<rect x="307.3" y="264.0" width="62.4" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="338.6" y="282.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Hart Index</text>
+<text x="313.3" y="260.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">19</text>
+<text x="363.8" y="260.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">18</text>
+<rect x="369.8" y="264.0" width="130.1" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="434.8" y="282.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="375.8" y="260.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">17</text>
+<text x="493.9" y="260.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">9</text>
+<rect x="499.9" y="264.0" width="130.1" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="564.9" y="282.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">EIID</text>
+<text x="505.9" y="260.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">8</text>
+<text x="624.0" y="260.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">0</text>
+<text x="10.0" y="342.7" font-family="Carlito" font-size="11.144496039333518" font-weight="bold" font-style="normal" fill="#000" text-anchor="start">target[i], S domain</text>
+<rect x="133.9" y="324.0" width="158.2" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="213.0" y="342.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="139.9" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">31</text>
+<text x="286.1" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">20</text>
+<rect x="292.1" y="324.0" width="62.4" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="323.3" y="342.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Hart Index</text>
+<text x="298.1" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">19</text>
+<text x="348.5" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">18</text>
+<rect x="354.5" y="324.0" width="44.6" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="376.8" y="342.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="360.5" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">17</text>
+<text x="393.1" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">15</text>
+<rect x="399.1" y="324.0" width="67.7" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="432.9" y="342.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Guest Index</text>
+<text x="405.1" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">14</text>
+<text x="460.8" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">12</text>
+<rect x="466.8" y="324.0" width="44.6" height="30.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="489.1" y="342.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0</text>
+<text x="472.8" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">11</text>
+<text x="505.4" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">9</text>
+<rect x="511.4" y="324.0" width="118.6" height="30.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="570.7" y="342.7" font-family="Carlito" font-size="10.488937448784487" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">EIID</text>
+<text x="517.4" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">8</text>
+<text x="624.0" y="320.0" font-family="Carlito" font-size="9.177820267686426" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">0</text>
+<rect x="133.9" y="378.0" width="16.0" height="12.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="155.9" y="388.0" font-family="Carlito" font-size="9.833378858235456" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">stored field</text>
+<rect x="253.9" y="378.0" width="16.0" height="12.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="275.9" y="388.0" font-family="Carlito" font-size="9.833378858235456" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">reads a constant; writes ignored</text>
+<rect x="457.2" y="378.0" width="16.0" height="12.0" rx="0" fill="#e3edf8" stroke="#000000" stroke-width="0.75"/>
+<text x="479.2" y="388.0" font-family="Carlito" font-size="9.833378858235456" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">status: set by a write, cleared by the hardware</text>
+<rect x="-4.7" y="-1.7" width="682.8" height="406.4" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

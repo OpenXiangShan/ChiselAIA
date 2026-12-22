@@ -1,0 +1,113 @@
+[[sec-msi-link]]
+== MSI Link
+
+The MSI link carries each MSI from the FIFO of the bus side to the gateway of the CPU side with a four-phase request and acknowledge handshake, across the boundary between the bus clock and the CPU clock. The link and the registers at both of its ends are shown in <<fig-msi-link>>.
+
+[[sec-msi-link-signals]]
+=== Signals
+
+The 13-bit MSI holds the file index in bits 12:9 and the identity in bits 8:0. The request is driven by the request register of the bus side, and the MSI by the 13-bit MSI link data register (see <<tab-imsic-buffers>>), which keeps its value until the next dequeue.
+
+[[sec-msi-handshake]]
+=== Handshake State Machine
+
+The bus-side handshake state machine (2 bits) has the three states shown in <<fig-msi-handshake-fsm>> and listed in <<tab-msi-handshake-states>>. At reset, the handshake registers of the bus side and the gateway registers of the CPU side are 0.
+
+[page-layout=landscape]
+<<<
+
+[[fig-msi-link]]
+.MSI Link
+image::ch06/fig-06-01-msi-link.svg[MSI Link,pdfwidth=100%]
+
+[page-layout=portrait]
+<<<
+
+[[fig-msi-handshake-fsm]]
+.MSI Handshake State Machine
+image::ch06/fig-06-02-handshake-fsm.svg[MSI Handshake State Machine,pdfwidth=86%]
+
+The states and their transitions are listed in <<tab-msi-handshake-states>>.
+
+[[tab-msi-handshake-states]]
+.MSI Handshake States
+[cols="7,16,11,13,53",options="header"]
+|===
+|S.No. |State |Encoding |FIFO dequeue ready |Transition
+
+|1 |s_idle |0 |1 |On a FIFO dequeue: the request register is set and the MSI link data register takes the dequeued 13 bits, next state s_waitAckSet. This is the reset state.
+|2 |s_waitAckSet |1 |0 |When the synchronized acknowledge is 1: the request register is cleared, next state s_waitAckClr.
+|3 |s_waitAckClr |2 |0 |When the synchronized acknowledge is 0: next state s_idle.
+|===
+
+[[sec-msi-cdc]]
+=== Clock-Domain Crossing
+
+When the async bridge is enabled (EnableImsicAsyncBridge = true), the request is synchronized into the CPU domain and the acknowledge into the bus domain, each by a chain of 3 flops with an asynchronous reset to 0. The MSI is not synchronized: the gateway samples it on the rising edge of the synchronized request. It is stable then, since the MSI link data register is written at the edge at which the request rises and changes only at the next dequeue, after the acknowledge has returned.
+
+When the bridge is disabled (EnableImsicAsyncBridge = false, see <<sec-imsic-params>>), the request and the acknowledge pass without synchronizers.
+
+[[sec-msi-gateway]]
+=== Gateway
+
+The gateway turns each request into one set pulse for one interrupt file in the following steps:
+
+. *Acknowledge*: The gateway registers the synchronized request in its acknowledge register, one cycle later; this register drives the acknowledge of the link.
+. *New request*: While the synchronized request is 1 and the acknowledge register is still 0, the gateway detects a new request.
+. *Capture*: At that clock edge, it stores the identity (bits 8:0 of the MSI) in a 9-bit identity register, and sets the bit that the file index (bits 12:9) selects in a 9-bit file-select register, which has one bit for each file. In every other cycle, the file-select register is 0.
+. *Set pulse*: Every file receives the identity register as its identity, and file f receives bit f of the file-select register as its set pulse.
+
+The IMSIC repeats the set pulse of each file in the next cycle through a delay register, and the set input of the file is the OR of the two, so each MSI sets its bit in two consecutive cycles with the same identity.
+
+[[sec-msi-link-timing]]
+=== Link Timing
+
+One MSI occupies the link for a full four-phase handshake; the next FIFO entry is dequeued only after the acknowledge has returned low. The steps of one MSI with the async bridge, with the bus clock and the CPU clock the same clock, are listed in <<tab-msi-link-cycles>> from the edge at which the MSI is dequeued (edge 0); <<tab-msi-cycles>> counts them from the acceptance of the bus write, one edge earlier in the TileLink IMSIC.
+
+[[tab-msi-link-cycles]]
+.MSI Link Cycles with the Async Bridge
+[cols="7,13,80",options="header"]
+|===
+|S.No. |Edge |Event
+
+|1 |0 |The FIFO entry is dequeued; the request rises and the state machine enters s_waitAckSet (after 0).
+|2 |1 to 3 |The 3 flops of the request synchronizer take the request; the synchronized request is high after 3.
+|3 |4 |The identity, file-select and acknowledge registers of the gateway are set (after 4); the set pulse of the target file is high in the following cycle.
+|4 |5 |The pending bit is set in the target file (after 5); the delay register repeats the set pulse in the following cycle. The 3 flops of the acknowledge synchronizer take the acknowledge at edges 5 to 7.
+|5 |8 |The state machine sees the synchronized acknowledge, clears the request and enters s_waitAckClr (after 8).
+|6 |9 to 12 |The low request passes the request synchronizer (edges 9 to 11), and the acknowledge falls (after 12).
+|7 |13 to 16 |The low acknowledge passes the acknowledge synchronizer (edges 13 to 15), and the state machine returns to s_idle (after 16).
+|8 |17 |The next FIFO entry, if any, is dequeued.
+|===
+
+With the async bridge disabled, the gateway sees the request and the state machine sees the acknowledge in the cycle after they change. The steps of one MSI are then those listed in <<tab-msi-link-cycles-nobridge>>, with the same conventions.
+
+[[tab-msi-link-cycles-nobridge]]
+.MSI Link Cycles without the Async Bridge
+[cols="7,13,80",options="header"]
+|===
+|S.No. |Edge |Event
+
+|1 |0 |The FIFO entry is dequeued; the request rises and the state machine enters s_waitAckSet (after 0).
+|2 |1 |The identity, file-select and acknowledge registers of the gateway are set (after 1); the set pulse of the target file is high in the following cycle.
+|3 |2 |The pending bit is set in the target file (after 2); the delay register repeats the set pulse in the following cycle. The state machine sees the acknowledge, clears the request and enters s_waitAckClr (after 2).
+|4 |3 |The acknowledge falls (after 3).
+|5 |4 |The state machine sees the low acknowledge and returns to s_idle (after 4).
+|6 |5 |The next FIFO entry, if any, is dequeued.
+|===
+
+The handshake of one MSI over the link of an AXI4 IMSIC with the async bridge enabled is shown in <<fig-wave-msi-link-handshake>>, with the three flops of each synchronizer chain. The MSI is identity 1 for the M file (file 0). Cycle 0 is the cycle in which the handshake state machine dequeues the MSI from the FIFO, as in <<tab-msi-link-cycles>>.
+
+[[fig-wave-msi-link-handshake]]
+.MSI Link Handshake (AXI4 IMSIC, Async Bridge Enabled)
+image::ch06/wave-msi-link-handshake.svg[MSI Link Handshake (AXI4 IMSIC, Async Bridge Enabled),pdfwidth=100%]
+
+The set pulse is high in cycles 5 and 6, eip0 is 2 (identity 1) from cycle 6, and the state machine is idle again from cycle 17.
+
+Two consecutive MSIs over the link of a TileLink IMSIC with the async bridge disabled are shown in <<fig-wave-msi-link-two-msis>>, during the burst of <<fig-wave-imsic-write-backpressure>> with the FIFO full. Cycle 0 is the cycle in which the FIFO dequeues identity 1a, and the arrow marks the 5 cycles from one dequeue to the next.
+
+[[fig-wave-msi-link-two-msis]]
+.Two Consecutive MSIs on the Link (TileLink IMSIC, Async Bridge Disabled)
+image::ch06/wave-msi-link-two-msis.svg[Two Consecutive MSIs on the Link (TileLink IMSIC, Async Bridge Disabled),pdfwidth=100%]
+
+The MSIs 1a and 1b are dequeued 5 cycles apart (cycles 0 and 5), with the steps of <<tab-msi-link-cycles-nobridge>>. Each dequeue frees a FIFO entry, and the waiting bus write is accepted in the next cycle in which the bus port accepts it (cycles 1 and 6), so the FIFO stays full.
