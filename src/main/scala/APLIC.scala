@@ -410,6 +410,24 @@ class AXI4APLIC(
   lazy val module = new Imp
   class Imp extends LazyModuleImp(this) {
     val intSrcs = IO(Input(UInt(params.intSrcNum.W)))
+    private def nameAXIPorts(data: Data, name: String): Unit = data match {
+      case record: Record =>
+        record.elements.foreach { case (fieldName, field) => nameAXIPorts(field, s"${name}_${fieldName}") }
+      case vector: Vec[_] =>
+        vector.zipWithIndex.foreach { case (element, index) => nameAXIPorts(element, s"${name}_${index}") }
+      case _ =>
+        val portName = name.replaceFirst("_(aw|ar|w|b|r)_(?:bits_)?", "_$1")
+        chisel3.experimental.annotate(data)(Seq(
+          chisel3.util.experimental.ForceNameAnnotation(data.toTarget, portName)
+        ))
+    }
+    auto.elements.foreach { case (name, port) =>
+      if (name.startsWith("fromCPU_in")) {
+        nameAXIPorts(port, name.replaceFirst("^fromCPU_in", "aplic_s"))
+      } else if (name.startsWith("toIMSIC_out")) {
+        nameAXIPorts(port, name.replaceFirst("^toIMSIC_out", "aplic_m"))
+      }
+    }
     private val aplic = Module(new APLIC(params, beatBytes))
     aplic.intSrcs := VecInit(intSrcs.asBools)
 
