@@ -72,12 +72,19 @@ async def a_get32(dut, addr) -> int:
   res = odata if addr%4==0 else odata>>32
   return res & 0xffffffff
 
+def set_interrupt(dut, index, value):
+  if hasattr(dut, "intSrcs"):
+    interrupt_mask = 1 << index
+    current_value = int(dut.intSrcs.value)
+    dut.intSrcs.setimmediatevalue((current_value & ~interrupt_mask) | (int(bool(value)) << index))
+  else:
+    getattr(dut, f"intSrcs_{index}").value = value
+
 async def interrupt(dut, i):
-  intSrcs_x = getattr(dut, f"intSrcs_{i}")
   await FallingEdge(dut.clock)
-  intSrcs_x.value = 0
+  set_interrupt(dut, i, 0)
   await FallingEdge(dut.clock)
-  intSrcs_x.value = 1
+  set_interrupt(dut, i, 1)
   if EnableImsicAsyncBridge ==1 :
     for _ in range(15):
       await FallingEdge(dut.clock)

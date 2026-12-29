@@ -24,6 +24,7 @@ async def integration_simple_test(dut):
   cocotb.start_soon(Clock(dut.clock, 1, units="ns").start())
   # Apply reset
   dut.reset.value = 1
+  dut.intSrcs.value = 0
   for _ in range(10):
     await RisingEdge(dut.clock)
   dut.reset.value = 0

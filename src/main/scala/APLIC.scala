@@ -366,9 +366,9 @@ class TLAPLIC(
 
   lazy val module = new Imp
   class Imp extends LazyModuleImp(this) {
-    val intSrcs = IO(Input(Vec(params.intSrcNum, Bool())))
+    val intSrcs = IO(Input(UInt(params.intSrcNum.W)))
     private val aplic = Module(new APLIC(params, beatBytes))
-    aplic.intSrcs := intSrcs
+    aplic.intSrcs := VecInit(intSrcs.asBools)
 
     (domainToIMSICs zip aplic.ios).map { case (domainToIMSIC, aplicIO) => {
       val (tl, edge) = domainToIMSIC.out.head
