@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="998.4" height="706.4" viewBox="73.1 -10.9 998.4 706.4">
+<rect data-bg="1" x="73.1" y="-10.9" width="998.4" height="706.4" fill="#ffffff"/>
+<rect x="92.0" y="8.0" width="854.0" height="470.0" rx="0" fill="#ffffff" stroke="#1f3864" stroke-width="0.9"/>
+<rect x="92.0" y="8.0" width="206.9" height="19.6" rx="0" fill="#1f3864" stroke="#1f3864" stroke-width="0.9"/>
+<text x="195.4" y="22.2" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">domains_0 (Domain): MSI send</text>
+<rect x="122.0" y="40.0" width="96.0" height="36.0" rx="0" fill="#f5f0f8" stroke="#9673a6" stroke-width="0.75"/>
+<text x="170.0" y="54.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">ips_bits</text>
+<text x="170.0" y="70.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(127 × 1)</text>
+<rect x="122.0" y="92.0" width="96.0" height="36.0" rx="0" fill="#f5f0f8" stroke="#9673a6" stroke-width="0.75"/>
+<text x="170.0" y="106.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">ies_bits</text>
+<text x="170.0" y="122.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(127 × 1)</text>
+<rect x="248.0" y="46.0" width="28.0" height="76.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="262.0" y="89.2" font-family="Carlito" font-size="14.888682745825603" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">&amp;</text>
+<path d="M393.0,48.2 Q417.9,38.3 429.2,54.0 Q459.8,53.2 453.9,69.7 Q480.5,78.1 459.3,90.2 Q473.4,105.2 443.6,109.1 Q440.8,125.9 411.9,120.3 Q393.0,133.6 374.1,120.3 Q345.2,125.9 342.4,109.1 Q312.6,105.2 326.7,90.2 Q305.5,78.1 332.1,69.7 Q326.2,53.2 356.8,54.0 Q368.1,38.3 393.0,48.2 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="393.0" y="68.8" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">lowest-numbered</text>
+<text x="393.0" y="82.2" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">set bit of</text>
+<text x="393.0" y="95.6" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">128 + 1 positions</text>
+<text x="393.0" y="109.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(position 128 = 1)</text>
+<path d="M276.0,85.0 L318.8,85.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="324.0,85.0 313.5,81.0 313.5,89.0" fill="#000000"/>
+<path d="M299.0,89.0 L305.0,81.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="303.0" y="80.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">127</text>
+<rect x="278.6" y="52.1" width="10.7" height="16.4" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="284.0" y="65.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">1</text>
+<circle cx="540.0" cy="85.0" r="2.8" fill="#000000"/>
+<path d="M540.0,85.0 L540.0,380.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<rect x="122.0" y="170.0" width="106.0" height="40.0" rx="0" fill="#f5f0f8" stroke="#9673a6" stroke-width="0.75"/>
+<text x="175.0" y="186.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">targets_regs</text>
+<text x="175.0" y="202.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(127 × (2 + 9))</text>
+<polygon points="580.0,164.0 602.0,172.0 602.0,208.0 580.0,216.0" fill="#e6f2e5" stroke="#82b366" stroke-width="0.8"/>
+<path d="M228.0,190.0 L536.0,190.0 A4,4 0 0 1 544.0,190.0 L574.8,190.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="580.0,190.0 569.5,186.0 569.5,194.0" fill="#000000"/>
+<path d="M493.0,194.0 L499.0,186.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="497.0" y="185.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">127×11</text>
+<circle cx="540.0" cy="146.0" r="2.8" fill="#000000"/>
+<path d="M540.0,146.0 L591.0,146.0 L591.0,162.8" fill="none" stroke="#000000" stroke-width="0.8" stroke-dasharray="4 3"/>
+<polygon points="591.0,168.0 595.0,157.5 587.0,157.5" fill="#000000"/>
+<rect x="600.6" y="131.1" width="10.7" height="16.4" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="606.0" y="144.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">3</text>
+<rect x="122.0" y="240.0" width="136.0" height="44.0" rx="0" fill="#f5f0f8" stroke="#9673a6" stroke-width="0.75"/>
+<text x="190.0" y="258.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">genmsi</text>
+<text x="190.0" y="274.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(HartIndex, Busy, EIID)</text>
+<polygon points="640.0,168.0 662.0,176.0 662.0,276.0 640.0,284.0" fill="#e6f2e5" stroke="#82b366" stroke-width="0.8"/>
+<text x="645.0" y="187.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">0</text>
+<text x="645.0" y="259.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">1</text>
+<path d="M160.0,284.0 L160.0,320.0 L186.0,320.0 A4,4 0 0 1 194.0,320.0 L536.0,320.0 A4,4 0 0 1 544.0,320.0 L670.8,320.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="676.0,320.0 665.5,316.0 665.5,324.0" fill="#000000"/>
+<circle cx="651.0" cy="320.0" r="2.8" fill="#000000"/>
+<path d="M651.0,320.0 L651.0,283.2" fill="none" stroke="#000000" stroke-width="0.8" stroke-dasharray="4 3"/>
+<polygon points="651.0,278.0 647.0,288.5 655.0,288.5" fill="#000000"/>
+<text x="300.0" y="315.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">genmsi_Busy</text>
+<rect x="660.6" y="281.1" width="10.7" height="16.4" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="666.0" y="294.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">5</text>
+<rect x="676.0" y="280.0" width="40.4" height="19.4" rx="5.8" fill="none" stroke="#e00000" stroke-width="0.9"/>
+<text x="696.2" y="294.3" font-family="Carlito" font-size="13.36" font-weight="bold" fill="#e00000" text-anchor="middle">KI 8</text>
+<path d="M747.0,181.7 Q767.9,172.8 777.4,187.0 Q803.1,186.2 798.2,201.2 Q820.5,208.7 802.7,219.7 Q814.5,233.3 789.5,236.8 Q787.1,252.0 762.8,247.0 Q747.0,259.0 731.2,247.0 Q706.9,252.0 704.5,236.8 Q679.5,233.3 691.3,219.7 Q673.5,208.7 695.8,201.2 Q690.9,186.2 716.6,187.0 Q726.1,172.8 747.0,181.7 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="747.0" y="205.5" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">mBaseAddr |</text>
+<text x="747.0" y="218.9" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">groupID &lt;&lt; 16 |</text>
+<text x="747.0" y="232.3" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">memberID &lt;&lt; 12</text>
+<path d="M662.0,215.0 L684.8,215.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="690.0,215.0 679.5,211.0 679.5,219.0" fill="#000000"/>
+<path d="M667.0,219.0 L673.0,211.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="671.0" y="210.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">11</text>
+<rect x="741.6" y="162.1" width="10.7" height="16.4" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="747.0" y="175.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">4</text>
+<path d="M745.0,289.9 Q769.9,280.6 781.2,295.5 Q811.8,294.7 805.9,310.4 Q832.5,318.4 811.3,330.0 Q825.4,344.2 795.6,348.0 Q792.8,364.0 763.9,358.7 Q745.0,371.3 726.1,358.7 Q697.2,364.0 694.4,348.0 Q664.6,344.2 678.7,330.0 Q657.5,318.4 684.1,310.4 Q678.2,294.7 708.8,295.5 Q720.1,280.6 745.0,289.9 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="745.0" y="308.8" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">~state &amp;</text>
+<text x="745.0" y="322.2" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(genmsi_Busy |</text>
+<text x="745.0" y="335.6" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">domaincfg_IE &amp;</text>
+<text x="745.0" y="349.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">topi ≠ 0)</text>
+<circle cx="540.0" cy="338.0" r="2.8" fill="#000000"/>
+<path d="M540.0,338.0 L668.8,338.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="674.0,338.0 663.5,334.0 663.5,342.0" fill="#000000"/>
+<rect x="568.0" y="380.0" width="100.0" height="30.0" rx="0" fill="#f5f0f8" stroke="#9673a6" stroke-width="0.75"/>
+<text x="618.0" y="391.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">domaincfg_IE</text>
+<text x="618.0" y="407.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(1)</text>
+<path d="M668.0,395.0 L714.0,395.0 L714.0,362.2" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="714.0,357.0 710.0,367.5 718.0,367.5" fill="#000000"/>
+<rect x="749.6" y="272.1" width="10.7" height="16.4" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="755.0" y="285.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">6</text>
+<rect x="724.0" y="404.0" width="100.0" height="40.0" rx="0" fill="#f5f5f5" stroke="#000000" stroke-width="0.75"/>
+<text x="774.0" y="420.7" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">state</text>
+<text x="774.0" y="436.7" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(Figure 12-2)</text>
+<circle cx="824.0" cy="325.0" r="2.8" fill="#000000"/>
+<path d="M824.0,325.0 L824.0,414.0 L824.0,414.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="824.0,414.0 813.5,410.0 813.5,418.0" fill="#000000"/>
+<rect x="782.6" y="385.1" width="10.7" height="16.4" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="788.0" y="398.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">7</text>
+<path d="M377.0,341.3 Q405.9,331.2 419.0,347.3 Q454.5,346.4 447.7,363.3 Q478.5,371.9 453.9,384.4 Q470.3,399.7 435.7,403.7 Q432.4,420.9 398.9,415.2 Q377.0,428.8 355.1,415.2 Q321.6,420.9 318.3,403.7 Q283.7,399.7 300.1,384.4 Q275.5,371.9 306.3,363.3 Q299.5,346.4 335.0,347.3 Q348.1,331.2 377.0,341.3 Z" fill="#fdf1e4" stroke="#b46504" stroke-width="0.8"/>
+<text x="377.0" y="362.8" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">state &amp; io_ack:</text>
+<text x="377.0" y="376.2" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">genmsi_Busy ?</text>
+<text x="377.0" y="389.6" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">clear Busy :</text>
+<text x="377.0" y="403.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">clear ips_bits[topi]</text>
+<circle cx="380.0" cy="320.0" r="2.8" fill="#000000"/>
+<path d="M380.0,320.0 L380.0,336.8" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="380.0,342.0 384.0,331.5 376.0,331.5" fill="#000000"/>
+<circle cx="540.0" cy="380.0" r="2.8" fill="#000000"/>
+<path d="M540.0,380.0 L463.2,380.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="458.0,380.0 468.5,384.0 468.5,376.0" fill="#000000"/>
+<path d="M724.0,436.0 L424.0,436.0 A4,4 0 0 0 416.0,436.0 L360.0,436.0 L360.0,421.2" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="360.0,416.0 356.0,426.5 364.0,426.5" fill="#000000"/>
+<rect x="282.6" y="348.1" width="10.7" height="16.4" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="288.0" y="361.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">8</text>
+<rect x="217.3" y="426.0" width="68.7" height="19.4" rx="5.8" fill="none" stroke="#e00000" stroke-width="0.9"/>
+<text x="251.7" y="440.3" font-family="Carlito" font-size="13.36" font-weight="bold" fill="#e00000" text-anchor="middle">KI 9, 10</text>
+<rect x="990.5" y="152.5" width="62.0" height="330.0" rx="0" fill="#000000" fill-opacity="0.25" stroke="none"/>
+<rect x="988.0" y="150.0" width="62.0" height="330.0" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="0.75"/>
+<text x="1019.0" y="304.9" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">MSI</text>
+<text x="1019.0" y="319.2" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">crossbar</text>
+<text x="1019.0" y="333.5" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(toIMSIC)</text>
+<path d="M970.0,165.0 Q974.0,165.0 974.0,169.0 L974.0,311.5 Q974.0,315.5 978.0,315.5 Q974.0,315.5 974.0,319.5 L974.0,462.0 Q974.0,466.0 970.0,466.0" fill="none" stroke="#000000" stroke-width="1.3"/>
+<path d="M602.0,190.0 L634.8,190.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="640.0,190.0 629.5,186.0 629.5,194.0" fill="#000000"/>
+<path d="M610.9,194.0 L616.9,186.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="614.9" y="185.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">11</text>
+<path d="M258.0,262.0 L536.0,262.0 A4,4 0 0 1 544.0,262.0 L634.8,262.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="640.0,262.0 629.5,258.0 629.5,266.0" fill="#000000"/>
+<text x="291.6" y="257.9" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">genmsi_HartIndex, _EIID</text>
+<path d="M610.9,266.0 L616.9,258.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="614.9" y="257.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">11</text>
+<path d="M804.0,205.0 L960.8,205.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="966.0,205.0 955.5,201.0 955.5,209.0" fill="#000000"/>
+<text x="847.2" y="201.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">io_msi_bits_addr</text>
+<path d="M822.0,209.0 L828.0,201.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="826.0" y="200.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">64</text>
+<path d="M804.0,227.0 L960.8,227.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="966.0,227.0 955.5,223.0 955.5,231.0" fill="#000000"/>
+<text x="847.2" y="223.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">io_msi_bits_data</text>
+<path d="M822.0,231.0 L828.0,223.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="826.0" y="222.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">32</text>
+<path d="M814.0,325.0 L960.8,325.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="966.0,325.0 955.5,321.0 955.5,329.0" fill="#000000"/>
+<text x="847.2" y="321.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">io_msi_valid</text>
+<path d="M966.0,428.0 L829.2,428.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="824.0,428.0 834.5,432.0 834.5,424.0" fill="#000000"/>
+<text x="847.2" y="424.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">io_msi_ready</text>
+<path d="M966.0,458.0 L420.0,458.0 L420.0,421.2" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="420.0,416.0 416.0,426.5 424.0,426.5" fill="#000000"/>
+<text x="847.2" y="454.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">io_ack</text>
+<path d="M218.0,58.0 L242.8,58.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="248.0,58.0 237.5,54.0 237.5,62.0" fill="#000000"/>
+<path d="M223.0,62.0 L229.0,54.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="227.0" y="53.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">127</text>
+<path d="M218.0,110.0 L242.8,110.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="248.0,110.0 237.5,106.0 237.5,114.0" fill="#000000"/>
+<path d="M223.0,114.0 L229.0,106.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="227.0" y="105.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">127</text>
+<path d="M462.0,85.0 L534.8,85.0" fill="none" stroke="#000000" stroke-width="1.6"/>
+<polygon points="540.0,85.0 529.5,81.0 529.5,89.0" fill="#000000"/>
+<rect x="478.0" y="75.7" width="46.0" height="18.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="486.1" y="82.5" font-family="Carlito" font-size="16.362742420103796" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">2</text>
+<text x="507.6" y="82.5" font-family="Carlito" font-size="14.317399617590821" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">topi</text>
+<path d="M527.0,89.0 L533.0,81.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="531.0" y="80.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">7</text>
+<path d="M774.0,404.0 L774.0,366.2" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="774.0,361.0 770.0,371.5 778.0,371.5" fill="#000000"/>
+<rect x="765.4" y="363.7" width="17.3" height="37.6" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="769.4" y="382.5" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(-90 769.4 382.5)">state</text>
+<path d="M298.0,379.0 L190.0,379.0 L190.0,289.2" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="190.0,284.0 186.0,294.5 194.0,294.5" fill="#000000"/>
+<text x="192.0" y="375.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Busy clear</text>
+<path d="M298.0,397.0 L106.0,397.0 L106.0,58.0 L116.8,58.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="122.0,58.0 111.5,54.0 111.5,62.0" fill="#000000"/>
+<text x="192.0" y="393.0" font-family="Carlito" font-size="13.443083747609942" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">ip clear at topi</text>
+<rect x="92.0" y="501.6" width="960.5" height="174.9" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.25"/>
+<rect x="92.0" y="501.6" width="32.9" height="19.6" rx="0" fill="#1f3864" stroke="#000000" stroke-width="1.25"/>
+<text x="108.4" y="515.8" font-family="Carlito" font-size="13.443083747609942" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Key</text>
+<text x="103.5" y="546.4" font-family="Carlito" font-size="16.36" font-weight="bold" fill="#e00000">1</text>
+<text x="120.15" y="546.4" font-family="Carlito" font-size="15.27" font-weight="bold" fill="#000">Enabled pending bits: </text>
+<text x="263.98" y="546.4" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">ips_bits AND ies_bits of the 127 sources.</text>
+<text x="103.5" y="571.9" font-family="Carlito" font-size="16.36" font-weight="bold" fill="#e00000">2</text>
+<text x="120.15" y="571.9" font-family="Carlito" font-size="15.27" font-weight="bold" fill="#000">Top source: </text>
+<text x="200.69" y="571.9" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">topi: the lowest-numbered enabled pending source, 0 if</text>
+<text x="120.15" y="590.5" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">none.</text>
+<text x="103.5" y="616.0" font-family="Carlito" font-size="16.36" font-weight="bold" fill="#e00000">3</text>
+<text x="120.15" y="616.0" font-family="Carlito" font-size="15.27" font-weight="bold" fill="#000">Target read: </text>
+<text x="204.32" y="616.0" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">Hart index and EIID of target[topi], selected by topi.</text>
+<text x="103.5" y="641.5" font-family="Carlito" font-size="16.36" font-weight="bold" fill="#e00000">4</text>
+<text x="120.15" y="641.5" font-family="Carlito" font-size="15.27" font-weight="bold" fill="#000">Address former: </text>
+<text x="229.68" y="641.5" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">MSI address from the base and the hart index; data =</text>
+<text x="120.15" y="660.2" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">EIID.</text>
+<text x="584.5" y="546.4" font-family="Carlito" font-size="16.36" font-weight="bold" fill="#e00000">5</text>
+<text x="601.16" y="546.4" font-family="Carlito" font-size="15.27" font-weight="bold" fill="#000">MSI select: </text>
+<text x="677.27" y="546.4" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">genmsi_Busy selects the extempore MSI; selected again in</text>
+<text x="601.16" y="565.0" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">every cycle.</text>
+<text x="584.5" y="590.5" font-family="Carlito" font-size="16.36" font-weight="bold" fill="#e00000">6</text>
+<text x="601.16" y="590.5" font-family="Carlito" font-size="15.27" font-weight="bold" fill="#000">Valid: </text>
+<text x="644.55" y="590.5" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">Offered only in idle, when Busy, or when IE = 1 and topi ≠ 0.</text>
+<text x="584.5" y="616.0" font-family="Carlito" font-size="16.36" font-weight="bold" fill="#e00000">7</text>
+<text x="601.16" y="616.0" font-family="Carlito" font-size="15.27" font-weight="bold" fill="#000">Send state: </text>
+<text x="678.94" y="616.0" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">idle to waiting_ack on acceptance, back to idle on io_ack.</text>
+<text x="584.5" y="641.5" font-family="Carlito" font-size="16.36" font-weight="bold" fill="#e00000">8</text>
+<text x="601.16" y="641.5" font-family="Carlito" font-size="15.27" font-weight="bold" fill="#000">Acknowledge: </text>
+<text x="697.60" y="641.5" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">Clears Busy if Busy is 1, else the pending bit of the topi</text>
+<text x="601.16" y="660.2" font-family="Carlito" font-size="15.27" font-weight="normal" fill="#000">of that cycle.</text>
+<rect x="74.1" y="-9.9" width="996.4" height="704.4" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

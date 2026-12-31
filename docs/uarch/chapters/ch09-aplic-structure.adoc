@@ -1,0 +1,62 @@
+[[sec-aplic-structure]]
+== APLIC Structure and Domains
+
+The APLIC receives 127 wired interrupt inputs and forwards each pending and enabled source as an MSI to the IMSIC of a hart; its blocks are shown for the TileLink APLIC in <<fig-aplic>>. It holds exactly the following two domains (see <<tab-aplic-params>>):
+
+. *M domain*: Machine level; it sends its MSIs to the M interrupt files of the harts.
+. *S domain*: Supervisor level; it sends its MSIs to the S and guest interrupt files of the harts.
+
+The MSI address of each domain is formed as described in <<sec-aplic-msi-address>>.
+
+Each domain holds a full copy of the per-source state (sourcecfg, ip, ie and target) for all 127 sources. The AXI4 APLIC has the same blocks, except that the register crossbar and the MSI crossbar are AXI4 crossbars, with one AXI4 register mapper for each domain (see <<sec-aplic-axi-port>>).
+
+[[sec-aplic-domain]]
+=== Domain Block
+
+Each domain holds the 12 storage elements listed in <<tab-aplic-buffers>>, which are shown in <<fig-domain>>.
+
+[[tab-aplic-buffers]]
+.Storage Elements of an APLIC Domain
+[cols="7,30,22,41",options="header"]
+|===
+|S.No. |Element |Size |Comment
+
+|1 |domaincfg.IE |1 × 1 bit |Enables the MSIs of the pending sources of the domain (see <<sec-aplic-domaincfg>>).
+|2 |sourcecfg (sourcecfgs_regs) |127 × (1 + 3) bits |D bit and source mode (SM) of each source (see <<sec-aplic-sourcecfg>>).
+|3 |Pending bits (ips_bits) |127 × 1 bit |One for each source (see <<sec-aplic-pending>>).
+|4 |Enable bits (ies_bits) |127 × 1 bit |One for each source (see <<sec-aplic-ip-ie-registers>>).
+|5 |target (targets_regs) |127 × (2 + 9) bits (M domain), 127 × (2 + 3 + 9) bits (S domain) |Hart index, guest index (S domain only) and EIID of each source (see <<sec-aplic-target>>).
+|6 |genmsi |1 × (2 + 1 + 9) bits |Hart index, Busy and EIID of the extempore MSI (see <<sec-aplic-genmsi>>).
+|7 |Synchronizer (intSrcsSynced) |127 × 3 × 1 bit |Three stages for each source (see <<sec-aplic-input-path>>).
+|8 |Trigger delay (intSrcsTriggered_REG) |127 × 1 bit |The rectified input of the previous cycle, for the edge detection (see <<sec-aplic-input-path>>).
+|9 |Send state (state) |1 × 1 bit |State of the MSI send state machine (see <<sec-aplic-send-fsm>>).
+|10 |Register request queue (io_regmapOut_back_q) |1 × 49 bits |Holds a register request between its acceptance and its response (see <<sec-aplic-register-access>>).
+|11 |TileLink response registers (sourceReg, sizeReg) |1 × (4 + 2) bits |In the glue logic of the register port (TileLink APLIC only).
+|12 |AXI4 ID registers (arIdReg, awIdReg) |2 × 4 bits |In the glue logic of the register port (AXI4 APLIC only).
+|===
+
+The S domain has the same structure as the M domain of <<fig-domain>>, with the guest index in its target registers and without the delegated-source output.
+
+The register path is described in <<sec-aplic-registers>>, the input path and the pending bits in <<sec-aplic-sources>>, the delegation in <<sec-aplic-delegation>> and the MSI logic in <<sec-aplic-msi>>. The marks p1 to p3 on the pending-write rule give the priority of the changes of one pending bit (see <<sec-aplic-pending-races>>).
+
+At reset, every register of the domain takes the value listed in <<tab-aplic-registers>> and the send state machine is idle; the synchronizer and the trigger-delay registers have no reset.
+
+
+[[sec-aplic-delegation]]
+=== Domain Hierarchy and Delegation
+
+The M domain receives the wired inputs directly. The S domain receives, for each source i, a delegated signal: the raw wired input, taken before the synchronizer of the M domain, ANDed with the registered D bit of sourcecfg[i] of the M domain. The S domain synchronizes each delegated source itself (see <<sec-aplic-input-path>>) and has no delegated-source output.
+
+In the S domain, a source that the M domain has not delegated is not implemented (AIA §4.2, §4.5.2): its sourcecfg reads 0, and its pending bit, enable bit and target ignore writes.footnote:[The present design differs: the S domain does not check the D bits of the M domain (see <<sec-known-issues,known issue 4>>).]
+
+Since the S domain is a leaf domain, a write to its sourcecfg[i] with D (bit 10) = 1 sets the register to 0.footnote:[The present design differs: the S domain stores D = 1, and the register reads 0x400 (see <<sec-known-issues,known issue 4>>).]
+
+[page-layout=landscape]
+<<<
+
+[[fig-domain]]
+.APLIC Domain (M Domain)
+image::ch09/fig-09-02-domain.svg[APLIC Domain (M Domain),pdfwidth=100%]
+
+[page-layout=portrait]
+<<<

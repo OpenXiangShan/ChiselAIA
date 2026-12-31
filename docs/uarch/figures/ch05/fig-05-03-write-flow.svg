@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="514.4" height="578.8" viewBox="31.8 -6.4 514.4 578.8">
+<rect data-bg="1" x="31.8" y="-6.4" width="514.4" height="578.8" fill="#ffffff"/>
+<rect x="136.0" y="7.0" width="228.0" height="26.0" rx="13.0" fill="#e6f2e5" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="23.3" font-family="Carlito" font-size="9.403168533187653" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Write on the bus port of the window</text>
+<polygon points="250,53.0 335.0,78 250,103.0 165.0,78" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="75.8" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">1-entry queue of</text>
+<text x="250.0" y="86.4" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">the window free?</text>
+<polygon points="250,121.0 345.0,150 250,179.0 155.0,150" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="142.5" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Offset 0 of a file page</text>
+<text x="250.0" y="153.1" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">and all 4 byte-mask</text>
+<text x="250.0" y="163.7" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">bits set?</text>
+<polygon points="250,201.0 335.0,226 250,251.0 165.0,226" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="223.8" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Response of the same</text>
+<text x="250.0" y="234.4" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">file still waiting?</text>
+<polygon points="250,272.0 335.0,300 250,328.0 165.0,300" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="297.8" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Identity valid:</text>
+<text x="250.0" y="308.4" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">0 &lt; data &lt; 512?</text>
+<polygon points="250,349.0 342.0,378 250,407.0 158.0,378" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="370.5" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Arbiter grants the</text>
+<text x="250.0" y="381.1" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">file and the FIFO</text>
+<text x="250.0" y="391.7" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">has room?</text>
+<rect x="145.0" y="428.0" width="210.0" height="36.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="443.8" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Enqueue {file, identity} into</text>
+<text x="250.0" y="454.4" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">the FIFO; set respValid_o</text>
+<rect x="131.0" y="488.0" width="238.0" height="36.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="503.8" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Response on the bus in the next cycle;</text>
+<text x="250.0" y="514.4" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">respValid_o cleared when it is taken</text>
+<rect x="205.0" y="537.0" width="90.0" height="22.0" rx="11.0" fill="#e6f2e5" stroke="#000000" stroke-width="0.75"/>
+<text x="250.0" y="551.3" font-family="Carlito" font-size="9.403168533187653" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">Done</text>
+<rect x="378.0" y="132.0" width="140.0" height="36.0" rx="0" fill="#fff3e6" stroke="#000000" stroke-width="0.75"/>
+<text x="448.0" y="147.8" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Acknowledged,</text>
+<text x="448.0" y="158.4" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">no effect</text>
+<rect x="378.0" y="277.0" width="140.0" height="46.0" rx="0" fill="#fff3e6" stroke="#000000" stroke-width="0.75"/>
+<text x="448.0" y="292.5" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Accepted and</text>
+<text x="448.0" y="303.1" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">dropped; set</text>
+<text x="448.0" y="313.7" font-family="Carlito" font-size="8.85004097241191" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">respValid_o</text>
+<path d="M250.0,33.0 L250.0,49.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,53.0 252.8,46.0 247.2,46.0" fill="#000000"/>
+<path d="M250.0,103.0 L250.0,117.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,121.0 252.8,114.0 247.2,114.0" fill="#000000"/>
+<path d="M250.0,179.0 L250.0,197.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,201.0 252.8,194.0 247.2,194.0" fill="#000000"/>
+<path d="M250.0,251.0 L250.0,268.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,272.0 252.8,265.0 247.2,265.0" fill="#000000"/>
+<path d="M250.0,328.0 L250.0,345.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,349.0 252.8,342.0 247.2,342.0" fill="#000000"/>
+<text x="256.0" y="114.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<text x="256.0" y="190.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<text x="256.0" y="262.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">N</text>
+<text x="256.0" y="339.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<text x="256.0" y="418.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<path d="M250.0,407.0 L250.0,424.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,428.0 252.8,421.0 247.2,421.0" fill="#000000"/>
+<path d="M250.0,464.0 L250.0,484.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,488.0 252.8,481.0 247.2,481.0" fill="#000000"/>
+<path d="M250.0,524.0 L250.0,533.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="250.0,537.0 252.8,530.0 247.2,530.0" fill="#000000"/>
+<path d="M345.0,150.0 L374.5,150.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="378.0,150.0 371.0,147.2 371.0,152.8" fill="#000000"/>
+<text x="361.5" y="145.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N</text>
+<path d="M335.0,300.0 L374.5,300.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="378.0,300.0 371.0,297.2 371.0,302.8" fill="#000000"/>
+<text x="356.5" y="295.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N</text>
+<path d="M518.0,150.0 L530.0,150.0 L530.0,506.0 L372.5,506.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="369.0,506.0 376.0,508.8 376.0,503.2" fill="#000000"/>
+<path d="M518.0,300.0 L530.0,300.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="530.0" cy="300.0" r="2.8" fill="#000000"/>
+<path d="M165.0,78.0 L48.0,78.0 L48.0,50.0 L250.0,50.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="106.5" y="73.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N: wait</text>
+<path d="M165.0,226.0 L48.0,226.0 L48.0,78.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="110.5" y="221.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Y: wait</text>
+<path d="M158.0,378.0 L48.0,378.0 L48.0,226.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<text x="107.0" y="373.0" font-family="Carlito" font-size="8.296913411636165" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N: wait</text>
+<circle cx="48.0" cy="78.0" r="2.8" fill="#000000"/>
+<circle cx="48.0" cy="226.0" r="2.8" fill="#000000"/>
+<circle cx="250.0" cy="50.0" r="2.8" fill="#000000"/>
+<rect x="186.6" y="49.4" width="8.8" height="12.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="191.0" y="59.5" font-family="Carlito" font-size="9.956296093963397" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">1</text>
+<rect x="180.6" y="119.4" width="8.8" height="12.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="185.0" y="129.5" font-family="Carlito" font-size="9.956296093963397" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">2</text>
+<rect x="186.6" y="197.4" width="8.8" height="12.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="191.0" y="207.5" font-family="Carlito" font-size="9.956296093963397" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">3</text>
+<rect x="186.6" y="269.4" width="8.8" height="12.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="191.0" y="279.5" font-family="Carlito" font-size="9.956296093963397" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">4</text>
+<rect x="181.6" y="346.4" width="8.8" height="12.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="186.0" y="356.5" font-family="Carlito" font-size="9.956296093963397" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">5</text>
+<rect x="131.6" y="439.4" width="8.8" height="12.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="136.0" y="449.5" font-family="Carlito" font-size="9.956296093963397" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">6</text>
+<rect x="117.6" y="499.4" width="8.8" height="12.2" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="122.0" y="509.5" font-family="Carlito" font-size="9.956296093963397" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">7</text>
+<rect x="32.8" y="-5.4" width="512.4" height="576.8" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

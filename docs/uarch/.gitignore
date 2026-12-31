@@ -1,0 +1,7 @@
+# Only the rendered PDF and HTML are kept from build/
+build/*
+!build/*.pdf
+!build/*.html
+__pycache__/
+# The editable draw.io sources are part of the document
+!*.drawio

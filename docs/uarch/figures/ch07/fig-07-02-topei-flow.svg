@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="441.0" height="480.0" viewBox="62.0 -6.0 441.0 480.0">
+<rect data-bg="1" x="62.0" y="-6.0" width="441.0" height="480.0" fill="#ffffff"/>
+<rect x="75.0" y="7.0" width="270.0" height="26.0" rx="13.0" fill="#e6f2e5" stroke="#000000" stroke-width="0.75"/>
+<text x="210.0" y="23.2" font-family="Carlito" font-size="9.107142857142858" font-weight="bold" font-style="normal" fill="#000" text-anchor="middle">eips, eies, eithreshold or eidelivery changes</text>
+<polygon points="210,56.0 305.0,84 210,112.0 115.0,84" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="210.0" y="81.9" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">Any identity i with</text>
+<text x="210.0" y="92.1" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">eip[i] &amp; eie[i] = 1?</text>
+<rect x="100.0" y="142.0" width="220.0" height="36.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="210.0" y="157.9" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">xtopei = lowest such i</text>
+<text x="210.0" y="168.1" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(priority tree over 512 + 1 positions)</text>
+<polygon points="210,210.0 305.0,238 210,266.0 115.0,238" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="210.0" y="235.9" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">xtopei ≤ eithreshold − 1</text>
+<text x="210.0" y="246.1" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">(64-bit arithmetic)?</text>
+<rect x="135.0" y="299.0" width="150.0" height="26.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="210.0" y="315.0" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">topei = xtopei</text>
+<rect x="350.0" y="225.0" width="140.0" height="26.0" rx="0" fill="#fff3e6" stroke="#000000" stroke-width="0.75"/>
+<text x="420.0" y="241.0" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">topei = 0</text>
+<rect x="350.0" y="66.0" width="140.0" height="36.0" rx="0" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="420.0" y="81.9" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">xtopei = 512, which</text>
+<text x="420.0" y="92.1" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">truncates to 0</text>
+<polygon points="210,352.0 305.0,380 210,408.0 115.0,380" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+<text x="210.0" y="377.9" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">eidelivery = 1 and</text>
+<text x="210.0" y="388.1" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">topei ≠ 0?</text>
+<rect x="135.0" y="435.0" width="150.0" height="26.0" rx="0" fill="#e6f2e5" stroke="#000000" stroke-width="0.75"/>
+<text x="210.0" y="451.0" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">pending = 1</text>
+<rect x="350.0" y="367.0" width="140.0" height="26.0" rx="0" fill="#fff3e6" stroke="#000000" stroke-width="0.75"/>
+<text x="420.0" y="383.0" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">pending = 0</text>
+<path d="M210.0,33.0 L210.0,52.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="210.0,56.0 212.8,49.0 207.2,49.0" fill="#000000"/>
+<path d="M210.0,112.0 L210.0,138.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="210.0,142.0 212.8,135.0 207.2,135.0" fill="#000000"/>
+<text x="216.0" y="123.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<path d="M210.0,178.0 L210.0,206.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="210.0,210.0 212.8,203.0 207.2,203.0" fill="#000000"/>
+<path d="M210.0,266.0 L210.0,295.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="210.0,299.0 212.8,292.0 207.2,292.0" fill="#000000"/>
+<text x="216.0" y="277.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<path d="M210.0,325.0 L210.0,348.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="210.0,352.0 212.8,345.0 207.2,345.0" fill="#000000"/>
+<path d="M210.0,408.0 L210.0,431.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="210.0,435.0 212.8,428.0 207.2,428.0" fill="#000000"/>
+<text x="216.0" y="419.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="start">Y</text>
+<path d="M305.0,84.0 L346.5,84.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="350.0,84.0 343.0,81.2 343.0,86.8" fill="#000000"/>
+<text x="327.5" y="79.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N</text>
+<path d="M305.0,238.0 L346.5,238.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="350.0,238.0 343.0,235.2 343.0,240.8" fill="#000000"/>
+<text x="327.5" y="233.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N</text>
+<path d="M305.0,380.0 L346.5,380.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="350.0,380.0 343.0,377.2 343.0,382.8" fill="#000000"/>
+<text x="327.5" y="375.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle">N</text>
+<path d="M420.0,102.0 L420.0,221.5" fill="none" stroke="#000000" stroke-width="0.8"/>
+<polygon points="420.0,225.0 422.8,218.0 417.2,218.0" fill="#000000"/>
+<path d="M420.0,251.0 L420.0,340.0 L210.0,340.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<circle cx="210.0" cy="340.0" r="2.8" fill="#000000"/>
+<rect x="140.7" y="55.6" width="8.6" height="11.8" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="145.0" y="65.4" font-family="Carlito" font-size="9.642857142857142" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">1</text>
+<rect x="86.7" y="153.6" width="8.6" height="11.8" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="91.0" y="163.4" font-family="Carlito" font-size="9.642857142857142" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">2</text>
+<rect x="140.7" y="209.6" width="8.6" height="11.8" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="145.0" y="219.4" font-family="Carlito" font-size="9.642857142857142" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">3</text>
+<rect x="140.7" y="351.6" width="8.6" height="11.8" rx="0" fill="none" stroke="none" stroke-width="0"/>
+<text x="145.0" y="361.4" font-family="Carlito" font-size="9.642857142857142" font-weight="bold" font-style="normal" fill="#e00000" text-anchor="middle">4</text>
+<rect x="63.0" y="-5.0" width="439.0" height="478.0" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

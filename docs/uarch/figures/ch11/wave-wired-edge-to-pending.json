@@ -1,0 +1,63 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p........"
+  },
+  {
+   "name": "cycle",
+   "wave": "222222222",
+   "data": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "name": "intSrcs_7",
+   "wave": "01.......",
+   "node": "..a......"
+  },
+  {
+   "name": "intSrcsSynced_REG_7",
+   "wave": "0.1......"
+  },
+  {
+   "name": "intSrcsSynced_REG_1_7",
+   "wave": "0..1....."
+  },
+  {
+   "name": "intSrcsSynced_7",
+   "wave": "0...1...."
+  },
+  {
+   "name": "intSrcsRectified_7",
+   "wave": "0...1...."
+  },
+  {
+   "name": "intSrcsTriggered_7_REG",
+   "wave": "0....1..."
+  },
+  {
+   "name": "intSrcsTriggered_7",
+   "wave": "0...10..."
+  },
+  {
+   "name": "ips_bits_7",
+   "wave": "0....1.0.",
+   "node": ".....b..."
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "edge": [
+  "a~>b 3 cycles"
+ ]
+}

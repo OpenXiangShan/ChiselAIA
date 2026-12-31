@@ -1,0 +1,123 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p.......|........"
+  },
+  {
+   "name": "cycle",
+   "wave": "22222222|22222222",
+   "data": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "138",
+    "139",
+    "140",
+    "141",
+    "142",
+    "143",
+    "144",
+    "145"
+   ]
+  },
+  {
+   "name": "auto_in_aw_valid",
+   "wave": "01..0...|.1..0..."
+  },
+  {
+   "name": "auto_in_aw_ready",
+   "wave": "0..10...|...10..."
+  },
+  {
+   "name": "auto_in_aw_bits_addr",
+   "wave": "x3..x...|x3..x...",
+   "data": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "name": "auto_in_aw_bits_size",
+   "wave": "x3..x...|x3..x...",
+   "data": [
+    "2",
+    "1"
+   ]
+  },
+  {
+   "name": "auto_in_w_valid",
+   "wave": "01..0...|.1..0..."
+  },
+  {
+   "name": "auto_in_w_ready",
+   "wave": "0..10...|...10..."
+  },
+  {
+   "name": "auto_in_w_bits_data",
+   "wave": "x3..x...|x3..x...",
+   "data": [
+    "3",
+    "5"
+   ]
+  },
+  {
+   "name": "state",
+   "wave": "5.5..55.|5.5..55.",
+   "data": [
+    "sIDLE",
+    "sWCH",
+    "sBCH",
+    "sIDLE",
+    "sIDLE",
+    "sWCH",
+    "sBCH",
+    "sIDLE"
+   ]
+  },
+  {
+   "name": "awready_ris",
+   "wave": "0..10...|...10..."
+  },
+  {
+   "name": "wready",
+   "wave": "0..10...|...10..."
+  },
+  {
+   "name": "auto_out_aw_valid",
+   "wave": "0.10....|........"
+  },
+  {
+   "name": "auto_out_w_valid",
+   "wave": "0.10....|........"
+  },
+  {
+   "name": "auto_out_b_valid",
+   "wave": "0..1...0|........"
+  },
+  {
+   "name": "fifo_sync.do_enq",
+   "wave": "0.10....|........"
+  },
+  {
+   "name": "auto_in_b_valid",
+   "wave": "0....10.|.....10."
+  },
+  {
+   "name": "auto_in_b_bits_resp",
+   "wave": "x....4x.|x....4x.",
+   "data": [
+    "0",
+    "2"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1
+ }
+}

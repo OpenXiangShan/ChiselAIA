@@ -1,0 +1,154 @@
+[[sec-csr-interface]]
+== CSR Interface
+
+The CSR interface connects the CSR unit of the hart to the interrupt files of its IMSIC: the hart reads and writes the interrupt-file registers through indirect register accesses, claims the top interrupt of a file, and receives the pending signals and the top interrupts. The interface runs on the CPU clock. Its logic, the CSR select and merge block of <<fig-imsic>>, is shown in <<fig-csr-path>>.
+
+[[sec-csr-signals]]
+=== Signals toward and from the Hart
+
+The signals that the CSR unit of the hart drives and receives are listed in <<tab-csr-signals>>.
+
+[page-layout=landscape]
+<<<
+
+[[fig-csr-path]]
+.CSR Access Path
+image::ch08/fig-08-01-csr-path.svg[CSR Access Path,pdfwidth=100%]
+
+[page-layout=portrait]
+<<<
+
+[[tab-csr-signals]]
+.CSR Interface Signals
+[cols="7,30,11,9,43",options="header"]
+|===
+|S.No. |Signal |Direction |Width |Comment
+
+|1 |fromCSR_addr_valid |In |1 |A register access (access valid).
+|2 |fromCSR_addr_bits_addr |In |12 |Register number, the iselect value.
+|3 |fromCSR_addr_bits_virt |In |1 |Virtualization mode of the access.
+|4 |fromCSR_addr_bits_priv |In |2 |Privilege level of the access: U 0, S 1, H 2, M 3.
+|5 |fromCSR_vgein |In |6 |Guest-file select, vgein.
+|6 |fromCSR_wdata_valid |In |1 |The access writes (write valid).
+|7 |fromCSR_wdata_bits_op |In |2 |Operation: ILLEGAL 0, CSRRW 1, CSRRS 2, CSRRC 3.
+|8 |fromCSR_wdata_bits_data |In |64 |Write data.
+|9 |fromCSR_claims_0 to _2 |In |3 × 1 |Claims for the M file, the S file and the guest file selected by vgein.
+|10 |toCSR_rdata_valid |Out |1 |Read data valid.
+|11 |toCSR_rdata_bits |Out |64 |Read data.
+|12 |toCSR_illegal |Out |1 |Illegal access flag.
+|13 |toCSR_pendings |Out |9 |Pending signal of each file: bit 0 M, bit 1 S, bits 2 to 8 guest files 1 to 7.
+|14 |toCSR_topeis_0 to _2 |Out |3 × 32 |Top-interrupt values for mtopei, stopei and vstopei.
+|15 |toCSR_platSel_0, _1 |Out |2 × 1 |Platform-delivery selects of the M and S files.
+|===
+
+[[sec-csr-file-select]]
+=== File Selection and Privilege Check
+
+Every access is checked against its privilege level and steered to one interrupt file, as shown in <<fig-csr-check>>.
+
+[[fig-csr-check]]
+.CSR Access Check
+image::ch08/fig-08-02-csr-check.svg[CSR Access Check,pdfwidth=82%]
+
+An access goes through the following 8 steps, whose numbers are the call-outs of <<fig-csr-check>>:
+
+. *Virtualization*: The check first looks at the virtualization mode of the access.
+. *Guest access*: If the access is virtualized, then it is legal only when its privilege level is S and 1 ≤ vgein ≤ geilen (7).
+. *Non-guest access*: If the access is not virtualized, then it is legal only when its privilege level is M or S.
+. *File selection*: The privilege level and the virtualization mode select the interrupt file: M selects file 0, S not virtualized file 1, and S virtualized file 1 + vgein.
+. *Write check*: A read is performed on the selected file when the access valid is 1 and the access passes the privilege check; a write additionally needs the write valid and an operation other than ILLEGAL.
+. *Write*: The selected file applies the write (see <<sec-csr-access>>).
+. *Read*: The selected file returns the register value, which is registered (see <<sec-csr-access>>).
+. *Illegal check*: The access is reported as illegal in the next cycle under the conditions of <<sec-csr-illegal>>.
+
+When the privilege check fails, no file is selected.
+
+[[sec-csr-file-routing]]
+=== File Selection toward the Hart
+
+Each signal between the hart and the IMSIC reaches one interrupt file, or comes from one, as shown in <<fig-file-select>>; all of this selection is combinational.
+
+The VS-level claim reaches guest file vgein (file 1 + vgein), and the vstopei output reports the top interrupt of that file. Both compare the whole vgein, so a vgein of 0 or greater than geilen (7) reaches no file, and the vstopei output then reports 0.footnote:[The present design differs: the select of the vstopei output is decoded from bits 2:0 of vgein − 1 only, tagged KI 3 in the figure (see <<sec-known-issues,known issue 3>>).]
+
+[[sec-csr-access]]
+=== Indirect Register Access
+
+The registers of an interrupt file are reached by the register numbers (iselect values) listed in <<tab-iselect-map>>.
+
+[[tab-iselect-map]]
+.Register Numbers of an Interrupt File
+[cols="7,25,25,43",options="header"]
+|===
+|S.No. |iselect |Register |Access
+
+|1 |0x70 |eidelivery |Read and write (filtered, see <<sec-intfile-registers>>).
+|2 |0x72 |eithreshold |Read and write.
+|3 |0x80 + 2k, k = 0 to 7 |eip(k) |Read and write.
+|4 |0xC0 + 2k, k = 0 to 7 |eie(k) |Read and write.
+|5 |Odd values 0x81 to 0xFF |None |Illegal (see <<sec-csr-illegal>>).
+|6 |Every other value |None |Reads 0, ignores writes.
+|===
+
+[page-layout=landscape]
+<<<
+
+[[fig-file-select]]
+.File Selection toward the Hart
+image::ch08/fig-08-04-file-select.svg[File Selection toward the Hart,pdfwidth=100%]
+
+[page-layout=portrait]
+<<<
+
+The selected file reads the addressed register combinationally (0 for a value of row 6) and registers the read data with its valid; the read data of the 9 files are ORed, so the read data is valid one CPU cycle after the access. A write takes effect at the clock edge that ends the access cycle: the access that writes returns the old value, and an access in the next cycle reads the new value. The result of each kind of access is listed in <<tab-csr-operations>>.
+
+[[tab-csr-operations]]
+.CSR Operations
+[cols="7,24,23,23,23",options="header"]
+|===
+|S.No. |Access of the hart |Request |Next cycle: read data, illegal flag |Effect
+
+|1 |Read |Access valid, write valid 0 |Register value, 0 |None.
+|2 |CSRRW |Access valid, write valid, operation 1 |Old value, 0 |Register := data.
+|3 |CSRRS |Access valid, write valid, operation 2 |Old value, 0 |Register := old \| data.
+|4 |CSRRC |Access valid, write valid, operation 3 |Old value, 0 |Register := old & ~data.
+|5 |Write with operation ILLEGAL |Access valid, write valid, operation 0 |Register value, 1 |None: no file is written.
+|6 |Odd iselect 0x81 to 0xFF |Access valid |0, 1 |None.
+|7 |Other unmapped iselect |Access valid |0, 0 |None.
+|8 |Illegal privilege (for example a virtualized access with vgein = 0) |Access valid |0, 1 |None: no file is selected, and every file returns a valid read of 0.
+|9 |Guest access, 1 ≤ vgein ≤ 7 |Access valid, privilege S, virtualized |As rows 1 to 7, in guest file vgein |As rows 1 to 7.
+|10 |Read of *topei |None |– |The top-interrupt output is read directly (see <<sec-csr-topei>>).
+|11 |Write of *topei (claim) |Claim of the file for one cycle |– |The top interrupt of the file is cleared (see <<sec-intfile-claim>>).
+|===
+
+Eight indirect accesses of the hart to a TileLink IMSIC, in consecutive cycles, are shown in <<fig-wave-indirect-csr-access>>. The hart is in M mode except in cycle 6, and eithreshold is 0x10 before the first access. Cycle 0 is the cycle of the first access.
+
+[[fig-wave-indirect-csr-access]]
+.Indirect CSR Read and Write (TileLink IMSIC)
+image::ch08/wave-indirect-csr-access.svg[Indirect CSR Read and Write (TileLink IMSIC),pdfwidth=93%]
+
+The cycles in <<fig-wave-indirect-csr-access>> are as follows:
+
+. *Cycles 0 to 2*: A read of eithreshold (iselect 0x72) returns 10, CSRRW of 20 returns the old value 10, and the next read returns 20.
+. *Cycles 4 and 5*: CSRRS of f and CSRRC of 3 return the old values 20 and 2f, and leave 2f and 2c.
+. *Cycles 3, 6 and 7*: An odd iselect (0x81), a virtualized access with vgein = 0, and a write with operation ILLEGAL each set the illegal flag in the next cycle; the first two return 0, and the third returns 2c and writes nothing.
+. *All cycles*: One access is taken in every cycle, and each response is valid exactly one cycle after its access.
+
+[[sec-csr-illegal]]
+=== Illegal Accesses
+
+The IMSIC registers the illegal flag and reports it one CPU cycle after the access. The flag is 1 in the following three cases:
+
+. The access valid or the write valid is 1, and an interrupt file reports an illegal register number: an odd iselect value in 0x80 to 0xFF (the odd eip and eie registers).
+. The access writes with the operation ILLEGAL.
+. The privilege check fails.
+
+[[sec-csr-topei]]
+=== Top-Interrupt Outputs
+
+The three top-interrupt outputs carry the top interrupt of a file in the +*topei+ format of the AIA (AIA §3.9), whose layout for 9-bit identities is shown in <<fig-topei-layout>>.
+
+[[fig-topei-layout]]
+.{asterisk}topei Value Layout
+image::ch08/fig-08-03-topei-layout.svg[{asterisk}topei Value Layout,pdfwidth=100%]
+
+Each output is combinational from the file registers and vgein.

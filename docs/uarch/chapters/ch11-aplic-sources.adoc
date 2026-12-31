@@ -1,0 +1,72 @@
+[[sec-aplic-sources]]
+== APLIC Interrupt Sources and Pending Bits
+
+Each domain turns the wired input of each of its 127 sources into a pending bit. The M domain takes the wired inputs of the APLIC, and the S domain takes the delegated signals of the M domain (see <<sec-aplic-delegation>>); both domains handle their inputs in the same way.
+
+[[sec-aplic-input-path]]
+=== Wired Input Path
+
+The input path of one source i of the M domain is shown in <<fig-input-path>>. The wired inputs are asynchronous to the APLIC clock, so each domain synchronizes each input by a 3-stage shift register without a reset value.
+
+The source mode (connection 2) selects the rectifier input: the synchronized input for Edge1 and Level1, the inverted synchronized input for Edge0 and Level0, and 0 for every other mode.
+
+A wired input is sampled by the three synchronizer stages, one stage in each cycle, and then rectified. When the rectified input rises, the trigger is 1 for one cycle, and in that cycle the pending bit is set through the pending-write rule, 3 cycles after the clock edge that first samples the input high.
+
+The input path of source 7 of the M domain, in mode Edge1, enabled, with domaincfg.IE = 1, is shown in <<fig-wave-wired-edge-to-pending>>. Cycle 0 is the cycle at whose end the input is first sampled high, and the arrow marks the 3 cycles to the pending bit.
+
+[page-layout=landscape]
+<<<
+
+[[fig-input-path]]
+.Wired Input Path of One Source (M Domain)
+image::ch11/fig-11-01-input-path.svg[Wired Input Path of One Source (M Domain),pdfwidth=100%]
+
+[page-layout=portrait]
+<<<
+
+[[fig-wave-wired-edge-to-pending]]
+.Wired Edge to Pending (TileLink APLIC)
+image::ch11/wave-wired-edge-to-pending.svg[Wired Edge to Pending (TileLink APLIC),pdfwidth=79%]
+
+The synchronizer stages are high from cycles 1, 2 and 3, the trigger is high in cycle 3 only, and the pending bit of source 7 is set from cycle 4 although the input stays high. The acknowledge of the MSI for source 7 clears the pending bit in cycle 6 (see <<fig-wave-wired-interrupt-to-msi>>).
+
+Since the trigger is formed after the rectifier, a write to sourcecfg can also produce a trigger. Writing sourcecfg so that the rectified input changes from 0 to 1 (Edge0 or Level0 with the wire low) sets the pending bit, as AIA §4.5.2 allows.
+
+[[sec-aplic-pending]]
+=== Pending-Bit Rules
+
+All writes to a pending bit pass through one pending-write rule, which applies only to active sources. The sources of each change of the pending bit are listed in <<tab-aplic-pending-rules>> for each source mode.
+
+[[tab-aplic-pending-rules]]
+.Pending-Bit Changes by Source Mode
+[cols="7,14,20,22,20,17",options="header"]
+|===
+|S.No. |Source mode |Set by the input |Set by a register write |Cleared by a register write |Cleared by the MSI
+
+|1 |Inactive |No |No |No |No
+|2 |Detached |No |Yes |Yes |Yes
+|3 |Edge1 |Rising edge of the input |Yes |Yes |Yes
+|4 |Edge0 |Falling edge of the input |Yes |Yes |Yes
+|5 |Level1 |Rising edge of the input |Only while the input is 1 |Yes |Yes
+|6 |Level0 |Falling edge of the input |Only while the input is 0 |Yes |Yes
+|===
+
+The update of the pending bit of one source in one cycle is shown in <<fig-pending-flow>>.
+
+[[fig-pending-flow]]
+.Pending-Bit Update
+image::ch11/fig-11-02-pending-flow.svg[Pending-Bit Update,pdfwidth=88%]
+
+The pending bit of source i is updated in each cycle by the following steps:
+
+. *Active check*: If the source is not active, then the pending bit is not changed.
+. *MSI acknowledge*: If the acknowledge of the MSI of source i is received, and that MSI was not an extempore MSI, then the pending bit is cleared (see <<sec-aplic-send-fsm>>, and known issues <<sec-known-issues,9 and 10>>).
+. *Trigger*: Otherwise, if the trigger of the source is 1, then the pending bit is set.
+. *Level clear*: Otherwise, if the source is Level1 or Level0 and the rectified input is 0, then the pending bit is cleared.footnote:[The present design differs: the pending bit of a Level1 or Level0 source is written only while its rectified input is 1 (see <<sec-known-issues,known issue 7>>).]
+. *Register write*: Otherwise, if no register write to the pending bit of the source takes place, then the pending bit is not changed.
+. *Write*: Otherwise, the written value is stored in the pending bit.
+
+[[sec-aplic-pending-races]]
+=== Concurrent Updates of a Pending Bit
+
+If more than one change of a pending bit takes place in one cycle, then the change with the highest priority is applied: the MSI-acknowledge clear, then the wired trigger, then the register writes (setip, setipnum, setipnum_le, in_clrip, clripnum). The AIA does not define this race.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="385.9" height="209.4" viewBox="18.8 24.5 385.9 209.4">
+<rect data-bg="1" x="18.8" y="24.5" width="385.9" height="209.4" fill="#ffffff"/>
+<circle cx="100.0" cy="150.0" r="21.6" fill="#eef3f8" stroke="#000000" stroke-width="1"/>
+<text x="100.0" y="153.2" font-family="Carlito" font-size="9.107142857142858" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">sIDLE</text>
+<circle cx="235.0" cy="78.0" r="21.6" fill="#eef3f8" stroke="#000000" stroke-width="1"/>
+<text x="235.0" y="81.2" font-family="Carlito" font-size="9.107142857142858" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">sWCH</text>
+<circle cx="370.0" cy="150.0" r="21.6" fill="#eef3f8" stroke="#000000" stroke-width="1"/>
+<text x="370.0" y="153.2" font-family="Carlito" font-size="9.107142857142858" font-weight="normal" font-style="italic" fill="#000" text-anchor="middle">sBCH</text>
+<path d="M52.4,150.0 L74.9,150.0" fill="none" stroke="#000000" stroke-width="1"/>
+<polygon points="78.4,150.0 71.4,147.2 71.4,152.8" fill="#000000"/>
+<text x="49.4" y="153.0" font-family="Carlito" font-size="8.571428571428571" font-weight="normal" font-style="normal" fill="#000" text-anchor="end">reset</text>
+<path d="M103.3,128.7 Q112.5,70.0 206.5,76.1" fill="none" stroke="#000000" stroke-width="1"/>
+<polygon points="213.4,76.6 206.3,78.9 206.6,73.3" fill="#000000"/>
+<text x="128.4" y="71.4" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(-25.3 128.4 71.4)">AWVALID &amp; WVALID</text>
+<text x="132.4" y="80.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(-25.3 132.4 80.0)">(AW and W latched)</text>
+<path d="M256.6,76.7 Q367.5,70.0 369.1,121.4" fill="none" stroke="#000000" stroke-width="1"/>
+<polygon points="369.3,128.4 366.3,121.5 371.9,121.3" fill="#000000"/>
+<text x="347.1" y="71.3" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(24.6 347.1 71.3)">AW and last W taken, and</text>
+<text x="343.1" y="79.9" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(24.6 343.1 79.9)">(illegal or downstream BVALID)</text>
+<path d="M352.6,162.9 Q235.0,250.0 123.0,167.0" fill="none" stroke="#000000" stroke-width="1"/>
+<polygon points="117.4,162.9 124.6,164.8 121.3,169.3" fill="#000000"/>
+<text x="235.0" y="218.9" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(0.0 235.0 218.9)">BREADY</text>
+<path d="M110.1,169.1 C132.7,183.0 67.3,183.0 83.9,172.7" fill="none" stroke="#000000" stroke-width="1"/>
+<polygon points="89.9,169.1 85.4,175.1 82.4,170.4" fill="#000000"/>
+<text x="100.0" y="190.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(0 100.0 190.0)">!(AWVALID &amp; WVALID)</text>
+<path d="M224.9,58.9 C202.3,45.0 267.7,45.0 251.1,55.3" fill="none" stroke="#000000" stroke-width="1"/>
+<polygon points="245.1,58.9 249.6,52.9 252.6,57.6" fill="#000000"/>
+<text x="235.0" y="43.5" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(0 235.0 43.5)">otherwise</text>
+<path d="M380.1,169.1 C402.7,183.0 337.3,183.0 353.9,172.7" fill="none" stroke="#000000" stroke-width="1"/>
+<polygon points="359.9,169.1 355.4,175.1 352.4,170.4" fill="#000000"/>
+<text x="370.0" y="190.0" font-family="Carlito" font-size="8.035714285714285" font-weight="normal" font-style="normal" fill="#000" text-anchor="middle" transform="rotate(0 370.0 190.0)">!BREADY</text>
+<rect x="19.8" y="25.5" width="383.9" height="207.4" fill="none" stroke="#002060" stroke-width="1"/>
+</svg>

@@ -1,0 +1,97 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p....."
+  },
+  {
+   "name": "cycle",
+   "wave": "222222",
+   "data": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "name": "domains_0.io_msi_valid",
+   "wave": "01.0.."
+  },
+  {
+   "name": "domains_0.io_msi_ready",
+   "wave": "10101."
+  },
+  {
+   "name": "domains_0.state",
+   "wave": "5..55.",
+   "data": [
+    "idle",
+    "waiting_ack",
+    "idle"
+   ]
+  },
+  {
+   "name": "domains_1.io_msi_valid",
+   "wave": "010..."
+  },
+  {
+   "name": "domains_1.io_msi_ready",
+   "wave": "1.0.1."
+  },
+  {
+   "name": "domains_1.state",
+   "wave": "5.55..",
+   "data": [
+    "idle",
+    "waiting_ack",
+    "idle"
+   ]
+  },
+  {
+   "name": "auto_toIMSIC_out_a_valid",
+   "wave": "01.0.."
+  },
+  {
+   "name": "auto_toIMSIC_out_a_bits_source",
+   "wave": "x33x..",
+   "data": [
+    "0",
+    "10"
+   ]
+  },
+  {
+   "name": "auto_toIMSIC_out_a_bits_data",
+   "wave": "x33x..",
+   "data": [
+    "5",
+    "3"
+   ]
+  },
+  {
+   "name": "auto_toIMSIC_out_d_valid",
+   "wave": "0.1.0."
+  },
+  {
+   "name": "auto_toIMSIC_out_d_bits_source",
+   "wave": "x.44x.",
+   "data": [
+    "0",
+    "10"
+   ]
+  },
+  {
+   "name": "domains_0.io_ack",
+   "wave": "0..10."
+  },
+  {
+   "name": "domains_1.io_ack",
+   "wave": "0.10.."
+  }
+ ],
+ "config": {
+  "hscale": 1
+ }
+}

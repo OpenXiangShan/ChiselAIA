@@ -1,0 +1,127 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p.........."
+  },
+  {
+   "name": "cycle",
+   "wave": "22222222222",
+   "data": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  {
+   "name": "fromCSR_addr_valid",
+   "wave": "01.......0."
+  },
+  {
+   "name": "fromCSR_addr_bits_addr",
+   "wave": "x33333333x.",
+   "data": [
+    "72",
+    "72",
+    "72",
+    "81",
+    "72",
+    "72",
+    "72",
+    "72"
+   ]
+  },
+  {
+   "name": "fromCSR_addr_bits_priv",
+   "wave": "x3.....33x.",
+   "data": [
+    "3",
+    "1",
+    "3"
+   ]
+  },
+  {
+   "name": "fromCSR_addr_bits_virt",
+   "wave": "x3.....33x.",
+   "data": [
+    "0",
+    "1",
+    "0"
+   ]
+  },
+  {
+   "name": "fromCSR_vgein",
+   "wave": "x3.......x.",
+   "data": [
+    "0"
+   ]
+  },
+  {
+   "name": "fromCSR_wdata_valid",
+   "wave": "0.10.1.010."
+  },
+  {
+   "name": "fromCSR_wdata_bits_op",
+   "wave": "x.3x.33x3x.",
+   "data": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ]
+  },
+  {
+   "name": "fromCSR_wdata_bits_data",
+   "wave": "x.3x.33x3x.",
+   "data": [
+    "20",
+    "f",
+    "3",
+    "55"
+   ]
+  },
+  {
+   "name": "eithreshold",
+   "wave": "5..5..55...",
+   "data": [
+    "10",
+    "20",
+    "2f",
+    "2c"
+   ]
+  },
+  {
+   "name": "toCSR_rdata_valid",
+   "wave": "0.1.......0"
+  },
+  {
+   "name": "toCSR_rdata_bits",
+   "wave": "x.44444444x",
+   "data": [
+    "10",
+    "10",
+    "20",
+    "0",
+    "20",
+    "2f",
+    "0",
+    "2c"
+   ]
+  },
+  {
+   "name": "toCSR_illegal",
+   "wave": "0....10.1.0"
+  }
+ ],
+ "config": {
+  "hscale": 1
+ }
+}

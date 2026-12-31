@@ -1,0 +1,81 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p........"
+  },
+  {
+   "name": "cycle",
+   "wave": "222222222",
+   "data": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "name": "auto_fromCPU_in_a_valid",
+   "wave": "01....0.."
+  },
+  {
+   "name": "auto_fromCPU_in_a_ready",
+   "wave": "1.010101."
+  },
+  {
+   "name": "auto_fromCPU_in_a_bits_opcode",
+   "wave": "x33.3.x..",
+   "data": [
+    "0",
+    "4",
+    "0"
+   ]
+  },
+  {
+   "name": "auto_fromCPU_in_a_bits_address",
+   "wave": "x3..3.x..",
+   "data": [
+    "19961e00",
+    "19961f00"
+   ]
+  },
+  {
+   "name": "auto_fromCPU_in_a_bits_data",
+   "wave": "x33.3.x..",
+   "data": [
+    "88",
+    "0",
+    "8"
+   ]
+  },
+  {
+   "name": "io_regmapOut_back_q.maybe_full",
+   "wave": "0.101010."
+  },
+  {
+   "name": "auto_fromCPU_in_d_valid",
+   "wave": "0.101010."
+  },
+  {
+   "name": "auto_fromCPU_in_d_bits_data",
+   "wave": "x.4x4x4x.",
+   "data": [
+    "0",
+    "88",
+    "0"
+   ]
+  },
+  {
+   "name": "ies_bits_3",
+   "wave": "0..1...0."
+  }
+ ],
+ "config": {
+  "hscale": 1
+ }
+}
