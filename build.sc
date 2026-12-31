@@ -98,3 +98,6 @@ object TLAIA extends Cross[TLAIA](v.chiselKeys)
 
 trait AXI4AIA extends ChiselAIA { def mainClass = Some("aia.AXI4AIA") }
 object AXI4AIA extends Cross[AXI4AIA](v.chiselKeys)
+
+trait AXI4APLICWrapper extends ChiselAIA { def mainClass = Some("aia.AXI4APLICWrapper") }
+object AXI4APLICWrapper extends Cross[AXI4APLICWrapper](v.chiselKeys)
