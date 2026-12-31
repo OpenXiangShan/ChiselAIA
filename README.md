@@ -62,6 +62,15 @@ make -j
 h
 ```
 
+## 独立 AXI4 APLIC RTL
+
+在 ChiselAIA 目录执行 `mill 'AXI4APLICWrapper[]'`，生成到 `gen_aplic/`。
+顶层为 `AXI4APLICWrapper`，仅包含 APLIC 和接口封装，不包含 IMSIC。
+Slave 和 Master 端口分别使用 `aplic_s_awaddr`、`aplic_m_awaddr` 等 AMBA 风格名称，
+通过扁平 `VerilogAXI4Record` 和 `DataView` 连接内部 AXI4Bundle，不使用端口重命名 annotation。
+默认中断输入为 `intSrcs[511:0]`；位宽由 Scala `APLICParams.aplicIntSrcWidth` 在生成时确定。
+原有 `AXI4AIA` 集成顶层及其测试接口保持不变。
+
 ## 相关工作（Related Works）
 
 * [OpenXiangShan/OpenAIA](https://github.com/OpenXiangShan/OpenAIA)

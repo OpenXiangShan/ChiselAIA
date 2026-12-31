@@ -27,6 +27,7 @@ async def imsic_1_test(dut):
 
   # Apply reset
   dut.reset.value = 1
+  dut.intSrcs.value = 0
   for _ in range(10):
     await RisingEdge(dut.clock)
   dut.reset.value = 0

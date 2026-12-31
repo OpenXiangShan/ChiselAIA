@@ -18,6 +18,8 @@ package aia
 
 import chisel3._
 import chisel3.util._
+import chisel3.experimental.dataview._
+import _root_.circt.stage.ChiselStage
 import freechips.rocketchip.diplomacy._
 import org.chipsalliance.cde.config.Parameters
 import freechips.rocketchip.tilelink._
@@ -366,9 +368,9 @@ class TLAPLIC(
 
   lazy val module = new Imp
   class Imp extends LazyModuleImp(this) {
-    val intSrcs = IO(Input(Vec(params.intSrcNum, Bool())))
+    val intSrcs = IO(Input(UInt(params.intSrcNum.W)))
     private val aplic = Module(new APLIC(params, beatBytes))
-    aplic.intSrcs := intSrcs
+    aplic.intSrcs := VecInit(intSrcs.asBools)
 
     (domainToIMSICs zip aplic.ios).map { case (domainToIMSIC, aplicIO) => {
       val (tl, edge) = domainToIMSIC.out.head
@@ -409,9 +411,9 @@ class AXI4APLIC(
 
   lazy val module = new Imp
   class Imp extends LazyModuleImp(this) {
-    val intSrcs = IO(Input(Vec(params.intSrcNum, Bool())))
+    val intSrcs = IO(Input(UInt(params.intSrcNum.W)))
     private val aplic = Module(new APLIC(params, beatBytes))
-    aplic.intSrcs := intSrcs
+    aplic.intSrcs := VecInit(intSrcs.asBools)
 
     (domainToIMSICs zip aplic.ios).map { case (domainToIMSIC, aplicIO) => {
       val (axi, edge_params) = domainToIMSIC.out.head
@@ -432,4 +434,56 @@ class AXI4APLIC(
       domainFromCPU.regmap(aplicIO.regmapIn, aplicIO.regmapOut)
     }}
   }
+}
+
+class AXI4APLICWrapper(
+  params: APLICParams,
+  beatBytes: Int = 4,
+  slaveIdBits: Int = 4,
+  masterAddressBits: Int = 32
+)(implicit p: Parameters) extends LazyModule {
+  require(slaveIdBits >= 0 && slaveIdBits < 31)
+  require(masterAddressBits > 0)
+
+  private val slavePort = AXI4MasterNode(Seq(AXI4MasterPortParameters(Seq(
+    AXI4MasterParameters("aplic_s", IdRange(0, 1 << slaveIdBits))
+  ))))
+  private val masterPort = AXI4SlaveNode(Seq(AXI4SlavePortParameters(
+    slaves = Seq(AXI4SlaveParameters(
+      address = Seq(AddressSet(0, (BigInt(1) << masterAddressBits) - 1)),
+      supportsWrite = TransferSizes(1, beatBytes),
+      supportsRead = TransferSizes(1, beatBytes),
+      interleavedId = Some(0)
+    )),
+    beatBytes = beatBytes
+  )))
+  private val aplic = LazyModule(new AXI4APLIC(params, beatBytes))
+  aplic.fromCPU := slavePort
+  masterPort := aplic.toIMSIC
+
+  lazy val module = new LazyModuleImp(this) {
+    val aplic_s = IO(Flipped(new VerilogAXI4Record(slavePort.out.head._2.bundle)))
+    val aplic_m = IO(new VerilogAXI4Record(masterPort.in.head._2.bundle))
+    val intSrcs = IO(Input(UInt(params.intSrcNum.W)))
+
+    slavePort.out.head._1 <> aplic_s.viewAs[AXI4Bundle]
+    aplic_m.viewAs[AXI4Bundle] <> masterPort.in.head._1
+    aplic.module.intSrcs := intSrcs
+  }
+}
+
+object AXI4APLICWrapper extends App {
+  val top = LazyModule(new AXI4APLICWrapper(
+    APLICParams(aplicIntSrcWidth = 9, imsicIntSrcWidth = 10)
+  )(Parameters.empty))
+  ChiselStage.emitSystemVerilog(
+    top.module,
+    firtoolOpts = Array(
+      "-disable-all-randomization",
+      "-strip-debug-info",
+      "--disable-annotation-unknown",
+      "--split-verilog",
+      "-o=gen_aplic"
+    )
+  )
 }

@@ -24,6 +24,7 @@ async def aplic_write_read_test(dut):
   cocotb.start_soon(Clock(dut.clock, 1, units="ns").start())
   # Apply reset
   dut.reset.value = 1
+  dut.intSrcs.value = 0
   for _ in range(10):
     await RisingEdge(dut.clock)
   dut.reset.value = 0
@@ -133,28 +134,28 @@ async def aplic_triggered_int_test(dut):
   ## edge1
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+1*4, sourcecfg_sm_edge1)
   await FallingEdge(dut.clock)
-  dut.intSrcs_2.value = 0
+  set_interrupt(dut, 2, 0)
   assert dut.aplic.aplic.domains_0.intSrcsTriggered_2 == 0
   await FallingEdge(dut.clock)
-  dut.intSrcs_2.value = 1
+  set_interrupt(dut, 2, 1)
   await expect_intSrcsTriggered_2(dut, 1)
   ## edge0
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+1*4, sourcecfg_sm_edge0)
   await expect_intSrcsTriggered_2(dut, 0)
   await FallingEdge(dut.clock)
-  dut.intSrcs_2.value = 0
+  set_interrupt(dut, 2, 0)
   await expect_intSrcsTriggered_2(dut, 1)
   ## level1
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+1*4, sourcecfg_sm_level1)
   await expect_intSrcsTriggered_2(dut, 0)
   await FallingEdge(dut.clock)
-  dut.intSrcs_2.value = 1
+  set_interrupt(dut, 2, 1)
   await expect_intSrcsTriggered_2(dut, 1)
   ## level0
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+1*4, sourcecfg_sm_level0)
   await expect_intSrcsTriggered_2(dut, 0)
   await FallingEdge(dut.clock)
-  dut.intSrcs_2.value = 0
+  set_interrupt(dut, 2, 0)
   await expect_intSrcsTriggered_2(dut, 1)
 
 @cocotb.test()
@@ -169,24 +170,24 @@ async def aplic_in_clrips_test(dut):
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+5*4, sourcecfg_sm_level1)
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+6*4, sourcecfg_sm_level0)
   await FallingEdge(dut.clock)
-  dut.intSrcs_4.value = 0
-  dut.intSrcs_5.value = 1
-  dut.intSrcs_6.value = 0
-  dut.intSrcs_7.value = 1
+  set_interrupt(dut, 4, 0)
+  set_interrupt(dut, 5, 1)
+  set_interrupt(dut, 6, 0)
+  set_interrupt(dut, 7, 1)
   await FallingEdge(dut.clock)
-  dut.intSrcs_4.value = 1
-  dut.intSrcs_5.value = 0
-  dut.intSrcs_6.value = 1
-  dut.intSrcs_7.value = 0
+  set_interrupt(dut, 4, 1)
+  set_interrupt(dut, 5, 0)
+  set_interrupt(dut, 6, 1)
+  set_interrupt(dut, 7, 0)
   await FallingEdge(dut.clock)
   rect_after = await a_get32(dut, aplic_m_base_addr+offset_in_clrips+0*4)
   assert rect_after == 0xf0 | rect_before
   # clean
   await FallingEdge(dut.clock)
-  dut.intSrcs_4.value = 0
-  dut.intSrcs_5.value = 0
-  dut.intSrcs_6.value = 0
-  dut.intSrcs_7.value = 0
+  set_interrupt(dut, 4, 0)
+  set_interrupt(dut, 5, 0)
+  set_interrupt(dut, 6, 0)
+  set_interrupt(dut, 7, 0)
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+3*4, 0)
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+4*4, 0)
   await a_put_full32(dut, aplic_m_base_addr+offset_sourcecfg+5*4, 0)
@@ -236,9 +237,9 @@ async def aplic_msi_test(dut):
 
   # intSrc
   await FallingEdge(dut.clock)
-  dut.intSrcs_63.value = 1
+  set_interrupt(dut, 63, 1)
   await FallingEdge(dut.clock)
-  dut.intSrcs_63.value = 0
+  set_interrupt(dut, 63, 0)
   await expect_int_num(dut, eiid, imsic_m_base_addr)
 
   # delegation
@@ -254,8 +255,7 @@ async def aplic_msi_test(dut):
   await a_put_full32(dut, aplic_sg_base_addr+offset_targets+(int_num-1)*4, (guest_id<<12)|eiid)
   await a_put_full32(dut, aplic_sg_base_addr+offset_seties+1*4, 1<<(int_num-32))
   await FallingEdge(dut.clock)
-  dut.intSrcs_43.value = 1
+  set_interrupt(dut, 43, 1)
   await FallingEdge(dut.clock)
-  dut.intSrcs_43.value = 0
+  set_interrupt(dut, 43, 0)
   await expect_int_num(dut, eiid, imsic_sg_base_addr+0x1000*guest_id)
-
