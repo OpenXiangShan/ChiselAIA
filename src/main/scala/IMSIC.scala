@@ -17,6 +17,14 @@ import utility._
 object RegMapDV {
   def Unwritable = null
   def apply(addr: Int, reg: UInt, wfn: UInt => UInt = (x => x)) = (addr, (reg, wfn))
+  def writeEnable(
+      wen: Bool,
+      waddr: UInt,
+      regAddr: UInt,
+      illegalPriv: Bool,
+      illegalOp: Bool
+  ): Bool = wen && waddr === regAddr && !illegalPriv && !illegalOp
+
   def generate(
       default: UInt,
       mapping: Map[Int, (UInt, UInt => UInt)],
@@ -46,7 +54,7 @@ object RegMapDV {
 
     chiselMapping.foreach { case (a, r, w) =>
       if (w != null) {
-        when(wen && waddr === a && !illegal_priv && !illegal_op) {
+        when(writeEnable(wen, waddr, a, illegal_priv, illegal_op)) {
           r := w(MaskData(r, wdata, wmask))
         }
       }
@@ -269,10 +277,10 @@ class IMSIC(
         Map(
           RegMapDV(0x70, eidelivery, fixEIDelivery),
           RegMapDV(0x72, eithreshold),
-          RegMapDV(0x80, eips(0), bit0ReadOnlyZero),
+          RegMapDV(0x80, eips(0), RegMapDV.Unwritable), // csr write about eips is moved to line 292~299
           RegMapDV(0xc0, eies(0), bit0ReadOnlyZero)
         ) ++ eips.drop(1).zipWithIndex.map { case (eip: UInt, i: Int) =>
-          RegMapDV(0x82 + i * 2, eip)
+          RegMapDV(0x82 + i * 2, eip, RegMapDV.Unwritable)
         } ++ eies.drop(1).zipWithIndex.map { case (eie: UInt, i: Int) =>
           RegMapDV(0xc2 + i * 2, eie)
         },
@@ -287,6 +295,25 @@ class IMSIC(
         /*priv*/   illegal_priv,
         /*op*/     illegal_wdata_op
       )
+      val msiIndex  = fromCSR.seteipnum.bits(params.imsicIntSrcWidth - 1, params.xlenWidth)
+      val msiOffset = fromCSR.seteipnum.bits(params.xlenWidth - 1, 0)
+      eips.zipWithIndex.foreach { case (eip: UInt, i: Int) =>
+        val csrWrite = RegMapDV.writeEnable(
+          fromCSR.wdata.valid,
+          fromCSR.addr.bits,
+          (0x80 + i * 2).U,
+          illegal_priv,
+          illegal_wdata_op
+        )
+        val csrValue = Mux(csrWrite, MaskData(eip, wdata, wmask), eip)
+        val msiMask = Mux(
+          fromCSR.seteipnum.valid && msiIndex === i.U,
+          UIntToOH(msiOffset, params.xlen),
+          0.U(params.xlen.W)
+        )
+        val nextEip = csrValue | msiMask
+        eip := (if (i == 0) bit0ReadOnlyZero(nextEip) else nextEip)
+      }
       val illegal_csr = WireDefault(false.B)
       when(fromCSR.addr.bits >= 0x80.U && fromCSR.addr.bits <= 0xFF.U &&
         fromCSR.addr.bits(0) === 1.U) {
@@ -294,15 +321,6 @@ class IMSIC(
       }
       toCSR.illegal := illegal_csr
     }
-    locally {
-      val index  = fromCSR.seteipnum.bits(params.imsicIntSrcWidth - 1, params.xlenWidth)
-      val offset = fromCSR.seteipnum.bits(params.xlenWidth - 1, 0)
-      when(fromCSR.seteipnum.valid) {
-        // set eips bit
-        eips(index) := eips(index) | UIntToOH(offset)
-      }
-    }
-
     locally { // scope for xtopei
       // The ":+ true.B" trick explain:
       //  Append true.B to handle the cornor case, where all bits in eip and eie are disabled.
